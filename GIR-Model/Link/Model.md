@@ -1,6 +1,6 @@
 # Link Model
 
-Each atom of the [Output Model](../Output/Model.md) defined in terms of the [Input Model](../Input/Model.md) and the results of the [Calculation Model](../../Calculation-Model/Workflow.md). The Link Model only selects, expands, and aggregates; it calculates nothing itself. It follows the user guide (`../xml schema.txt`) and defines every value vector of the return; [Map](Map.md) lists each of them with its source.
+Each atom of the [Output Model](../Output/Model.md) defined in terms of the [Input Model](../Input/Model.md) and the results of the [Taxing Rights Model](../../Taxing-Rights-Model/Workflow.md). The Link Model only selects, expands, and aggregates; it calculates nothing itself. It follows the user guide (`../xml schema.txt`) and defines every value vector of the return; [Map](Map.md) lists each of them with its source.
 
 # Operators
 
@@ -107,7 +107,7 @@ $\mathbf{S}_{C}:=\operatorname{rows}\bigl((\mathbf{ce}\lor\mathbf{jvmember})\lan
 | `Ownership/TIN` | $\mathbf{Q}\times$ the owner's first TIN; `NOTIN`, flagged `unknown` with type GIR3004, for the aggregate rows |
 | $\boldsymbol{\pi}_{\text{QIIR}}$ | $\mathbf{S}_{C}\times\bigl((\mathbf{pope}\lor\mathbf{ipe})\land\mathbf{qiir}\bigr)$ |
 | `QIIR/POPE-IPE` | GIR901 where $\mathbf{pope}$, GIR902 where $\mathbf{ipe}$ |
-| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: an IPE displaced for some Entity under [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
+| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: an IPE displaced for some Entity under [Taxing Rights](<../../Taxing-Rights-Model/Taxing Rights.md#iir-payability>) |
 | $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: a POPE displaced for some Entity |
 | $\boldsymbol{\pi}_{\text{Exception}}$ | $\boldsymbol{\pi}_{\text{Art2.1.3}}+\boldsymbol{\pi}_{\text{Art2.1.5}}$ |
 | `QIIR/Exception/TIN` | First TIN of the highest Parent Entity that covers it and displaces it for one of those Entities |
@@ -115,11 +115,11 @@ $\mathbf{S}_{C}:=\operatorname{rows}\bigl((\mathbf{ce}\lor\mathbf{jvmember})\lan
 | `OwnershipChange/PreGlobeStatus` | $\operatorname{cells}$ of the statuses of each row; value GIR701 to GIR721 |
 | `OwnershipChange/PreOwnership` | $\operatorname{cells}(\mathbf{Q}\times\mathbf{W}^{pre})$, with type, TIN, and percentage as in `Ownership` |
 | $\boldsymbol{\pi}_{\text{QUTPR}}$ | $\mathbf{S}_{C}\times(\mathbf{ce}\lor\mathbf{jvmember})$ if some jurisdiction is in $\mathbf{utpr\text{-}jur}$, otherwise $\mathbf{0}$ |
-| `QUTPR/Art9.3` | $\mathit{art\text{-}9.3}$ of [UTPR](<../../Calculation-Model/UTPR.md#exclusions>) |
+| `QUTPR/Art9.3` | $\mathit{art\text{-}9.3}$ of [UTPR](<../../Taxing-Rights-Model/UTPR.md#exclusions>) |
 | `QUTPR/AggOwnership` | $\mathbf{S}_{C}\times(\mathbf{Charged}^{T}\times\mathbf{1}_N)$: the share of the Entity's Top-up Tax charged under Qualified IIRs |
 | `QUTPR/UPEOwnership` | $\mathbf{S}_{C}\times(\mathbf{r}=\mathbf{0})$: no interest of a UPE is left uncharged |
 
-$\mathbf{utpr\text{-}jur}$, $\mathbf{Charged}$ and $\mathbf{r}$ are those of [UTPR](<../../Calculation-Model/UTPR.md>). `AggOwnership` and `UPEOwnership` are left out under Article 9.3, and for an Entity for which a UPE is payable under a Qualified IIR.
+$\mathbf{utpr\text{-}jur}$, $\mathbf{Charged}$ and $\mathbf{r}$ are those of [UTPR](<../../Taxing-Rights-Model/UTPR.md>). `AggOwnership` and `UPEOwnership` are left out under Article 9.3, and for an Entity for which a UPE is payable under a Qualified IIR.
 
 # Excluded Entity
 
@@ -144,7 +144,7 @@ $$
 \end{aligned}
 $$
 
-$\mathbf{Iir\text{-}rights}$ and $\mathbf{Qdmtt\text{-}rights}$ have collecting jurisdictions on rows and sections on columns. $\mathbf{Iir\text{-}rights}$ is $\mathbf{Iir\text{-}taxing\text{-}rights}$ of [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-taxing-rights>) with the X5 column added.
+$\mathbf{Iir\text{-}rights}$ and $\mathbf{Qdmtt\text{-}rights}$ have collecting jurisdictions on rows and sections on columns. $\mathbf{Iir\text{-}rights}$ is $\mathbf{Iir\text{-}taxing\text{-}rights}$ of [Taxing Rights](<../../Taxing-Rights-Model/Taxing Rights.md#iir-taxing-rights>) with the X5 column added.
 
 | Output | Link |
 | --- | --- |
@@ -162,7 +162,7 @@ UTPR taxing rights are not included in `JurWithTaxingRights`. `JurWithTaxingRigh
 
 # Calculation Units
 
-The return reports one calculation per unit. A unit is a Tested Jurisdiction to which the [Transitional CbCR Safe Harbour](<../../Calculation-Model/Transitional CbCR Safe Harbours Test.md>) applies, or a [Full Calculation Group](<../../Calculation-Model/Group.md#etr-calculation-group>) outside every such Tested Jurisdiction.
+The return reports one calculation per unit. A unit is a Tested Jurisdiction to which the [Transitional CbCR Safe Harbour](<../../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) applies, or a [Full Calculation Group](<../../Taxing-Rights-Model/Group.md#etr-calculation-group>) outside every such Tested Jurisdiction.
 
 $$
 \begin{aligned}
@@ -227,7 +227,7 @@ $\mathbf{G}:=\mathbf{Entt\text{-}group}$.
 
 # Jurisdiction Section: ETR
 
-One `ETR` row per unit, $\mathbf{P}=\mathbf{Unit\text{-}section}$. Amounts are those of [Top-up Tax Calculation](<../../Calculation-Model/Top-up Tax Calculation.md>), selected for the unit's group.
+One `ETR` row per unit, $\mathbf{P}=\mathbf{Unit\text{-}section}$. Amounts are those of [Top-up Tax Calculation](<../../Taxing-Rights-Model/Top-up Tax Calculation.md>), selected for the unit's group.
 
 | Output | Link |
 | --- | --- |
@@ -329,13 +329,13 @@ $$
 
 # Jurisdiction Section: Low-Tax Jurisdiction
 
-Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Calculation-Model/UTPR.md>), $\mathbf{Gross\text{-}iir}$ of [IIR](<../../Calculation-Model/IIR.md#net-income-inclusion-ratio>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Calculation-Model/Ownership Interest.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
+Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Taxing-Rights-Model/UTPR.md>), $\mathbf{Gross\text{-}iir}$ of [IIR](<../../Taxing-Rights-Model/IIR.md#net-income-inclusion-ratio>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Taxing-Rights-Model/Ownership Interest.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
 
 | Output | Link |
 | --- | --- |
 | `TopUpTaxAmount` | $\mathbf{Unit\text{-}section}\times\mathbf{tt\text{-}group}$ of the units |
 | `LTCE` | One row per Entity with $\mathbf{tt\text{-}entt}>0$, under its section |
-| `LTCE/IIR` | One row per `LTCE`: `NetGlobeIncome` is $\mathbf{iir\text{-}income}$ of [Top-up Tax Calculation](<../../Calculation-Model/Top-up Tax Calculation.md>), `TopUpTax` is $\mathbf{tt\text{-}entt}$ |
+| `LTCE/IIR` | One row per `LTCE`: `NetGlobeIncome` is $\mathbf{iir\text{-}income}$ of [Top-up Tax Calculation](<../../Taxing-Rights-Model/Top-up Tax Calculation.md>), `TopUpTax` is $\mathbf{tt\text{-}entt}$ |
 | `LTCE/IIR/ParentEntity` | $\operatorname{cells}$ of the `LTCE` columns of $\mathbf{Q}^{T}$: one row per Parent Entity $k$ payable for Entity $j$ under a Qualified IIR, including an Entity that pays its own Top-up Tax |
 | `InclusionRatio` | $(\mathbf{Gross\text{-}iir})_{kj}$ |
 | `OtherOwnershipAllocation` | $(1-(\mathbf{Gross\text{-}iir})_{kj})\cdot(\mathbf{iir\text{-}income})_j$ |
@@ -393,14 +393,14 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 | `OwnershipPercentage` is a percentage | $\mathbf{W}$ is rounded to four decimal places. |
 | At least one `ResCountryCode` | $\mathbf{Entt\text{-}jur}\times\mathbf{1}_M=\neg\mathbf{stateless}$, and a Stateless Entity reports X5. |
 
-`check.py` applies the links to the structure of [Example](../../Calculation-Model/Example.md), with example amounts and detail, and evaluates every Output equation other than that of the root on the whole return; all 781 hold. [Map](Map.md) marks the value vectors in which the example has a value. The others are linked, but the example has nothing to report in them: it has no Excluded UPE, Flow-through UPE, Investment Entity election, correction, or Article 9.3 exclusion.
+`check.py` applies the links to the structure of [Example](../../Taxing-Rights-Model/Example.md), with example amounts and detail, and evaluates every Output equation other than that of the root on the whole return; all 781 hold. [Map](Map.md) marks the value vectors in which the example has a value. The others are linked, but the example has nothing to report in them: it has no Excluded UPE, Flow-through UPE, Investment Entity election, correction, or Article 9.3 exclusion.
 
 `validate.py` writes the same atoms as XML with `../Output/serialize.py` and validates the document against the XSD with two validators. The document, [sample.xml](sample.xml), is valid without any filler value, and in six deliberately broken variants the equations and the validators reject the same thing. `fuzz.py` repeats the comparison on random documents over the whole schema; no disagreement has been found.
 
 # Open
 
-- **Effects that are reported but not calculated.** The elections, the de minimis exclusion, and the simplified calculation for non-material Entities change the calculation, and the Calculation Model does not apply them. The return is consistent only if the amounts of the Input already reflect them.
-- **Changes during the year.** `OwnershipChange` is passed through from the `change` table; the Link applies the Calculation Model to the structure at the end of the year only, as one [effective period](<../../Calculation-Model/Ownership Interest.md#effective-periods>).
+- **Effects that are reported but not calculated.** The elections, the de minimis exclusion, and the simplified calculation for non-material Entities change the calculation, and the Taxing Rights Model does not apply them. The return is consistent only if the amounts of the Input already reflect them.
+- **Changes during the year.** `OwnershipChange` is passed through from the `change` table; the Link applies the Taxing Rights Model to the structure at the end of the year only, as one [effective period](<../../Taxing-Rights-Model/Ownership Interest.md#effective-periods>).
 - **Recalculations.** The `recalc` rows are inputs: prior Fiscal Years are not recalculated here.
 - **Deferred tax.** The Total Deferred Tax Adjustment Amount is taken as expense plus adjustments plus both recasts. The recapture accounts and the transition balances are passed through, not rolled forward from earlier years.
 - **Adjusted Covered Taxes of a group.** Reported after Excess Negative Tax Expense, so that the items add up to the total.
@@ -412,7 +412,7 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 - **Interests held through non-group members.** Looked through only for Excluded Entities; non-group members are not Entities of the Input Model.
 - **GIR309.** Assigned to Single MOCEs only, although a MOPE and a MOS are also MOCEs.
 - **Several statuses per owner.** The user guide asks for a separate `ID` where owners treat a Flow-through Entity differently; one `ID` per Entity is produced here.
-- **`QIIR/Exception`.** Reported once for a Parent Entity that is displaced for at least one Entity. [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) decides displacement per low-taxed Entity, and the return cannot say for which.
+- **`QIIR/Exception`.** Reported once for a Parent Entity that is displaced for at least one Entity. [Taxing Rights](<../../Taxing-Rights-Model/Taxing Rights.md#iir-payability>) decides displacement per low-taxed Entity, and the return cannot say for which.
 - **Units.** One `Summary` row and one `ETR` row per unit is an assumption, as is treating a group under an applied TCSH as having no Top-up Tax.
 - **Subgroup TIN.** `NOTIN` is reported for a group of Investment Entities and for a TCSH unit of CEs, which have no single top Entity.
 - **`SafeHarbour`.** Every TCSH test that is passed is reported.

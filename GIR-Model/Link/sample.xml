@@ -30,7 +30,7 @@
         <globe:End>2025-12-31</globe:End>
       </globe:Period>
       <globe:NameMNE>Example Group</globe:NameMNE>
-      <globe:AdditionalInfo>Return of the example group of the Calculation Model</globe:AdditionalInfo>
+      <globe:AdditionalInfo>Return of the example group of the Taxing Rights Model</globe:AdditionalInfo>
       <globe:DocSpec>
         <stf:DocTypeIndic>OECD1</stf:DocTypeIndic>
         <stf:DocRefId>DOC-FilingInfo</stf:DocRefId>

@@ -14,7 +14,7 @@ The matrices describe a period within the Fiscal Year during which no direct Own
 
 ## Arithmetic
 
-Ownership Interest Ratios and amounts are given as finite decimals, so they are rational numbers, and every result of the Calculation Model is a rational number as well: $\mathbf{Y}$ solves a linear system with rational coefficients. Every document of the Calculation Model calculates exactly, without rounding, and compares exactly with its thresholds, such as $\mathbf{Y}=1$, more than 20%, at least 50% and at most 30%. Rounding applies only when a value is reported, such as a percentage to four decimal places of the ratio in the GloBE Information Return.
+Ownership Interest Ratios and amounts are given as finite decimals, so they are rational numbers, and every result of the Taxing Rights Model is a rational number as well: $\mathbf{Y}$ solves a linear system with rational coefficients. Every document of the Taxing Rights Model calculates exactly, without rounding, and compares exactly with its thresholds, such as $\mathbf{Y}=1$, more than 20%, at least 50% and at most 30%. Rounding applies only when a value is reported, such as a percentage to four decimal places of the ratio in the GloBE Information Return.
 
 # Validation
 

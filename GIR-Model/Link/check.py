@@ -1,4 +1,4 @@
-"""Apply the Link Model to the structure of Calculation-Model/Example.md, with
+"""Apply the Link Model to the structure of Taxing-Rights-Model/Example.md, with
 example amounts, and evaluate every Output equation on the result.
 
 Usage: python check.py     (run from GIR-Model/Link; needs numpy)
@@ -71,7 +71,7 @@ tin_issued = [iso[j] if j else None for j in jur]
 tin_type = ["GIR3001"] * N
 art1035 = np.zeros((N, M), int)                         # Entity x jurisdiction whose IIR it applies under Article 10.3.5
 
-# ================================================================ Calculation Model
+# ================================================================ Taxing Rights Model
 I = np.eye(N)
 Ib = I.astype(bool)
 one = np.ones(N, int)
@@ -374,7 +374,7 @@ filing = {"transmitting": "US", "receiving": "US", "message_ref": "US2025-GIR-00
           "period_end": "2025-12-31", "timestamp": "2026-06-30T00:00:00", "filing_ce": "UPE", "role": "GIR401",
           "cfs": "GIR501", "fas": "US GAAP", "currency": "EUR", "name_mne": "Example Group",
           "version": "1.0", "sending_entity": "TIN-UPE", "contact": "tax@example.com", "warning": "Example data",
-          "additional_info": "Return of the example group of the Calculation Model"}
+          "additional_info": "Return of the example group of the Taxing Rights Model"}
 utpr_cash = {"XQ": 133}                                                # additional cash tax expense by jurisdiction
 
 # ================================================================ Input: detail (example)
@@ -494,7 +494,7 @@ dp_section = [dict(section="XN", description="Occupancy", amount=40, percentage=
 dp_utpr = [dict(description="UTPR in force for the whole year", amount=12, percentage=1.0, text="Months", boolean=True)]
 corr_ref = {}                                                           # corrected document by section: a first filing
 
-# ================================================================ Input: amounts the Calculation Model takes
+# ================================================================ Input: amounts the Taxing Rights Model takes
 tr_from, tr_to = onehot(col(transfers, "src"), names), onehot(col(transfers, "dst"), names)
 adj_fanil = fanil + (tr_to - tr_from).T @ num(transfers, "amount")
 cb_T, ua_T = onehot(col(cross_border, "entity"), names), onehot(col(upe_adj, "entity"), names)
@@ -517,7 +517,7 @@ tax_red[:, TAX.index("GIR2416")] = np.maximum(-defer_total, 0)
 act = adj_income_tax + (tax_add - tax_red).sum(axis=1)
 sbie = rho_p * payroll + rho_t * tangible
 
-# ================================================================ Calculation Model: groups, TCSH, Top-up Tax, IIR, UTPR
+# ================================================================ Taxing Rights Model: groups, TCSH, Top-up Tax, IIR, UTPR
 dag = lambda v: np.where(v > 0, 1 / np.where(v > 0, v, 1), 0.0)
 pos = lambda v: np.maximum(v, 0)
 mosg_id = Mosg.T.astype(int) @ idx + (smoce & ~ie) * idx

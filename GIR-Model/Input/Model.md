@@ -1,6 +1,6 @@
 # Input Model
 
-The normalized atoms from which the [Calculation Model](../../Calculation-Model/Workflow.md) and the [Link Model](../Link/Model.md) derive the [Output Model](../Output/Model.md). Nothing here repeats, and nothing here can be computed from another atom. It covers every part of the return.
+The normalized atoms from which the [Taxing Rights Model](../../Taxing-Rights-Model/Workflow.md) and the [Link Model](../Link/Model.md) derive the [Output Model](../Output/Model.md). Nothing here repeats, and nothing here can be computed from another atom. It covers every part of the return.
 
 An atom marked optional may have no value; the return then leaves the element out.
 
@@ -11,12 +11,12 @@ $N$ Entities, indexed $1,\ldots,N$.
 | Atom | Type | Meaning |
 | --- | --- | --- |
 | $\mathbf{name}$ | $\text{String}^{N}$ | Entity name |
-| $\mathbf{entity\text{-}id}$ | $\text{String}^{N}$ | [Identifier](<../../Calculation-Model/Group.md#inputs>) of each Entity that stays the same across Fiscal Years |
-| $\mathbf{X}_0$ | $[0,1]^{N\times N}$ | [Direct Ownership Interest matrix](<../../Calculation-Model/Ownership Interest.md#direct-ownership-matrix>) |
-| $\mathbf{C}_0$ | $\{0,1\}^{N\times N}$ | [Direct Controlling Interest matrix](<../../Calculation-Model/Ownership Interest.md#direct-controlling-matrix>) |
-| $\mathbf{Entt\text{-}cjur}$ | $\{0,1\}^{N\times M}$ | [Jurisdiction of location, or of creation](<../../Calculation-Model/Location.md#inputs>) for a Flow-through Entity or a PE of paragraph (d); $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ are derived from it by [Location](<../../Calculation-Model/Location.md#fixed-point>) |
+| $\mathbf{entity\text{-}id}$ | $\text{String}^{N}$ | [Identifier](<../../Taxing-Rights-Model/Group.md#inputs>) of each Entity that stays the same across Fiscal Years |
+| $\mathbf{X}_0$ | $[0,1]^{N\times N}$ | [Direct Ownership Interest matrix](<../../Taxing-Rights-Model/Ownership Interest.md#direct-ownership-matrix>) |
+| $\mathbf{C}_0$ | $\{0,1\}^{N\times N}$ | [Direct Controlling Interest matrix](<../../Taxing-Rights-Model/Ownership Interest.md#direct-controlling-matrix>) |
+| $\mathbf{Entt\text{-}cjur}$ | $\{0,1\}^{N\times M}$ | [Jurisdiction of location, or of creation](<../../Taxing-Rights-Model/Location.md#inputs>) for a Flow-through Entity or a PE of paragraph (d); $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ are derived from it by [Location](<../../Taxing-Rights-Model/Location.md#fixed-point>) |
 | $\mathbf{Entt\text{-}tin}$ | $\{0,1\}^{N\times K}$ | Entity-to-TIN matrix |
-| $\mathbf{group\text{-}upe},\mathbf{ce},\mathbf{ee},\mathbf{pe},\mathbf{pe\text{-}d},\mathbf{ie},\mathbf{eqt},\mathbf{fte\text{-}tt},\mathbf{reverse\text{-}hybrid}$ | $\{0,1\}^{N}$ | Classifications used by the Calculation Model |
+| $\mathbf{group\text{-}upe},\mathbf{ce},\mathbf{ee},\mathbf{pe},\mathbf{pe\text{-}d},\mathbf{ie},\mathbf{eqt},\mathbf{fte\text{-}tt},\mathbf{reverse\text{-}hybrid}$ | $\{0,1\}^{N}$ | Classifications used by the Taxing Rights Model |
 | $\mathbf{hybrid},\mathbf{insurance\text{-}ie},\mathbf{securitisation},\mathbf{nmce},\mathbf{non\text{-}group}$ | $\{0,1\}^{N}$ | Classifications reported only in the return |
 | $\mathbf{Art\text{-}10.3.5}$ | $\{0,1\}^{N\times M}$ | The jurisdiction whose IIR a Parent Entity located elsewhere must apply under Article 10.3.5; $\mathbf{art\text{-}10.3.5}:=(\mathbf{Art\text{-}10.3.5}\times\mathbf{1}_M)>0$ |
 | $\mathbf{ee\text{-}type}$ | $\text{Enum}^{N}$ | Kind of Excluded Entity, where $\mathbf{ee}$ |
@@ -40,7 +40,7 @@ $M$ jurisdictions.
 | Atom | Type | Meaning |
 | --- | --- | --- |
 | $\mathbf{code}$ | $\text{CountryCode}^{M}$ | ISO code |
-| $\mathbf{iir\text{-}impl},\mathbf{qiir\text{-}impl},\mathbf{dom\text{-}iir\text{-}impl},\mathbf{self\text{-}iir\text{-}impl}$ | $\{0,1\}^{M}$ | As in [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
+| $\mathbf{iir\text{-}impl},\mathbf{qiir\text{-}impl},\mathbf{dom\text{-}iir\text{-}impl},\mathbf{self\text{-}iir\text{-}impl}$ | $\{0,1\}^{M}$ | As in [Taxing Rights](<../../Taxing-Rights-Model/Taxing Rights.md#iir-payability>) |
 | $\mathbf{qutpr\text{-}impl},\mathbf{qdmtt\text{-}impl}$ | $\{0,1\}^{M}$ | Qualified UTPR, QDMTT |
 | QDMTT terms | per jurisdiction | Accounting standard, currency, whether the SBIE and the de minimis exclusion are available; optional: minimum rate above 15%, basis for blending, currency election |
 | $\mathbf{local\text{-}currency}$ | $\text{Currency}^{M}$, optional | Currency of a local filing, where it differs |
@@ -56,9 +56,9 @@ $M$ jurisdictions.
 | $\rho_{p},\rho_{t}$ | $[0,1]$ | Mark-up rates of the Fiscal Year for payroll and for tangible assets |
 | $\mathbf{nm\text{-}rev}$ | $\mathbb{R}^{N\times3}$, optional | Total Revenue of a non-material Entity: the Fiscal Year and the two preceding years |
 | $\mathbf{nm\text{-}simplified}$ | $\mathbb{R}^{N}$, optional | Simplified Tax of a non-material Entity |
-| $\mathbf{actt\text{-}prior}$ | $\mathbb{R}_{\ge0}^{N}$ | Entity input of [Top-up Tax Calculation](<../../Calculation-Model/Top-up Tax Calculation.md>) |
-| $\mathbf{rev},\mathbf{pbt},\mathbf{tax},\mathbf{sbie}$ | $\mathbb{R}^{N}$ | Entity inputs of [TCSH](<../../Calculation-Model/Transitional CbCR Safe Harbours Test.md>) |
-| $\mathbf{emp},\mathbf{tan}$ | $\mathbb{R}_{\ge0}^{N}$ | Employees and Tangible Assets, for [UTPR](<../../Calculation-Model/UTPR.md>) |
+| $\mathbf{actt\text{-}prior}$ | $\mathbb{R}_{\ge0}^{N}$ | Entity input of [Top-up Tax Calculation](<../../Taxing-Rights-Model/Top-up Tax Calculation.md>) |
+| $\mathbf{rev},\mathbf{pbt},\mathbf{tax},\mathbf{sbie}$ | $\mathbb{R}^{N}$ | Entity inputs of [TCSH](<../../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
+| $\mathbf{emp},\mathbf{tan}$ | $\mathbb{R}_{\ge0}^{N}$ | Employees and Tangible Assets, for [UTPR](<../../Taxing-Rights-Model/UTPR.md>) |
 | $\mathbf{qdmtt},\mathbf{ente\text{-}prior}$ | $\mathbb{R}_{\ge0}^{M_{Calc}}$ | Group inputs of Top-up Tax Calculation |
 | $\mathbf{loss\text{-}dta}$ | $\mathbb{R}^{M_{Calc}}$ | GloBE Loss Deferred Tax Asset established or used (Article 4.5) |
 | $\mathbf{elected},\mathbf{qsh},\mathbf{ente\text{-}elected}$ | Boolean | Elections of TCSH and Top-up Tax Calculation |
@@ -100,7 +100,7 @@ $\mathbf{ship}:=\mathbf{ship\text{-}rev}-\mathbf{ship\text{-}cost}$ and $\mathbf
 
 # Tables
 
-A table $t$ has $k_t$ rows. An incidence matrix $\mathbf{T}_t$ with one 1 per row says what each row belongs to: an Entity ($k_t\times N$), a [Full Calculation Group](<../../Calculation-Model/Group.md#etr-calculation-group>) ($k_t\times M_{Calc}$), or a section of the return ($k_t\times(M+1)$). The other columns are vectors of length $k_t$.
+A table $t$ has $k_t$ rows. An incidence matrix $\mathbf{T}_t$ with one 1 per row says what each row belongs to: an Entity ($k_t\times N$), a [Full Calculation Group](<../../Taxing-Rights-Model/Group.md#etr-calculation-group>) ($k_t\times M_{Calc}$), or a section of the return ($k_t\times(M+1)$). The other columns are vectors of length $k_t$.
 
 **Rows that belong to an Entity**
 
@@ -195,7 +195,7 @@ The filing information, the general section, each summary row and the UTPR attri
 
 # Derived Amounts
 
-The amounts that the Calculation Model takes as inputs, built from the atoms above. With $\mathbf{G}:=\mathbf{Entt\text{-}group}$ of [Top-up Tax Calculation](<../../Calculation-Model/Top-up Tax Calculation.md>) and $[x]^{+}:=\max(x,0)$:
+The amounts that the Taxing Rights Model takes as inputs, built from the atoms above. With $\mathbf{G}:=\mathbf{Entt\text{-}group}$ of [Top-up Tax Calculation](<../../Taxing-Rights-Model/Top-up Tax Calculation.md>) and $[x]^{+}:=\max(x,0)$:
 
 $$
 \begin{aligned}
@@ -233,4 +233,4 @@ With $\mathbf{listed}:=\mathbf{group\text{-}upe}\lor\mathbf{ce}\lor\mathbf{jvmem
 | A row has every column that the schema requires of its element | For example a five-year election with a status has an election year, and a shipping Entity has $\mathbf{anc\text{-}cat}$. |
 | $\mathbf{Def}^{hi}$ and $\mathbf{Def}^{lo}$ are zero where $\mathbf{Def}^{+}$ and $\mathbf{Def}^{-}$ are | A recast belongs to an adjustment row. |
 
-The validations of the Calculation Model documents apply in addition.
+The validations of the Taxing Rights Model documents apply in addition.

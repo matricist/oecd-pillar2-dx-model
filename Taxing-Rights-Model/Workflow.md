@@ -1,4 +1,4 @@
-# Calculation Model Workflow
+# Taxing Rights Model Workflow
 
 A document index arranged in the workflow order.
 
