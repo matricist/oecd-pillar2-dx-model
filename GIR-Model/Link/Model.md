@@ -329,7 +329,7 @@ $$
 
 # Jurisdiction Section: Low-Tax Jurisdiction
 
-Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Calculation-Model/UTPR.md>) and $\mathbf{Y}$ of [IIR](<../../Calculation-Model/IIR.md#ownership-graph>).
+Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Calculation-Model/UTPR.md>), $\mathbf{Y}$ of [IIR](<../../Calculation-Model/IIR.md#ownership-graph>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Calculation-Model/Ownership Interest.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
 
 | Output | Link |
 | --- | --- |
@@ -339,9 +339,9 @@ Present for a section whose units have Top-up Tax. Parent Entities are those pay
 | `LTCE/IIR/ParentEntity` | $\operatorname{cells}$ of the `LTCE` columns of $\mathbf{Q}^{T}$: one row per payable Parent Entity $k$ of Entity $j$ |
 | `InclusionRatio` | $(\mathbf{Y})_{kj}$ |
 | `OtherOwnershipAllocation` | $(1-(\mathbf{Y})_{kj})\cdot(\mathbf{globe\text{-}income})_j$ |
-| `TopUpTaxShare` | $(\mathbf{Y})_{kj}\cdot(\mathbf{tt\text{-}entt})_j$ |
-| `IIROffSet` | $\bigl((\mathbf{Y})_{kj}-(\mathbf{Net\text{-}iir}^{Q})_{kj}\bigr)\cdot(\mathbf{tt\text{-}entt})_j$ |
-| `TopUpTax` | $(\mathbf{Net\text{-}iir}^{Q})_{kj}\cdot(\mathbf{tt\text{-}entt})_j$ |
+| `TopUpTaxShare` | $(\mathbf{Y})_{kj}\cdot\alpha_j^{\dagger}\cdot(\mathbf{tt\text{-}entt})_j$ |
+| `IIROffSet` | $\bigl((\mathbf{Y})_{kj}-(\mathbf{Net\text{-}iir}^{Q})_{kj}\bigr)\cdot\alpha_j^{\dagger}\cdot(\mathbf{tt\text{-}entt})_j$ |
+| `TopUpTax` | $(\mathbf{Net\text{-}iir}^{Q})_{kj}\cdot\alpha_j^{\dagger}\cdot(\mathbf{tt\text{-}entt})_j$ |
 | `UTPR/UTPRCalculation` | Both amounts are $\mathbf{utpr\text{-}ratio}\odot\mathbf{tt\text{-}entt}$ summed over the Entities of the section, where positive |
 | `UTPR/UTPRSafeHarbour/CITRate` | $\mathit{cit\text{-}rate}$, in place of `UTPRCalculation`, for the section of the UPE jurisdiction where $\mathit{utpr\text{-}sh}$ |
 
@@ -418,4 +418,5 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 - **`SafeHarbour`.** Every TCSH test that is passed is reported.
 - **`UTPRCalculation`.** `TotalUTPRTopUpTax` and `Article2.5.1TopUpTax` are given the same amount.
 - **Parent Entities.** Only those under a Qualified IIR are reported, and Parent Entities that pay their own Top-up Tax are not.
+- **Investment Entities.** The amounts of a group of Investment Entities are reported on the MNE Group's Allocable Share and those of each Entity in full. `InclusionRatio` and `OtherOwnershipAllocation` are not adjusted, so `TopUpTaxShare` is not `InclusionRatio` times the Top-up Tax of the Entity.
 - **Bands.** The Top-up Tax bands assume amounts in EUR.

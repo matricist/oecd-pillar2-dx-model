@@ -4,7 +4,10 @@ All inputs are for the same $N$ Entities and $M$ jurisdictions.
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
-| $\mathbf{H},\mathbf{Net\text{-}iir}^{Q}$ | $[0,1]^{N\times N}$ | Ownership with the Parent Entities payable under a Qualified IIR absorbing, and its payable cells, from [IIR](<IIR.md#net-income-inclusion-ratio>) |
+| $\mathbf{H}$ | $[0,1]^{N\times N}$ | Ownership with the Parent Entities payable under a Qualified IIR absorbing, from [IIR](<IIR.md#net-income-inclusion-ratio>) |
+| $\mathbf{Charged}$ | $\mathbb{R}_{\ge0}^{N\times N}$ | Share of each Entity's Top-up Tax that each Parent Entity pays under a Qualified IIR, from [IIR](<IIR.md#allocation-of-top-up-tax>) |
+| $\mathbf{Y},\boldsymbol{\alpha}$ | $[0,1]^{N\times N}$, $[0,1]^{N}$ | Direct and indirect Profit Ownership Interests and the MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
+| $\mathbf{jvmember}$ | $\{0,1\}^{N\times1}$ | JV Group members, from [Subgroups](<Subgroups.md#jv-groups>) |
 | $g$ | | Unit-diagonal function, $g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N$, from [IIR](<IIR.md#unit-diagonal-function>) |
 | $\mathbf{Iir\text{-}payable}$ | $\{0,1\}^{N\times N}$ | IIR payability, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{self\text{-}payable},\mathbf{group\text{-}upe},\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | Parent Entities paying their own Top-up Tax, UPEs (including a UPE that is an Excluded Entity), and Entities in a Qualified IIR jurisdiction, from [Taxing Rights](<Taxing Rights.md>) |
@@ -23,13 +26,7 @@ The Top-up Tax of a low-taxed Entity goes to the UTPR to the extent that no Qual
 
 ## Charge under a Qualified IIR
 
-Only a Qualified IIR counts. With $\mathbf{Q}:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Iir\text{-}payable}$, $\mathbf{Net\text{-}iir}^{Q}$ is the share of each Entity that each Parent Entity brings into charge under a Qualified IIR, from [IIR](<IIR.md#net-income-inclusion-ratio>). A Parent Entity that pays its own Top-up Tax under a Qualified IIR is added on the diagonal:
-
-$$
-\mathbf{Charged}:=\mathbf{Net\text{-}iir}^{Q}+\operatorname{diag}(\mathbf{self\text{-}payable}\land\mathbf{qiir})
-$$
-
-$(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR.
+Only a Qualified IIR counts. With $\mathbf{Q}:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Iir\text{-}payable}$, $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, from [IIR](<IIR.md#allocation-of-top-up-tax>). It includes a Parent Entity that pays its own Top-up Tax.
 
 ## UPE Residual
 
@@ -47,17 +44,24 @@ $\mathbf{H}$ already leaves out every path through a Parent Entity that pays und
 
 ## UTPR Top-up Tax
 
+The UTPR reaches the whole Top-up Tax of a CE, whatever the UPE holds of it (Article 2.5.3), but only the UPE's Allocable Share of the Top-up Tax of a JV Group member, the JV Group Top-up Tax (Articles 6.4.1(c) and 10.1):
+
+$$
+\mathbf{base}:=\neg\mathbf{jvmember}+\mathbf{jvmember}\odot\left(\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}\times\mathbf{Y}^{T}\times\mathbf{group\text{-}upe}\right)
+$$
+
 $$
 \begin{aligned}
 \mathbf{r}&:=\mathbf{Residual}^{T}\times\mathbf{1}_N\\
 \mathbf{utpr\text{-}payable}&:=\mathbf{r}>0\\
-\mathbf{utpr\text{-}ratio}&:=\mathbf{utpr\text{-}payable}\odot\left[\mathbf{1}_N-\mathbf{Charged}^{T}\times\mathbf{1}_N\right]^{+}\\
+\mathbf{utpr\text{-}ratio}&:=\mathbf{utpr\text{-}payable}\odot\left[\mathbf{base}-\mathbf{Charged}^{T}\times\mathbf{1}_N\right]^{+}\\
 \mathit{total}&:=\mathbf{utpr\text{-}ratio}^{T}\times\mathbf{tt\text{-}entt}
 \end{aligned}
 $$
 
 - $\mathbf{r}=0$: every interest the UPEs hold in the Entity is held through Parent Entities charged under a Qualified IIR, and its Top-up Tax is reduced to zero (Article 2.5.2).
 - $\mathbf{r}>0$: its Top-up Tax is reduced by the shares charged under a Qualified IIR (Article 2.5.3).
+- For a JV Group member, $\mathbf{base}$ is the UPEs' interest. The UPE holds 50% of a JV that holds 80% of a JV Subsidiary, each with a Top-up Tax of 100: $\mathbf{base}$ is 50% and 40%, and the JV Group Top-up Tax is 90 (Commentary on Article 6.4.1 ¶93). For a JV Subsidiary that is an Investment Entity, $\mathbf{tt\text{-}entt}$ is calculated on the JV's share $\boldsymbol{\alpha}$, so the UPEs' interest is divided by it.
 - $\mathit{total}$ is the Total UTPR Top-up Tax Amount (Article 2.5.1).
 
 # Allocation to Jurisdictions
@@ -84,10 +88,7 @@ $\mathbf{Residual}$ is read from the UPE rows of $\mathbf{H}$, which [IIR](<IIR.
 
 # Open
 
-- **JV Group members.** $\mathit{total}$ includes the Top-up Tax of JVs and JV Subsidiaries. To be confirmed against Article 6.4.
 - **Flow-through Entities.** The allocation of their Employees and Tangible Assets (Article 2.6.2(b)) is not modelled.
 - **Initial phase of international activity.** Article 9.3 reduces the UTPR Top-up Tax to zero; not modelled.
 - **UTPR Safe Harbours.** Not modelled.
-- **Investment Entities.** The Article 7.4 adjustment of IIR is not yet carried into $\mathbf{Charged}$.
-- **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.
 - **Several Fiscal Years.** Ownership, Parent Entity status, and Qualified IIR status change from year to year, so $\mathbf{Net\text{-}iir}$ is a result of one Fiscal Year. Carry-forwards move between Fiscal Years as in [Continuity Across Fiscal Years](<Group.md#continuity-across-fiscal-years>).

@@ -2,21 +2,19 @@
 
 ## Imports
 
-- The Entity indicator vectors $\mathbf{ce}$, $\mathbf{ee}$, $\mathbf{ie}$, and $\mathbf{group\text{-}upe}$, before any calculation-specific exclusion; $\mathbf{group\text{-}upe}$ includes a UPE that is an Excluded Entity.
-- The top-level JV and JV Subsidiary vectors $\mathbf{jv}$ and $\mathbf{jvsub}$ from [Subgroups.md](<Subgroups.md#jv-groups>).
-- The direct Profit Ownership Interest matrix $\mathbf{X}_0^{\mathrm{profit}}$ from [Ownership Interest.md](<Ownership Interest.md#direct-ownership-matrix>).
-- The Article 7.4 applicability fraction matrix $\mathbf{R}^{7.4}$.
-- The Top-up Tax of each Entity, $\mathbf{tt\text{-}entt}$, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>).
-- The direct and indirect Ownership Interest function $f(\mathbf{A})$ from [Ownership Interest.md](<Ownership Interest.md#direct-method>).
+- The Profit Ownership Graph $\mathbf{X}^{\mathrm{profit}}$, $\mathbf{Y}^{\mathrm{profit}}$ from [Ownership Interest.md](<Ownership Interest.md#profit-ownership-graph>).
+- The MNE Group's Allocable Share $\boldsymbol{\alpha}$ from [Ownership Interest.md](<Ownership Interest.md#mne-groups-allocable-share>).
+- The Top-up Tax of each Entity, $\mathbf{tt\text{-}entt}$, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>), calculated on the share $\boldsymbol{\alpha}$ of each Entity's income.
 - The cut ownership function $h(\mathbf{A};\mathbf{S})$ from [Ownership Interest.md](<Ownership Interest.md#ownership-with-absorbing-parent-entities>).
 - The current-year IIR payability matrix $\mathbf{Iir\text{-}payable}$ from [Taxing Rights.md](<Taxing Rights.md#iir-payability>).
 - The vector $\mathbf{qiir}\in\{0,1\}^{N\times1}$ of Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights.md](<Taxing Rights.md>).
+- The vector $\mathbf{self\text{-}payable}$ of Parent Entities paying their own Top-up Tax, from [Taxing Rights.md](<Taxing Rights.md#domestic-iir-on-the-parent-entity-itself>).
 
 ## Exports
 
 ### IIR Allocation Results
 
-This document calculates the Gross Income Inclusion Ratio, IIR Offset, Net Income Inclusion Ratio, Article 7.4-adjusted Net Income Inclusion Ratio, and IIR Top-up Tax allocated to each Parent Entity.
+This document calculates the Gross Income Inclusion Ratio, IIR Offset, Net Income Inclusion Ratio, Article 7.4-adjusted Net Income Inclusion Ratio, and IIR Top-up Tax allocated to each Parent Entity. It also exports $\mathbf{H}$ and $\mathbf{Charged}$ to [UTPR](UTPR.md).
 
 Each non-zero Parent-Entity-by-low-taxed-Entity cell of the result is reported as:
 
@@ -44,12 +42,11 @@ For a JV or JV Subsidiary subject to the analogous Article 6.4 calculation, low_
 
 ## Domain Validation
 
-- $\mathbf{X}_0^{\mathrm{profit}}$ passes the [Ownership Interest validation](<Ownership Interest.md#validation>); in particular no Entity holds 100% of its own Profit Ownership Interests.
-- $\mathbf{ce}\land\mathbf{ee}=\mathbf{0}_N$.
+- The inputs pass the validation of [Ownership Interest.md](<Ownership Interest.md#validation>).
 
 # Operation
 
-$\operatorname{diag}$ retains the diagonal of a square matrix or builds a diagonal matrix from a vector. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise.
+$\operatorname{diag}$ retains the diagonal of a square matrix or builds a diagonal matrix from a vector. $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$, applied to the diagonal entries of a diagonal matrix. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise.
 
 ## Unit-Diagonal Function
 
@@ -73,39 +70,15 @@ $(\mathbf{Iir\text{-}payable})_{ij}=1$ means that Parent Entity $i$ may apply th
 
 ### Ownership Graph
 
-Retain CEs, Excluded Entities and members of a JV Group:
-
-$$
-\mathbf{member}
-:=
-\mathbf{ce}\lor\mathbf{ee}\lor\mathbf{jv}\lor\mathbf{jvsub}.
-$$
-
-Excluded Entities stay in the graph. They are not Parent Entities and are never payable, but they are Group Entities consolidated in the UPE's financial statements, so an interest a Parent Entity or a UPE holds through one is still its interest. Removing them would cut every chain that runs through them: a UPE that is itself an Excluded Entity would hold nothing, and the Entities below an Excluded Entity would escape the UTPR (Article 2.5.2; Commentary on Article 2.1.3 ¶18). Entities outside the group are left out.
-
-For the ordinary IIR calculation, mask the direct Profit Ownership Interest matrix to the members:
+The ratios below are read from the [Profit Ownership Graph](<Ownership Interest.md#profit-ownership-graph>), abbreviated as
 
 $$
 \boxed{
-\mathbf{X}
-:=
-\operatorname{diag}(\mathbf{member})\,\mathbf{X}_0^{\mathrm{profit}}\operatorname{diag}(\mathbf{member})
+\mathbf{X}:=\mathbf{X}^{\mathrm{profit}},\qquad\mathbf{Y}:=\mathbf{Y}^{\mathrm{profit}}
 }
 $$
 
 Treasury shares stay on the diagonal of $\mathbf{X}$. For example, if an Entity holds 20% of its own Profit Ownership Interests and another Entity holds the remaining 80%, $f$ treats the other holder as holding 100% of the outstanding interests.
-
-The corresponding direct and indirect Profit Ownership Interest matrix is abbreviated as:
-
-$$
-\boxed{
-\mathbf{Y}
-:=
-f(\mathbf{X})
-}
-$$
-
-These aliases are used throughout the ordinary IIR derivation below. The aliases $\mathbf{X}$ and $\mathbf{Y}$ apply only to the ordinary IIR calculation; Article 7.4 uses separately labelled ownership matrices.
 
 ### Net Income Inclusion Ratio
 
@@ -185,227 +158,46 @@ $$
 (\mathbf{H})_{pj}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
 $$
 
-## Investment Entity Special Rule
-
-Article 7.4 applies to the GloBE Income or Loss remaining at the Investment Entity after any allocation required under Article 3.5.
-
-### Article 7.4 Applicability Matrix
-
-Let:
-
-$$
-\mathbf{R}^{7.4}\in[0,1]^{N\times N}
-$$
-
-be given as an input. For an Investment Entity $j$, the scalar $(\mathbf{R}^{7.4})_{ij}$ is the proportion of Entity $i$'s direct Profit Ownership Interest in Entity $j$ that remains subject to Article 7.4: 1 means the entire interest is subject to Article 7.4 and 0 means none of it is. For every other Entity $j$ the entry is 1, so that interests held through Entities that are not Investment Entities count in full.
-
-For example, if the UPE holds 100% of a holding company that holds 60% of an Investment Entity, the UPE's Article 7.4 interest in the Investment Entity is 60%.
-
-The fraction is applied to the direct Profit Ownership Interest matrix before the direct and indirect Ownership Interest function $f$ is evaluated. $g$ keeps the treasury shares on the diagonal at their full ratio. The resulting Article 7.4 ownership graphs are used only to determine the MNE Group's Allocable Share.
-
-### Constituent Entity Investment Entity
-
-For an IE that is a CE, retain CEs and EEs in the MNE Group ownership graph:
-
-$$
-\mathbf{mne\text{-}member}
-:=
-\mathbf{ce}\lor\mathbf{ee}.
-$$
-
-Define the local Article 7.4 ownership matrices:
-
-$$
-\boxed{
-\mathbf{X}^{7.4}
-:=
-\operatorname{diag}(\mathbf{mne\text{-}member})
-\left(\mathbf{X}_0^{\mathrm{profit}}\odot g(\mathbf{R}^{7.4})\right)
-\operatorname{diag}(\mathbf{mne\text{-}member})
-}
-$$
-
-$$
-\boxed{
-\mathbf{Y}^{7.4}
-:=
-f\bigl(\mathbf{X}^{7.4}\bigr)
-}
-$$
-
-EEs remain in the ownership graph because they remain Entities of the MNE Group. JVs and JV Subsidiaries are excluded because each JV Group is treated separately under Article 6.4.
-
-The MNE Group's Allocable Share is the aggregate Article 7.4-adjusted direct and indirect Profit Ownership Interest held by the group UPEs in each CE Investment Entity:
-
-$$
-\boxed{
-\left(\mathbf{mne\text{-}allocable\text{-}share}^{ce}\right)^T
-:=
-\mathbf{1}_N^T
-\operatorname{diag}(\mathbf{group\text{-}upe})
-\mathbf{Y}^{7.4}
-}
-$$
-
-The group UPE indicator is used because the UPE remains the reference owner even where it is an EE and cannot itself apply the IIR.
-
-Only the rows of the group UPEs are used, so $\mathbf{Y}^{7.4}$ is not formed in full: each row is a [Row Calculation](<Ownership Interest.md#row-calculation>) with $\mathbf{A}=\mathbf{X}^{7.4}$.
-
-### JV Subsidiary Investment Entity
-
-For a JV Group, let $\mathbf{jv\text{-}member}$ identify its JV and JV Subsidiaries.
-
-Define the local Article 7.4 ownership matrices:
-
-$$
-\boxed{
-\mathbf{X}^{7.4}
-:=
-\operatorname{diag}(\mathbf{jv\text{-}member})
-\left(\mathbf{X}_0^{\mathrm{profit}}\odot g(\mathbf{R}^{7.4})\right)
-\operatorname{diag}(\mathbf{jv\text{-}member})
-}
-$$
-
-$$
-\boxed{
-\mathbf{Y}^{7.4}
-:=
-f\bigl(\mathbf{X}^{7.4}\bigr)
-}
-$$
-
-Let $\mathbf{jv}$ identify the JV of this JV Group. For each JV Subsidiary $j$ in the group, the MNE Group's Allocable Share is the Article 7.4-adjusted direct and indirect Profit Ownership Interest held by the JV in that JV Subsidiary:
-
-$$
-\boxed{
-(\mathbf{mne\text{-}allocable\text{-}share}^{jv})_j
-:=
-\mathbf{jv}^T
-\mathbf{Y}^{7.4}
-\mathbf{e}_j
-}
-\qquad
-\text{for }(\mathbf{jvsub})_j=1.
-$$
-
-This calculation is performed separately for each JV Group. Only the JV's row of $\mathbf{Y}^{7.4}$ is used, computed by [Row Calculation](<Ownership Interest.md#row-calculation>).
-
-### UPE and JV Investment Entities
-
-The Article 7.4 adjustment is not applied where the IE is itself:
-
-- a UPE; or
-- a JV rather than a JV Subsidiary.
-
-The ordinary Net Income Inclusion Ratio applies in those cases.
-
-### MNE Group's Allocable Share
-
-Define:
-
-$$
-\mathbf{ie\text{-}ce}
-:=
-\mathbf{ie}
-\odot
-\mathbf{ce}
-\odot
-(\mathbf{1}_N-\mathbf{group\text{-}upe}),
-\qquad
-\mathbf{ie\text{-}jvsub}
-:=
-\mathbf{ie}\odot\mathbf{jvsub}.
-$$
-
-The combined allocable-share vector is:
-
-$$
-\boxed{
-\mathbf{mne\text{-}allocable\text{-}share}
-:=
-\mathbf{ie\text{-}ce}
-\odot
-\mathbf{mne\text{-}allocable\text{-}share}^{ce}
-+
-\mathbf{ie\text{-}jvsub}
-\odot
-\mathbf{mne\text{-}allocable\text{-}share}^{jv}
-}
-$$
-
-Define the adjustable IE indicator:
-
-$$
-\mathbf{ie\text{-}adjustable}
-:=
-\mathbf{ie\text{-}ce}\lor\mathbf{ie\text{-}jvsub}.
-$$
-
-For each Entity $j$, define:
-
-$$
-(\mathbf{factor}^{7.4})_j
-:=
-\begin{cases}
-\dfrac{1}{(\mathbf{mne\text{-}allocable\text{-}share})_j},
-&
-(\mathbf{ie\text{-}adjustable})_j=1
-\text{ and }
-(\mathbf{mne\text{-}allocable\text{-}share})_j>0,
-\\[8pt]
-1,
-&
-\text{otherwise}.
-\end{cases}
-$$
-
-The adjusted Net Income Inclusion Ratio is:
-
-$$
-\boxed{
-\mathbf{Adjusted\text{-}net\text{-}iir}
-:=
-\mathbf{Net\text{-}iir}
-\cdot
-\operatorname{diag}(\mathbf{factor}^{7.4})
-}
-$$
-
-Only CE IEs and JV Subsidiary IEs with a positive MNE Group's Allocable Share are scaled. All other columns remain unchanged.
-
 ## Allocation of Top-up Tax
 
-For an Article 7.4 IE, $\mathbf{tt\text{-}entt}$ is the amount already determined after applying the MNE Group's Allocable Share.
-
-The final Parent-Entity-by-low-taxed-Entity allocation matrix is:
+$\mathbf{tt\text{-}entt}$ of an adjustable Investment Entity is the tax on the share $\boldsymbol{\alpha}$ of its income, and $\mathbf{Net\text{-}iir}$ is a share of its whole income. Dividing by $\boldsymbol{\alpha}$ puts both on the same base:
 
 $$
 \boxed{
-\mathbf{Iir\text{-}topup\text{-}taxes}
-:=
-\mathbf{Adjusted\text{-}net\text{-}iir}
-\cdot
-\operatorname{diag}(\mathbf{tt\text{-}entt})
+\begin{aligned}
+\mathbf{Adjusted\text{-}net\text{-}iir}&:=\mathbf{Net\text{-}iir}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}\\
+\mathbf{Iir\text{-}topup\text{-}taxes}&:=\mathbf{Adjusted\text{-}net\text{-}iir}\times\operatorname{diag}(\mathbf{tt\text{-}entt})
+\end{aligned}
 }
 $$
 
-$\mathbf{Adjusted\text{-}net\text{-}iir}$ equals $\mathbf{Net\text{-}iir}$ in every column to which Article 7.4 does not apply, so each Entity column uses the right ratio. Each non-zero cell supplies top_up_tax_payable for the corresponding IncomeInclusions row.
+Where $\boldsymbol{\alpha}=1$ the two ratios are equal. Each non-zero cell supplies top_up_tax_payable for the corresponding IncomeInclusions row.
+
+This is the adjustment of the Inclusion Ratio in the Commentary on Article 7.4.5 ¶86: a CE holds 90% of an Investment Entity, the Top-up Tax is calculated on 90 of 100 of income, and the adjusted ratio is $90\%/90\%=1$. The same division is carried into the UTPR as $\mathbf{Charged}$:
+
+$$
+\boxed{\mathbf{Charged}:=\mathbf{Net\text{-}iir}^{Q}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}+\operatorname{diag}(\mathbf{self\text{-}payable}\land\mathbf{qiir})}
+$$
+
+$(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, including a Parent Entity that pays its own Top-up Tax ($\mathbf{self\text{-}payable}$ of [Taxing Rights.md](<Taxing Rights.md#domestic-iir-on-the-parent-entity-itself>)).
 
 # Implementation Notes
 
 ### 1. Prepare the Profit Ownership Graph
 
-Mask the graph to the members. Treasury shares stay on the diagonal; $f$ and $h$ handle them.
+Take the Profit Ownership Graph from [Ownership Interest.md](<Ownership Interest.md#profit-ownership-graph>). Treasury shares stay on the diagonal; $f$ and $h$ handle them.
 
 ### 2. Correct $\mathbf{Y}$ for Each IIR-Payable Column
 
 Group the potential low-taxed Entities by their set $\mathcal{S}_j$. For each group, factorize $g(\mathbf{Y})_{\mathcal{S}_j\mathcal{S}_j}$ once and read $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{H}$ from $\mathbf{Y}$ as [above](#calculation-from-y). Columns without a Parent Entity payable under a Qualified IIR equal $\mathbf{Y}$.
 
-### 3. Calculate the Article 7.4 Allocable Share
+### 3. Allocate Top-up Tax
 
-Solve one [row](<Ownership Interest.md#row-calculation>) of the MNE Group's Article 7.4 graph for each group UPE, and one row of each JV Group's Article 7.4 graph for its JV. Combine those results only for IEs to which the Article 7.4 adjustment applies.
+Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ and multiply it by that Entity's Top-up Tax.
 
-### 4. Allocate Top-up Tax
+# Open
 
-Multiply each column of the Article 7.4-adjusted Net Income Inclusion Ratio by that Entity's Top-up Tax.
+- **Adjusted ratio above 1.** Where a Parent Entity holds more of an Investment Entity than the UPE does, such as a POPE or an Intermediate Parent Entity with minority holders above it, $\mathbf{Adjusted\text{-}net\text{-}iir}$ exceeds 1: the UPE holds 80% of a POPE that holds 60% of an Investment Entity, $\alpha=48\%$, and the POPE is allocated $60\%/48\%=125\%$ of the Top-up Tax calculated on 48% of the income. The Commentary's example has no such holder, and an Inclusion Ratio under Article 2.2.2 cannot exceed 1. The alternative reading allocates to each Parent Entity its part of the MNE Group's Allocable Share, $\operatorname{diag}(g(\mathbf{Y})^{T}\times\mathbf{group\text{-}upe})\times\mathbf{Net\text{-}iir}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}$ for a CE Investment Entity, which is 1 in this example.
+- **Paths through JV Groups.** The MNE Group's Allocable Share is read from the one graph of all members, so an interest in a CE Investment Entity held through a JV counts towards it.
+- **Parent Entities paying their own Top-up Tax.** $\mathbf{self\text{-}payable}$ enters $\mathbf{Charged}$ but not $\mathbf{Iir\text{-}topup\text{-}taxes}$ or IncomeInclusions.
+- **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.

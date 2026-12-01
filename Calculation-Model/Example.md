@@ -236,6 +236,7 @@ One row per Entity. *Given* is input; every other column is derived from the mat
 - P1 is tested with A, and P2 and P3 with C, for TCSH; for the ETR they are separated by $\mathbf{group\text{-}id}=12$.
 - IE2 shares $\mathbf{group\text{-}id}=12$ with its Minority-Owned Subgroup but forms its own ETR Calculation Group through $\operatorname{eq}(\mathbf{ie})$.
 - IE3 is a Single MOCE, yet joins IE1 in the Investment Entity group of XL.
+- The [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>) $\boldsymbol{\alpha}$ is the UPE's interest for the Investment Entities, 1 for IE1, 0.24 for IE2 and 0.2 for IE3, and 1 for every other Entity.
 
 # IIR Payability
 
@@ -306,4 +307,4 @@ Each case the documents distinguish, and the Entity that shows it.
 | Single MOCE that is an Investment Entity | IE3 |
 | QDMTT, UTPR | S; UPE, IE3 |
 
-Not covered: circular ownership, an equity-method Entity below 50%, $\mathbf{jv\text{-}excluded}$, a Minority-Owned Subgroup below a JV, Article 7.4, and changes within the Fiscal Year.
+Not covered: circular ownership, an equity-method Entity below 50%, $\mathbf{jv\text{-}excluded}$, a Minority-Owned Subgroup below a JV, an election under Article 7.5 or 7.6, a JV Subsidiary that is an Investment Entity, and changes within the Fiscal Year.

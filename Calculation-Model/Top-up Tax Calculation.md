@@ -8,6 +8,7 @@ Entity vectors are indexed by the $N$ Entities and group vectors by the $M_{Calc
 | $\mathbf{globe\text{-}income}$ | $\mathbb{R}^{N}$ | GloBE Income or Loss of each Entity |
 | $\mathbf{act}$ | $\mathbb{R}^{N}$ | Adjusted Covered Taxes of each Entity |
 | $\mathbf{sbie}$ | $\mathbb{R}_{\ge0}^{N}$ | Substance-based Income Exclusion of each Entity |
+| $\boldsymbol{\alpha}$ | $[0,1]^{N}$ | MNE Group's Allocable Share, 1 except for an Investment Entity under Article 7.4, from [Ownership Interest](<Ownership Interest.md#mne-groups-allocable-share>) |
 | $\mathbf{actt\text{-}prior}$ | $\mathbb{R}_{\ge0}^{N}$ | Additional Current Top-up Tax from recalculations of prior Fiscal Years (Article 5.4.1), already allocated to Entities on the income of those years (Article 5.2.5), from [Recalculation](#recalculation-of-earlier-fiscal-years) |
 | $\mathbf{income\text{-}adj},\mathbf{act\text{-}adj}$ | $\mathbb{R}^{M_{Calc}}$ | Adjustments to GloBE Income and to Adjusted Covered Taxes that are determined only for the group as a whole |
 | $\mathbf{qdmtt}$ | $\mathbb{R}_{\ge0}^{M_{Calc}}$ | Qualified Domestic Minimum Top-up Tax payable for the Fiscal Year |
@@ -20,11 +21,20 @@ $[x]^{+}:=\max(x,0)$, and $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$; both a
 
 # Calculation
 
+**MNE Group's share** (Articles 7.4.4, 7.4.6)
+
+$$
+\mathbf{income\text{-}entt}:=\boldsymbol{\alpha}\odot\mathbf{globe\text{-}income},\qquad
+\mathbf{sbie\text{-}entt}:=\boldsymbol{\alpha}\odot\mathbf{sbie}
+$$
+
+Investment Entities already form Full Calculation Groups of their own, so this scaling is all that Article 7.4 adds. $\mathbf{act}$ of an Investment Entity is given for the MNE Group's Allocable Share (Article 7.4.3).
+
 **Group amounts**
 
 $$
 \begin{aligned}
-\mathbf{income}&:=\mathbf{Entt\text{-}group}^{T}\times\mathbf{globe\text{-}income}+\mathbf{income\text{-}adj}\\
+\mathbf{income}&:=\mathbf{Entt\text{-}group}^{T}\times\mathbf{income\text{-}entt}+\mathbf{income\text{-}adj}\\
 \mathbf{tax}&:=\mathbf{Entt\text{-}group}^{T}\times\mathbf{act}+\mathbf{act\text{-}adj}\\
 \mathbf{positive}&:=\mathbf{income}>0\\
 \mathbf{expected}&:=r\cdot\mathbf{income}
@@ -60,7 +70,7 @@ $$
 \begin{aligned}
 \mathbf{etr}&:=\mathbf{positive}\odot\mathbf{numerator}\odot\mathbf{income}^{\dagger}\\
 \mathbf{tt\text{-}percent}&:=\mathbf{positive}\odot\mathbf{shortfall}\odot\mathbf{income}^{\dagger}\\
-\mathbf{excess\text{-}profit}&:=\left[\mathbf{income}-\mathbf{Entt\text{-}group}^{T}\times\mathbf{sbie}\right]^{+}
+\mathbf{excess\text{-}profit}&:=\left[\mathbf{income}-\mathbf{Entt\text{-}group}^{T}\times\mathbf{sbie\text{-}entt}\right]^{+}
 \end{aligned}
 $$
 
@@ -102,8 +112,8 @@ Each of the three parts of $\mathbf{gross}$ has its own allocation key. The QDMT
 $$
 \begin{aligned}
 \boldsymbol{\theta}&:=\mathbf{tt\text{-}group}\odot\mathbf{gross}^{\dagger}\\
-\mathbf{key}&:=[\mathbf{globe\text{-}income}]^{+}\\
-\mathbf{key\text{-}4.1.5}&:=(\mathbf{act}<0)\odot\left[r\cdot\mathbf{globe\text{-}income}-\mathbf{act}\right]^{+}\\
+\mathbf{key}&:=[\mathbf{income\text{-}entt}]^{+}\\
+\mathbf{key\text{-}4.1.5}&:=(\mathbf{act}<0)\odot\left[r\cdot\mathbf{income\text{-}entt}-\mathbf{act}\right]^{+}\\
 \mathbf{A}(\mathbf{k})&:=\operatorname{diag}(\mathbf{k})\times\mathbf{Entt\text{-}group}\times\operatorname{diag}\left(\mathbf{Entt\text{-}group}^{T}\times\mathbf{k}\right)^{\dagger}
 \end{aligned}
 $$

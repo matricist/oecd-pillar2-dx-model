@@ -391,7 +391,7 @@
           <globe:QUTPR>
             <globe:Art9.3>false</globe:Art9.3>
             <globe:AggOwnership>0.0</globe:AggOwnership>
-            <globe:UPEOwnership>true</globe:UPEOwnership>
+            <globe:UPEOwnership>false</globe:UPEOwnership>
           </globe:QUTPR>
         </globe:CE>
         <globe:CE>
@@ -990,7 +990,7 @@
                 <globe:FANIL>400</globe:FANIL>
                 <globe:AdjustedFANIL>400</globe:AdjustedFANIL>
                 <globe:NetGlobeIncome>
-                  <globe:Total>400</globe:Total>
+                  <globe:Total>320</globe:Total>
                 </globe:NetGlobeIncome>
                 <globe:IncomeTaxExpense>0</globe:IncomeTaxExpense>
                 <globe:ETRRate>0.0</globe:ETRRate>
@@ -999,8 +999,8 @@
                   <globe:Total>0</globe:Total>
                   <globe:AggregrateCurrentTax>0</globe:AggregrateCurrentTax>
                 </globe:AdjustedCoveredTax>
-                <globe:ExcessProfits>400</globe:ExcessProfits>
-                <globe:TopUpTax>60</globe:TopUpTax>
+                <globe:ExcessProfits>320</globe:ExcessProfits>
+                <globe:TopUpTax>48</globe:TopUpTax>
                 <globe:ExcessNegTaxExpense>
                   <globe:PriorYearBalance>0</globe:PriorYearBalance>
                   <globe:GeneratedInRFY>0</globe:GeneratedInRFY>
@@ -1252,7 +1252,7 @@
                 <globe:FANIL>100</globe:FANIL>
                 <globe:AdjustedFANIL>100</globe:AdjustedFANIL>
                 <globe:NetGlobeIncome>
-                  <globe:Total>100</globe:Total>
+                  <globe:Total>24</globe:Total>
                 </globe:NetGlobeIncome>
                 <globe:IncomeTaxExpense>0</globe:IncomeTaxExpense>
                 <globe:ETRRate>0.0</globe:ETRRate>
@@ -1261,8 +1261,8 @@
                   <globe:Total>0</globe:Total>
                   <globe:AggregrateCurrentTax>0</globe:AggregrateCurrentTax>
                 </globe:AdjustedCoveredTax>
-                <globe:ExcessProfits>100</globe:ExcessProfits>
-                <globe:TopUpTax>15</globe:TopUpTax>
+                <globe:ExcessProfits>24</globe:ExcessProfits>
+                <globe:TopUpTax>4</globe:TopUpTax>
                 <globe:ExcessNegTaxExpense>
                   <globe:PriorYearBalance>0</globe:PriorYearBalance>
                   <globe:GeneratedInRFY>0</globe:GeneratedInRFY>
@@ -1275,7 +1275,7 @@
         </globe:ETR>
       </globe:GLoBETax>
       <globe:LowTaxJurisdiction>
-        <globe:TopUpTaxAmount>135</globe:TopUpTaxAmount>
+        <globe:TopUpTaxAmount>112</globe:TopUpTaxAmount>
         <globe:LTCE>
           <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE1</globe:TIN>
           <globe:IIR>
@@ -1328,7 +1328,7 @@
           <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE2</globe:TIN>
           <globe:IIR>
             <globe:NetGlobeIncome>100</globe:NetGlobeIncome>
-            <globe:TopUpTax>15</globe:TopUpTax>
+            <globe:TopUpTax>4</globe:TopUpTax>
             <globe:ParentEntity>
               <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-P2</globe:TIN>
               <globe:ResCountryCode>HM</globe:ResCountryCode>
@@ -1344,13 +1344,13 @@
           <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE3</globe:TIN>
           <globe:IIR>
             <globe:NetGlobeIncome>100</globe:NetGlobeIncome>
-            <globe:TopUpTax>15</globe:TopUpTax>
+            <globe:TopUpTax>3</globe:TopUpTax>
           </globe:IIR>
         </globe:LTCE>
         <globe:UTPR>
           <globe:UTPRCalculation>
-            <globe:TotalUTPRTopUpTax>15</globe:TotalUTPRTopUpTax>
-            <globe:Article2.5.1TopUpTax>15</globe:Article2.5.1TopUpTax>
+            <globe:TotalUTPRTopUpTax>3</globe:TotalUTPRTopUpTax>
+            <globe:Article2.5.1TopUpTax>3</globe:Article2.5.1TopUpTax>
           </globe:UTPRCalculation>
         </globe:UTPR>
       </globe:LowTaxJurisdiction>
@@ -2263,8 +2263,8 @@
         <globe:Employees>60</globe:Employees>
         <globe:TangibleAssetValue>1200</globe:TangibleAssetValue>
         <globe:UTPRPercentage>1.0</globe:UTPRPercentage>
-        <globe:UTPRTopUpTaxAttributed>145</globe:UTPRTopUpTaxAttributed>
-        <globe:AddCashTaxExpense>145</globe:AddCashTaxExpense>
+        <globe:UTPRTopUpTaxAttributed>133</globe:UTPRTopUpTaxAttributed>
+        <globe:AddCashTaxExpense>133</globe:AddCashTaxExpense>
         <globe:UTPRTopUpTaxCarriedForward>0</globe:UTPRTopUpTaxCarriedForward>
       </globe:Attribution>
       <globe:AdditionalDataPoint>

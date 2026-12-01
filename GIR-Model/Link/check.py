@@ -121,6 +121,20 @@ covered_upe = (Iir_payable.T.astype(int) @ upe) > 0
 upper_ipe = ((C & ~samejur).T.astype(int) @ ipe) > 0
 self_payable = self_iir & ~covered_same & (pope | (ipe & ~covered_upe & ~upper_ipe))
 
+# Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
+g_unit = lambda A: A - np.diag(np.diag(A)) + I
+R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6 election in the example
+ie_adj = ie & ((ce & ~group_upe) | jvsub)
+X_iir = np.diag(ce | ee | jvt | jvsub) @ (X0 * g_unit(R74)) @ np.diag(ce | ee | jvt | jvsub)
+Y_iir = f(X_iir)
+Ref = np.outer(group_upe, ce & ~group_upe) + J @ np.diag(jvsub)
+alpha = 1 - ie_adj + ie_adj * ((Ref * Y_iir).T @ one)
+
+
+def h(X, S):
+    """Ownership with the Parent Entities of S absorbing, column by column."""
+    return np.stack([f(X @ np.diag(1 - S[:, j]))[:, j] for j in range(N)], axis=1)
+
 # ================================================================ Link
 B = "GLOBE_OECD/GLOBEBody/GeneralSection/"
 CS = B + "CorporateStructure/"
@@ -332,7 +346,7 @@ filing = {"transmitting": "US", "receiving": "US", "message_ref": "US2025-GIR-00
           "cfs": "GIR501", "fas": "US GAAP", "currency": "EUR", "name_mne": "Example Group",
           "version": "1.0", "sending_entity": "TIN-UPE", "contact": "tax@example.com", "warning": "Example data",
           "additional_info": "Return of the example group of the Calculation Model"}
-utpr_cash = {"XQ": 145}                                                # additional cash tax expense by jurisdiction
+utpr_cash = {"XQ": 133}                                                # additional cash tax expense by jurisdiction
 
 # ================================================================ Input: detail (example)
 # Every table is a list of rows. A row names the Entity it belongs to; a row of a group-level
@@ -527,12 +541,13 @@ g_ship, g_anc = EG.T @ ship_income, EG.T @ anc_income
 ship_cap = 0.5 * pos(g_ship)
 ship_excess = pos(g_anc - ship_cap)                                    # Qualified Ancillary income above the 50% cap
 income_adj, act_adj = ship_excess, np.array(grp(loss_dta))
-g_income, g_tax = EG.T @ globe_income + income_adj, EG.T @ act + act_adj
+income_entt, sbie_entt = alpha * globe_income, alpha * sbie            # MNE Group's share (Article 7.4)
+g_income, g_tax = EG.T @ income_entt + income_adj, EG.T @ act + act_adj
 g_pos, g_expected = g_income > 0, r_min * g_income
 ente_used = g_pos * np.minimum(ente_prior, pos(g_tax))
 etr = g_pos * (pos(g_tax) - ente_used) * dag(pos(g_income))
 tt_percent = g_pos * pos(r_min - etr)
-excess = pos(g_income - EG.T @ sbie)
+excess = pos(g_income - EG.T @ sbie_entt)
 art415 = ~g_pos & (g_tax < 0) & (g_tax < g_expected)
 actt415 = (art415 & ~ente_elected) * (g_expected - g_tax)
 ente_generated = g_pos * pos(-g_tax) + (art415 & ente_elected) * (g_expected - g_tax)
@@ -541,28 +556,24 @@ regular = tt_percent * excess
 gross = regular + actt415 + EG.T @ actt_prior
 tt_group = ~safe * pos(gross - qdmtt)
 theta = tt_group * dag(gross)
-key = pos(globe_income)
-key415 = ((act < 0) & (act < r_min * globe_income)) * (r_min * globe_income - act)
+key = pos(income_entt)
+key415 = ((act < 0) & (act < r_min * income_entt)) * (r_min * income_entt - act)
 alloc = lambda k: np.diag(k) @ EG @ np.diag(dag(EG.T @ k))
 tt_entt = alloc(key) @ (theta * regular) + alloc(key415) @ (theta * actt415) + (EG @ theta) * actt_prior
 assert np.allclose(EG.T @ tt_entt, tt_group)
 
 # IIR under Qualified IIRs: Net Income Inclusion Ratio
-d0 = np.diag(X0).copy()
-X_iir = np.diag(member) @ ((X0 - np.diag(d0)) / (1 - d0)[None, :]) @ np.diag(member)
-Y_iir = f(X_iir)
 Qpay = (np.diag(qiir) @ Iir_payable).astype(float)
-net, unpaid = np.zeros((N, N)), np.eye(N)
-for _ in range(4 * N):
-    flow = X_iir @ unpaid
-    net, unpaid = net + flow * Qpay, flow * (1 - Qpay)
+H = h(X_iir, Qpay)
+net = H * Qpay
 gross_iir = Y_iir * Qpay
+adj = np.diag(dag(alpha))                                              # division by the MNE Group's Allocable Share
+charged = net @ adj + np.diag((self_payable & qiir).astype(float))
 
 # UTPR
-charged = net + np.diag((self_payable & qiir).astype(float))
-gY = Y_iir - np.diag(np.diag(Y_iir)) + np.eye(N)
-residual = np.diag(upe) @ gY @ (np.eye(N) - charged)
-utpr_ratio = ((residual.T @ one) > 1e-12) * pos(1 - charged.T @ one)
+residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay)) @ np.diag(1 - (self_payable & qiir))
+base = ~jvmember + jvmember * (adj @ Y_iir.T @ group_upe)
+utpr_ratio = ((residual.T @ one) > 1e-12) * pos(base - charged.T @ one)
 utpr_tt = utpr_ratio * tt_entt
 utpr_total = utpr_tt.sum()
 qutpr, utpr_zero = jv("qutpr").astype(bool), np.zeros(M, bool)
@@ -774,9 +785,9 @@ inline_tin(PE_ + "/TIN", par)
 value(PE_ + "/ResCountryCode", [iso[jur[k]] for k in par])
 value(PE_ + "/OtherOwnershipAllocation", [whole((1 - Y_iir[k, j]) * globe_income[j]) for k, j in zip(par, low)])
 value(PE_ + "/InclusionRatio", [ratio4(Y_iir[k, j]) for k, j in zip(par, low)])
-value(PE_ + "/TopUpTaxShare", [whole(gross_iir[k, j] * tt_entt[j]) for k, j in zip(par, low)])
-value(PE_ + "/IIROffSet", [whole((gross_iir[k, j] - net[k, j]) * tt_entt[j]) for k, j in zip(par, low)])
-value(PE_ + "/TopUpTax", [whole(net[k, j] * tt_entt[j]) for k, j in zip(par, low)])
+value(PE_ + "/TopUpTaxShare", [whole(gross_iir[k, j] * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
+value(PE_ + "/IIROffSet", [whole((gross_iir[k, j] - net[k, j]) * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
+value(PE_ + "/TopUpTax", [whole(net[k, j] * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
 sec_utpr = np.array([utpr_tt[(EJx[:, int(c)] > 0)].sum() for c in np.flatnonzero(sec)])
 upe_sec = (S_J @ (EJx.T @ upe)) > 0                                     # section of the UPE jurisdiction
 sh_sec = upe_sec & utpr_sh & (sec_tt > 0)                               # Transitional UTPR Safe Harbour in place of the calculation
@@ -993,7 +1004,7 @@ value(SM + "/JurWithTaxingRights/DiffDomesticTut",
 value(JS + "/LocalCurrency", pick(S_J, [local_currency.get(j) for j in jurs] + [None]))
 
 # ---- Summary: effect of the SBIE
-g_sbie = EG.T @ sbie
+g_sbie = EG.T @ sbie_entt
 show = has_rights & full
 value(SM + "/SBIE/NotApplicable", [bool(v) for v in (g_sbie == 0)[gi_]], show)
 value(SM + "/SBIE/NoTut", [bool(v) for v in ((g_sbie > 0) & (tt_percent > 0) & (excess == 0))[gi_]], show)

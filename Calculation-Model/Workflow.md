@@ -33,14 +33,15 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 ## 3. Top-up Tax Calculation
 
 1. [Minority-Owned Subgroups](<Subgroups.md#minority-owned-subgroups>)
-2. [ETR Calculation Group](<Group.md#etr-calculation-group>)
-3. GloBE De Minimis — document pending
-4. [Top-up Tax Calculation](<Top-up Tax Calculation.md>)
+2. [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>)
+3. [ETR Calculation Group](<Group.md#etr-calculation-group>)
+4. GloBE De Minimis — document pending
+5. [Top-up Tax Calculation](<Top-up Tax Calculation.md>)
 
 ## 4. Applying IIR
 
 1. Side by Side Safe harbour — document pending
-2. [Location of Flow-through Entities](<Location.md#fixed-point>): repeat 3.2 to 3.4 until the location state no longer changes
+2. [Location of Flow-through Entities](<Location.md#fixed-point>): repeat 3.3 to 3.5 until the location state no longer changes
 3. [Taxing Rights](<Taxing Rights.md>)
 4. [IIR](IIR.md)
 
