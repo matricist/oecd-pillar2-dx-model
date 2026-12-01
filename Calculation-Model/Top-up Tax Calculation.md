@@ -140,6 +140,19 @@ provided that a group with $\mathbf{actt\text{-}4.1.5}>0$ has at least one Entit
 
 $\mathbf{tt\text{-}entt}$ is the Top-up Tax of each Entity. It decides which Flow-through Entities are [required to apply an IIR](<Location.md#required-to-apply-an-iir>), and with the final location it is the Top-up Tax used in [IIR](IIR.md).
 
+**GloBE Income for the IIR** (Articles 5.4.2, 5.4.3)
+
+Where a group has Top-up Tax without Net GloBE Income, the GloBE Income of each of its Entities for Article 2.2.2 is the Top-up Tax allocated to it divided by the Minimum Rate, and its GloBE Loss is disregarded:
+
+$$
+\begin{aligned}
+\mathbf{deemed}&:=\mathbf{Entt\text{-}group}\times\left(\neg\mathbf{positive}\land(\mathbf{tt\text{-}group}>0)\right)\\
+\mathbf{iir\text{-}income}&:=\neg\mathbf{deemed}\odot\mathbf{globe\text{-}income}+\mathbf{deemed}\odot\mathbf{tt\text{-}entt}/r
+\end{aligned}
+$$
+
+Without Net GloBE Income there is no $\mathbf{regular}$ part, so $\mathbf{tt\text{-}entt}$ is then the Additional Current Top-up Tax of both Articles together. $\mathbf{iir\text{-}income}$ gives the Inclusion Ratio of Article 2.2.2 a positive denominator and is reported in the return. It does not change the allocation in [IIR](IIR.md), which reads the ratio from ownership.
+
 # Recalculation of Earlier Fiscal Years
 
 Where a Fiscal Year $\tau$ is recalculated in year $t$ (Articles 4.6.1 and 5.4.1), the whole calculation of $\tau$ is run again with the corrected input. Let $\mathbf{tt\text{-}entt}_\tau^{\mathrm{re}}$ and $\mathbf{tt\text{-}group}_\tau^{\mathrm{re}}$ be its results and $\mathbf{tt\text{-}entt}_\tau$, $\mathbf{tt\text{-}group}_\tau$ those filed. The increase of each group is Additional Current Top-up Tax of year $t$, already allocated to the Entities of year $\tau$:

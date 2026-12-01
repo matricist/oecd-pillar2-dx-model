@@ -205,7 +205,3 @@ Group the potential low-taxed Entities by their set $\mathcal{S}_j$. For each gr
 ### 3. Allocate Top-up Tax
 
 Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ and multiply it by that Entity's Top-up Tax.
-
-# Open
-
-- **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.

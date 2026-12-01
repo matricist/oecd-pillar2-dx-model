@@ -566,6 +566,8 @@ key415 = ((act < 0) & (act < r_min * income_entt)) * (r_min * income_entt - act)
 alloc = lambda k: np.diag(k) @ EG @ np.diag(dag(EG.T @ k))
 tt_entt = alloc(key) @ (theta * regular) + alloc(key415) @ (theta * actt415) + (EG @ theta) * actt_prior
 assert np.allclose(EG.T @ tt_entt, tt_group)
+deemed = (EG @ (~g_pos & (tt_group > 0))) > 0                         # Top-up Tax without Net GloBE Income (Articles 5.4.2, 5.4.3)
+iir_income = ~deemed * globe_income + deemed * tt_entt / r_min
 
 # IIR under Qualified IIRs: Net Income Inclusion Ratio
 Qpay = (np.diag(qiir) @ Iir_payable).astype(float)
@@ -782,7 +784,7 @@ relation(LT + "/LTCE", L)
 inline_tin(LT + "/LTCE/TIN", [int(e) for e in ltce])
 relation(LT + "/LTCE/IIR", np.eye(len(ltce), dtype=int))
 presence(LT + "/LTCE/IIR/NetGlobeIncome", [1] * len(ltce))
-value(LT + "/LTCE/IIR/NetGlobeIncome", [whole(globe_income[e]) for e in ltce])
+value(LT + "/LTCE/IIR/NetGlobeIncome", [whole(iir_income[e]) for e in ltce])
 value(LT + "/LTCE/IIR/TopUpTax", [whole(tt_entt[e]) for e in ltce])
 R, Q = cells((Qpay + np.diag(1 - u_self))[:, ltce].T)                                           # LTCE rows x Parent Entities
 relation(LT + "/LTCE/IIR/ParentEntity", R)
@@ -791,7 +793,7 @@ par = [int(k) for k in np.argmax(Q, axis=1)]
 low = [int(ltce[j]) for j in np.argmax(R, axis=0)] if R.shape[1] else []
 inline_tin(PE_ + "/TIN", par)
 value(PE_ + "/ResCountryCode", [iso[jur[k]] for k in par])
-value(PE_ + "/OtherOwnershipAllocation", [whole((1 - gross_iir[k, j]) * globe_income[j]) for k, j in zip(par, low)])
+value(PE_ + "/OtherOwnershipAllocation", [whole((1 - gross_iir[k, j]) * iir_income[j]) for k, j in zip(par, low)])
 value(PE_ + "/InclusionRatio", [ratio4(gross_iir[k, j]) for k, j in zip(par, low)])
 value(PE_ + "/TopUpTaxShare", [whole(gross_iir[k, j] * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
 value(PE_ + "/IIROffSet", [whole((gross_iir[k, j] - net[k, j]) * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
