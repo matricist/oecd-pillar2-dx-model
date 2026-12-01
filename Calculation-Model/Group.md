@@ -46,12 +46,11 @@ $$
 $$
 \begin{aligned}
 \mathbf{mosg\text{-}id}&:=\mathbf{Mosg}^{T}\times\mathbf{idx}+(\mathbf{smoce}\land\neg\mathbf{ie})\odot\mathbf{idx}\\
-\mathbf{group\text{-}id}&:=\mathbf{stateless}\odot\mathbf{idx}\\
-&\quad+\neg\mathbf{stateless}\odot\left(\mathbf{mosg\text{-}id}+(\mathbf{mosg\text{-}id}=0)\odot\mathbf{jv\text{-}id}\right)
+\mathbf{group\text{-}id}&:=\operatorname{first}\left(\mathbf{stateless}\odot\mathbf{idx},\;\mathbf{mosg\text{-}id},\;\mathbf{jv\text{-}id}\right)
 \end{aligned}
 $$
 
-$\mathbf{group\text{-}id}$ is the index of the Entity itself for a Stateless Entity, otherwise of its top-level MOPE, otherwise of its top-level JV, and 0 otherwise. A Single MOCE is its own top-level MOPE unless it is an Investment Entity: Article 5.6.2 does not apply to a MOCE that is an Investment Entity, so it keeps the identifier of the main MNE Group or of its JV Group and joins the Investment Entities of its jurisdiction through $\mathbf{ie}$ in the key below.
+$\operatorname{first}$ takes, for each Entity, the first of its arguments that is not 0: $\operatorname{first}(\mathbf{a},\mathbf{b}):=\mathbf{a}+(\mathbf{a}=0)\odot\mathbf{b}$, applied from the left. $\mathbf{group\text{-}id}$ is the index of the Entity itself for a Stateless Entity, otherwise of its top-level MOPE, otherwise of its top-level JV, and 0 otherwise. A Single MOCE is its own top-level MOPE unless it is an Investment Entity: Article 5.6.2 does not apply to a MOCE that is an Investment Entity, so it keeps the identifier of the main MNE Group or of its JV Group and joins the Investment Entities of its jurisdiction through $\mathbf{ie}$ in the key below.
 
 **Full Calculation Groups**
 

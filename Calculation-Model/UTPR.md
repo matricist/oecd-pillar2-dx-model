@@ -9,8 +9,7 @@ All inputs are for the same $N$ Entities and $M$ jurisdictions.
 | $\mathbf{Y},\boldsymbol{\alpha}$ | $[0,1]^{N\times N}$, $[0,1]^{N}$ | Direct and indirect Profit Ownership Interests and the MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
 | $\mathbf{jvmember}$ | $\{0,1\}^{N\times1}$ | JV Group members, from [Subgroups](<Subgroups.md#jv-groups>) |
 | $g$ | | Unit-diagonal function, $g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N$, from [IIR](<IIR.md#unit-diagonal-function>) |
-| $\mathbf{Iir\text{-}payable}$ | $\{0,1\}^{N\times N}$ | IIR payability, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
-| $\mathbf{u}$ | $\{0,1\}^{N\times1}$ | 0 for an Entity that pays its own Top-up Tax under a Qualified IIR, 1 otherwise, from [IIR](<IIR.md#net-income-inclusion-ratio>) |
+| $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | Payability, with a Parent Entity that pays its own Top-up Tax on the diagonal, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{group\text{-}upe},\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | UPEs (including a UPE that is an Excluded Entity) and Entities in a Qualified IIR jurisdiction, from [Taxing Rights](<Taxing Rights.md>) |
 | $\mathbf{tt\text{-}entt}$ | $\mathbb{R}_{\ge0}^{N}$ | Top-up Tax of each Entity, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>) |
 | $\mathbf{ce},\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | CEs and Investment Entities |
@@ -27,20 +26,20 @@ The Top-up Tax of a low-taxed Entity goes to the UTPR to the extent that no Qual
 
 ## Charge under a Qualified IIR
 
-Only a Qualified IIR counts. With $\mathbf{Q}:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Iir\text{-}payable}$, $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, from [IIR](<IIR.md#allocation-of-top-up-tax>). It includes a Parent Entity that pays its own Top-up Tax.
+Only a Qualified IIR counts. With $\mathbf{Q}:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Payable}$, $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, from [IIR](<IIR.md#allocation-of-top-up-tax>). It includes a Parent Entity that pays its own Top-up Tax.
 
 ## UPE Residual
 
 $\mathbf{Residual}$ is the part of each UPE's interest in an Entity that reaches the UPE without having been charged under a Qualified IIR. A UPE counts as holding all of itself. A UPE that is an Excluded Entity counts too: it applies no IIR, but Article 2.5.2 looks at the UPE's Ownership Interests whatever the UPE is.
 
 $$
-\boxed{\mathbf{Residual}:=\operatorname{diag}(\mathbf{group\text{-}upe})\times\left(g(\mathbf{H})\odot(\mathbf{1}_{N\times N}-\mathbf{Q})\right)\times\operatorname{diag}(\mathbf{u})}
+\boxed{\mathbf{Residual}:=\operatorname{diag}(\mathbf{group\text{-}upe})\times\left(g(\mathbf{H})\odot(\mathbf{1}_{N\times N}-\mathbf{Q})\right)}
 $$
 
 $\mathbf{H}$ already leaves out every path through a Parent Entity that pays under a Qualified IIR, so for a UPE $u$ and an Entity $j\ne u$, $(\mathbf{Residual})_{uj}=(\mathbf{H})_{uj}$ is the UPE's interest in $j$ that no Qualified IIR charges.
 
 - A UPE that itself pays for $j$ under a Qualified IIR has no residual in $j$: the factor $\mathbf{1}_{N\times N}-\mathbf{Q}$.
-- An Entity that pays its own Top-up Tax under a Qualified IIR leaves no residual to anyone: the right factor.
+- An Entity that pays its own Top-up Tax under a Qualified IIR leaves no residual to anyone: its column of $\mathbf{H}$ is zero, and its own cell has $\mathbf{Q}$.
 - Paths through another UPE count, as do paths through an Excluded Entity.
 
 ## UTPR Top-up Tax
@@ -71,7 +70,8 @@ The Total UTPR Top-up Tax Amount is divided among the UTPR jurisdictions, half o
 
 $$
 \begin{aligned}
-\mathbf{utpr\text{-}jur}&:=\mathbf{qutpr\text{-}impl}\land\left(\neg\mathbf{utpr\text{-}zero}\lor\left[\mathbf{qutpr\text{-}impl}^{T}\times\neg\mathbf{utpr\text{-}zero}=0\right]\right)\\
+\mathbf{avail}&:=\mathbf{qutpr\text{-}impl}\land\neg\mathbf{utpr\text{-}zero}\\
+\mathbf{utpr\text{-}jur}&:=\mathbf{avail}\lor\left(\mathbf{qutpr\text{-}impl}\land(\mathbf{avail}^{T}\times\mathbf{1}_M=0)\right)\\
 \mathbf{Data}&:=\operatorname{diag}(\mathbf{ce}\land\neg\mathbf{ie})\times(\mathbf{emp}\;\;\mathbf{tan})\\
 \mathbf{Data\text{-}jur}&:=\operatorname{diag}(\mathbf{utpr\text{-}jur})\times\mathbf{Entt\text{-}jur}^{T}\times\mathbf{Data}\\
 \mathbf{utpr\text{-}percentage}&:=\mathbf{Data\text{-}jur}\times\operatorname{diag}\left(\mathbf{Data\text{-}jur}^{T}\times\mathbf{1}_M\right)^{\dagger}\times\begin{pmatrix}0.5\\0.5\end{pmatrix}\\
@@ -79,7 +79,7 @@ $$
 \end{aligned}
 $$
 
-- $\mathbf{utpr\text{-}jur}$ leaves out a jurisdiction that has not yet collected a prior-year amount, unless that is true of every UTPR jurisdiction (Articles 2.6.3 and 2.6.4).
+- $\mathbf{avail}$ marks the UTPR jurisdictions that have collected their prior-year amounts. $\mathbf{utpr\text{-}jur}$ is those, or every UTPR jurisdiction where there is none (Articles 2.6.3 and 2.6.4).
 - $\mathbf{Data}$ counts CEs only, and no Investment Entities (Article 2.6.2(a)); JVs and JV Subsidiaries are not CEs.
 - $\mathbf{utpr\text{-}amount}$ is the UTPR Top-up Tax Amount of each jurisdiction.
 

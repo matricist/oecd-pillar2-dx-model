@@ -329,14 +329,14 @@ $$
 
 # Jurisdiction Section: Low-Tax Jurisdiction
 
-Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Calculation-Model/UTPR.md>), $\mathbf{u}$ and $\mathbf{Gross\text{-}iir}$ of [IIR](<../../Calculation-Model/IIR.md#net-income-inclusion-ratio>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Calculation-Model/Ownership Interest.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
+Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Calculation-Model/UTPR.md>), $\mathbf{Gross\text{-}iir}$ of [IIR](<../../Calculation-Model/IIR.md#net-income-inclusion-ratio>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Calculation-Model/Ownership Interest.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
 
 | Output | Link |
 | --- | --- |
 | `TopUpTaxAmount` | $\mathbf{Unit\text{-}section}\times\mathbf{tt\text{-}group}$ of the units |
 | `LTCE` | One row per Entity with $\mathbf{tt\text{-}entt}>0$, under its section |
 | `LTCE/IIR` | One row per `LTCE`: `NetGlobeIncome` is $\mathbf{iir\text{-}income}$ of [Top-up Tax Calculation](<../../Calculation-Model/Top-up Tax Calculation.md>), `TopUpTax` is $\mathbf{tt\text{-}entt}$ |
-| `LTCE/IIR/ParentEntity` | $\operatorname{cells}$ of the `LTCE` columns of $(\mathbf{Q}\lor\operatorname{diag}(\mathbf{1}_N-\mathbf{u}))^{T}$: one row per Parent Entity $k$ payable for Entity $j$ under a Qualified IIR, including an Entity that pays its own Top-up Tax |
+| `LTCE/IIR/ParentEntity` | $\operatorname{cells}$ of the `LTCE` columns of $\mathbf{Q}^{T}$: one row per Parent Entity $k$ payable for Entity $j$ under a Qualified IIR, including an Entity that pays its own Top-up Tax |
 | `InclusionRatio` | $(\mathbf{Gross\text{-}iir})_{kj}$ |
 | `OtherOwnershipAllocation` | $(1-(\mathbf{Gross\text{-}iir})_{kj})\cdot(\mathbf{iir\text{-}income})_j$ |
 | `TopUpTaxShare` | $(\mathbf{Gross\text{-}iir})_{kj}\cdot\alpha_j^{\dagger}\cdot(\mathbf{tt\text{-}entt})_j$ |

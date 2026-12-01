@@ -339,11 +339,7 @@ $g$ keeps the treasury shares on the diagonal at their full ratio. In a column t
 
 # MNE Group's Allocable Share
 
-The reference owner of a CE is every group UPE, and that of a JV Subsidiary is its top-level JV, since a JV Group is calculated as if the JV were its UPE (Article 6.4.1(a)):
-
-$$
-\mathbf{Ref}:=\mathbf{group\text{-}upe}\times(\mathbf{ce}\land\neg\mathbf{group\text{-}upe})^{T}+\mathbf{J}\times\operatorname{diag}(\mathbf{jvsub})
-$$
+It is measured from the reference owners of each Entity, $\mathbf{Ref}$ of [Subgroups](<Subgroups.md#minority-owned-subgroups>): every group UPE for a CE, and the top-level JV for a JV Subsidiary.
 
 The MNE Group's Allocable Share (Article 7.4.4) is the interest of the reference owners in an adjustable Investment Entity, and 1 for every other Entity:
 

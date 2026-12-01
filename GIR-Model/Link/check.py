@@ -91,7 +91,8 @@ J = np.diag(jvt) @ (Ib | C)
 jvmember = jvt | jvsub
 ord_ce = ce & ~jvmember
 S_grp = np.outer(ord_ce, ord_ce) | ((J.T.astype(int) @ J.astype(int)) > 0)
-mocec = (ord_ce & ~group_upe & (upe_own <= .3 + 1e-12)) | (jvsub & ((J * Y).T @ one <= .3 + 1e-12))
+Ref = np.outer(group_upe, ce & ~group_upe) + J @ np.diag(jvsub)                 # reference owners
+mocec = (Ref.sum(axis=0) > 0) & ((Ref * Y).T @ one <= .3 + 1e-12)
 Cm = (np.diag(mocec) @ C @ np.diag(mocec)).astype(bool) & S_grp
 mope = ((Cm.astype(int) @ one) > 0) & ~((Cm.T.astype(int) @ one) > 0)
 Mosg = (np.diag(mope) @ (Ib | C) @ np.diag(mocec)).astype(bool) & S_grp
@@ -130,7 +131,6 @@ R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6
 ie_adj = ie & ((ce & ~group_upe) | jvsub)
 X_iir = m_group(X0 * g_unit(R74))
 Y_iir = f(X_iir)
-Ref = np.outer(group_upe, ce & ~group_upe) + J @ np.diag(jvsub)
 alpha = 1 - ie_adj + ie_adj * ((Ref * Y_iir).T @ one)
 
 
@@ -566,30 +566,31 @@ theta = tt_group * dag(gross)
 key = pos(income_entt)
 key415 = ((act < 0) & (act < r_min * income_entt)) * (r_min * income_entt - act)
 alloc = lambda k: np.diag(k) @ EG @ np.diag(dag(EG.T @ k))
-tt_entt = alloc(key) @ (theta * regular) + alloc(key415) @ (theta * actt415) + (EG @ theta) * actt_prior
+parts = [(regular, key), (actt415, key415), (EG.T @ actt_prior, actt_prior)]         # each part of gross with its key
+tt_entt = sum(alloc(k) @ (theta * p) for p, k in parts)
 assert np.allclose(EG.T @ tt_entt, tt_group)
 deemed = (EG @ (~g_pos & (tt_group > 0))) > 0                         # Top-up Tax without Net GloBE Income (Articles 5.4.2, 5.4.3)
 iir_income = ~deemed * globe_income + deemed * tt_entt / r_min
 
 # IIR under Qualified IIRs: Net Income Inclusion Ratio
-Qpay = (np.diag(qiir) @ Iir_payable).astype(float)
+Qpay = (np.diag(qiir) @ Payable).astype(float)                         # Q: payable under a Qualified IIR, itself included
 H = h(X_iir, Qpay)
-u_self = 1 - (self_payable & qiir)                                       # 0 where an Entity pays its own Top-up Tax under a Qualified IIR
-net = (H * Qpay) @ np.diag(u_self) + np.diag(1 - u_self)                         # Net-iir^Q
-net_all = (H * Iir_payable) @ np.diag(u_self) + np.diag(self_payable.astype(float))   # Net-iir
-gross_iir = Y_iir * Iir_payable + np.diag(self_payable.astype(float))
+net = g_unit(H) * Qpay                                                 # Net-iir^Q
+net_all = g_unit(H) * Payable                                          # Net-iir
+gross_iir = g_unit(Y_iir) * Payable
 adj = np.diag(dag(alpha))                                              # division by the MNE Group's Allocable Share
 charged = net @ adj
 iir_topup = net_all @ adj @ np.diag(tt_entt)
 
 # UTPR
-residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay)) @ np.diag(u_self)
+residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay))
 base = ~jvmember + jvmember * (adj @ Y_iir.T @ group_upe)
 utpr_ratio = ((residual.T @ one) > 1e-12) * pos(base - charged.T @ one)
 utpr_tt = utpr_ratio * tt_entt
 utpr_total = utpr_tt.sum()
 qutpr, utpr_zero = jv("qutpr").astype(bool), np.zeros(M, bool)
-utpr_jur = qutpr & (~utpr_zero | (qutpr @ ~utpr_zero == 0))
+avail = qutpr & ~utpr_zero
+utpr_jur = avail | (qutpr & (avail.sum() == 0))
 data_jur = np.diag(utpr_jur) @ EJ.T @ np.diag(ce & ~ie) @ np.stack([emp, tan], axis=1)
 utpr_percentage = data_jur @ np.diag(dag(data_jur.sum(axis=0))) @ np.array([.5, .5])
 utpr_amount = utpr_total * utpr_percentage
@@ -788,7 +789,7 @@ relation(LT + "/LTCE/IIR", np.eye(len(ltce), dtype=int))
 presence(LT + "/LTCE/IIR/NetGlobeIncome", [1] * len(ltce))
 value(LT + "/LTCE/IIR/NetGlobeIncome", [whole(iir_income[e]) for e in ltce])
 value(LT + "/LTCE/IIR/TopUpTax", [whole(tt_entt[e]) for e in ltce])
-R, Q = cells((Qpay + np.diag(1 - u_self))[:, ltce].T)                                           # LTCE rows x Parent Entities
+R, Q = cells(Qpay[:, ltce].T)                                           # LTCE rows x Parent Entities
 relation(LT + "/LTCE/IIR/ParentEntity", R)
 PE_ = LT + "/LTCE/IIR/ParentEntity"
 par = [int(k) for k in np.argmax(Q, axis=1)]

@@ -77,20 +77,29 @@ Members of a Minority-Owned Subgroup are all in the main MNE Group or all in the
 
 $$
 \begin{aligned}
-\mathbf{ordinary\text{-}ce}&:=\mathbf{ce}\land\neg\mathbf{jvmember}\\
-\mathbf{in\text{-}scope}&:=\mathbf{ordinary\text{-}ce}\lor\mathbf{jvmember}\\
+\mathbf{in\text{-}scope}&:=\mathbf{ce}\lor\mathbf{jvmember}\\
 \mathbf{S}&:=\operatorname{eq}(\mathbf{jv\text{-}id})\land(\mathbf{in\text{-}scope}\times\mathbf{in\text{-}scope}^{T})
 \end{aligned}
 $$
 
+**Reference owner**
+
+The reference owner of a CE is every group UPE, and that of a JV Subsidiary is its top-level JV, since a JV Group is calculated as if the JV were its UPE (Article 6.4.1(a)):
+
+$$
+\boxed{\mathbf{Ref}:=\mathbf{group\text{-}upe}\times(\mathbf{ce}\land\neg\mathbf{group\text{-}upe})^{T}+\mathbf{J}\times\operatorname{diag}(\mathbf{jvsub})}
+$$
+
+$(\mathbf{Ref})_{ki}$ is 1 iff Entity $k$ is a reference owner of Entity $i$. A UPE, a JV and an Entity outside the group have none. The [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>) is measured from the same owners.
+
 **Candidates**
+
+A MOCE is an Entity whose reference owners hold 30% or less of it:
 
 $$
 \begin{aligned}
-\mathbf{jv\text{-}ownership}&:=(\mathbf{J}\odot\mathbf{Y})^{T}\times\mathbf{1}_N\\
-\mathbf{moce\text{-}ce}&:=\mathbf{ordinary\text{-}ce}\land\neg\mathbf{group\text{-}upe}\land(\mathbf{upe\text{-}ownership}\le0.3)\\
-\mathbf{moce\text{-}jvsub}&:=\mathbf{jvsub}\land(\mathbf{jv\text{-}ownership}\le0.3)\\
-\mathbf{mocec}&:=\mathbf{moce\text{-}ce}\lor\mathbf{moce\text{-}jvsub}
+\mathbf{ref\text{-}ownership}&:=(\mathbf{Ref}\odot\mathbf{Y})^{T}\times\mathbf{1}_N\\
+\mathbf{mocec}&:=\left[(\mathbf{Ref}^{T}\times\mathbf{1}_N)>0\right]\land(\mathbf{ref\text{-}ownership}\le0.3)
 \end{aligned}
 $$
 
@@ -117,4 +126,4 @@ A Single MOCE that is an Investment Entity keeps $\mathbf{smoce}$ but is not com
 
 # Implementation
 
-$\mathbf{upe\text{-}ownership}$ uses only the group UPE rows of $\mathbf{Y}$, and $\mathbf{jv\text{-}ownership}$ only the top-level JV rows. Where $\mathbf{Y}$ is not otherwise needed in full, these rows can be computed by [Row Calculation](<Ownership Interest.md#row-calculation>).
+$\mathbf{upe\text{-}ownership}$ uses only the group UPE rows of $\mathbf{Y}$, and $\mathbf{ref\text{-}ownership}$ only those and the top-level JV rows. Where $\mathbf{Y}$ is not otherwise needed in full, these rows can be computed by [Row Calculation](<Ownership Interest.md#row-calculation>).

@@ -118,17 +118,21 @@ $$
 \end{aligned}
 $$
 
-$\mathbf{A}(\mathbf{k})$ gives each Entity its share of the key $\mathbf{k}$ within its group. The regular part is allocated on the GloBE Income of the Entities that have GloBE Income, the Article 4.1.5 part on the shortfall of the Entities whose own Adjusted Covered Taxes are below zero and below their expected amount, and the prior-year part stays with the Entities to which it was allocated.
+$\mathbf{A}(\mathbf{k})$ gives each Entity its share of the key $\mathbf{k}$ within its group. Each part $\mathbf{p}$ of $\mathbf{gross}$ is allocated on its key $\mathbf{k}$:
+
+| Part | $\mathbf{p}$ | $\mathbf{k}$ | Allocated on |
+| --- | --- | --- | --- |
+| Regular | $\mathbf{regular}$ | $\mathbf{key}$ | the GloBE Income of the Entities that have GloBE Income |
+| Article 4.1.5 | $\mathbf{actt\text{-}4.1.5}$ | $\mathbf{key\text{-}4.1.5}$ | the shortfall of the Entities whose own Adjusted Covered Taxes are below zero and below their expected amount |
+| Prior years | $\mathbf{Entt\text{-}group}^{T}\times\mathbf{actt\text{-}prior}$ | $\mathbf{actt\text{-}prior}$ | the amounts already allocated to the Entities |
 
 $$
 \boxed{
-\begin{aligned}
-\mathbf{tt\text{-}entt}:={}&\mathbf{A}(\mathbf{key})\times(\boldsymbol{\theta}\odot\mathbf{regular})\\
-&+\mathbf{A}(\mathbf{key\text{-}4.1.5})\times(\boldsymbol{\theta}\odot\mathbf{actt\text{-}4.1.5})\\
-&+(\mathbf{Entt\text{-}group}\times\boldsymbol{\theta})\odot\mathbf{actt\text{-}prior}
-\end{aligned}
+\mathbf{tt\text{-}entt}:=\sum_{(\mathbf{p},\mathbf{k})}\mathbf{A}(\mathbf{k})\times(\boldsymbol{\theta}\odot\mathbf{p})
 }
 $$
+
+The parts add up to $\mathbf{gross}$, and the term of the last part is $(\mathbf{Entt\text{-}group}\times\boldsymbol{\theta})\odot\mathbf{actt\text{-}prior}$.
 
 The allocation preserves the group amount,
 

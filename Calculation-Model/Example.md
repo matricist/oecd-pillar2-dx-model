@@ -267,7 +267,7 @@ One row per Entity. *Given* is input; every other column is derived from the mat
 | 21 | E | XQ | CE | 1 | – | IPE | 0 | 3 | 3 |
 | 22 | F | XK | CE | 1 | – | – | 0 | 8 | 14 |
 
-- JS2 is a MOCE through $\mathbf{jv\text{-}ownership}=0.3$, the share held by its JV, not through $\mathbf{upe\text{-}ownership}$.
+- JS2 is a MOCE through $\mathbf{ref\text{-}ownership}=0.3$, the share held by its reference owner, the JV, not through $\mathbf{upe\text{-}ownership}$.
 - $\mathbf{external}$, the share of a parent's profits held outside the group, is 0 for A, B, C, D, and E, 0.7 for P1, and 0.76 for P2 and P3. Above 0.2 a parent is a POPE.
 - JV, JS1, and JS2 form one TCSH Group but two ETR Calculation Groups, because only the latter distinguishes MOCEs.
 - P1 is tested with A, and P2 and P3 with C, for TCSH; for the ETR they are separated by $\mathbf{group\text{-}id}=12$.
