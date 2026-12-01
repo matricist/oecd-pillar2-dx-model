@@ -132,7 +132,6 @@ Candidate = ((np.diag(payer & iir) @ (~samejur | np.outer(dom, np.ones(N, bool))
 wholly = (np.abs(Yg - 1) < 1e-9) & ~Ib
 Cover = bp(np.diag(upe | ipe), C, np.diag(upe | ipe)) | bp(np.diag(pope), wholly, np.diag(pope))
 Payable = Candidate & ~bp(Cover.T, np.diag(qiir), Candidate)
-Iir_payable, self_payable = Payable & ~Ib, np.diag(Payable).copy()
 
 # Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
 R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6 election in the example
@@ -329,7 +328,7 @@ rec_jur[:, jurs.index("US")] = 1
 R, Q = cells(S_J @ rec_jur)
 relation(JS + "/RecJurCode", R)
 value(JS + "/RecJurCode", pick(Q, codes))
-iir_rights = (EJ.T @ (((Iir_payable | np.diag(self_payable)).astype(int) @ EJx) > 0)) > 0  # collecting jurisdiction x section
+iir_rights = (EJ.T @ ((Payable.astype(int) @ EJx) > 0)) > 0  # collecting jurisdiction x section
 qdmtt_rights = np.hstack([np.diag(jv("qdmtt")), np.zeros((M, 1), int)]) > 0
 R, Q = cells(S_J @ (iir_rights | qdmtt_rights).T)
 R_JW, Q_JW = R, Q                                                # rows of JurWithTaxingRights: section, collecting jurisdiction
@@ -996,7 +995,7 @@ value(CS + "CE/QUTPR/UPEOwnership", [bool(v <= 1e-12) for v in S_C @ (residual.T
 
 # ---- Jurisdictions with taxing rights: subgroups, differences under domestic law
 Unit = np.array([u["members"] for u in units], int).T                   # Entities x units
-payer = (Iir_payable | np.diag(self_payable)).astype(int)
+payer = Payable.astype(int)
 unit_rights = ((EJ.T @ ((payer @ Unit) > 0)) > 0) | ((np.diag(jv("qdmtt")) @ EJ.T @ Unit) > 0)   # jurisdictions x units
 R, Qu = cells((R_JW.T @ u_section) * (Q_JW @ unit_rights) * sub[None, :])
 SG = JS + "/JurWithTaxingRights/Subgroup"

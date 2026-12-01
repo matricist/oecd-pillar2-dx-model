@@ -85,7 +85,7 @@ $$
 
 # Implementation
 
-$\mathbf{Residual}$ is read from the UPE rows of $\mathbf{H}$, which [IIR](<IIR.md#implementation-notes>) calculates from $\mathbf{Y}$.
+$\mathbf{Residual}$ is read from the UPE rows of $\mathbf{H}$, which follow from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>).
 
 # Open
 

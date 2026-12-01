@@ -49,15 +49,12 @@ $$
 
 $$
 \begin{aligned}
-\mathbf{iir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{iir\text{-}impl}\\
-\mathbf{qiir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{qiir\text{-}impl}\\
-\mathbf{dom\text{-}iir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{dom\text{-}iir\text{-}impl}\\
-\mathbf{self\text{-}iir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{self\text{-}iir\text{-}impl}\\
+\mathbf{k}&:=\mathbf{Entt\text{-}jur}\times\mathbf{k\text{-}impl}\qquad\text{for }\mathbf{k}\in\{\mathbf{iir},\ \mathbf{qiir},\ \mathbf{dom\text{-}iir},\ \mathbf{self\text{-}iir}\}\\
 \mathbf{Diff\text{-}jur}&:=\neg(\mathbf{Entt\text{-}jur}\times\mathbf{Entt\text{-}jur}^{T})
 \end{aligned}
 $$
 
-$(\mathbf{Diff\text{-}jur})_{ij}$ is `True` when Entities $i$ and $j$ are not located in the same jurisdiction.
+Each status of a jurisdiction becomes a status of the Entities located in it. $(\mathbf{Diff\text{-}jur})_{ij}$ is `True` when Entities $i$ and $j$ are not located in the same jurisdiction.
 
 **Candidates**
 
@@ -85,15 +82,11 @@ $$
 
 $$
 \boxed{
-\begin{aligned}
-\mathbf{Payable}&:=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\right)\\
-\mathbf{Iir\text{-}payable}&:=\mathbf{Payable}\land\neg\mathbf{I}_N\\
-\mathbf{self\text{-}payable}&:=(\mathbf{Payable}\land\mathbf{I}_N)\times\mathbf{1}_N
-\end{aligned}
+\mathbf{Payable}:=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\right)
 }
 $$
 
-$(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$. $(\mathbf{Iir\text{-}payable})_{ij}$ identifies Parent Entity $i$ as IIR-payable for another Entity $j$, and $\mathbf{self\text{-}payable}$, the diagonal of $\mathbf{Payable}$, identifies the Parent Entities that pay their own Top-up Tax. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md), which takes the two apart.
+$(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$. $(\mathbf{Payable})_{ij}$ identifies Parent Entity $i$ as payable for Entity $j$; the diagonal identifies the Parent Entities that pay their own Top-up Tax. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md).
 
 - The displacement is decided for each low-taxed Entity. Article 2.1 defines applying the IIR as paying the Top-up Tax of a Low-Taxed Constituent Entity, so a Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is a candidate for that Entity. A covering Parent Entity whose IIR does not reach the Entity, because both are in the same jurisdiction and the IIR is not domestic, displaces no one for it.
 - One pass is enough. Control and whole ownership are transitive, so a Parent Entity that displaces another and is itself displaced leaves the same result: the one above it covers both.

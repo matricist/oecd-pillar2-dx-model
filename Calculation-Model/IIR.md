@@ -6,7 +6,7 @@
 - The MNE Group's Allocable Share $\boldsymbol{\alpha}$ from [Ownership Interest.md](<Ownership Interest.md#mne-groups-allocable-share>).
 - The Top-up Tax of each Entity, $\mathbf{tt\text{-}entt}$, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>), calculated on the share $\boldsymbol{\alpha}$ of each Entity's income.
 - The cut ownership function $h(\mathbf{A};\mathbf{S})$ from [Ownership Interest.md](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) and the unit-diagonal function $g$ from [Ownership Interest.md](<Ownership Interest.md#unit-diagonal-function>).
-- The payability matrix $\mathbf{Payable}$ from [Taxing Rights.md](<Taxing Rights.md#iir-payability>): a Parent Entity is payable for other Entities off the diagonal, and for itself on it.
+- The payability matrix $\mathbf{Payable}$ from [Taxing Rights.md](<Taxing Rights.md#iir-payability>): $(\mathbf{Payable})_{ij}=1$ means that Parent Entity $i$ is payable for Entity $j$, and $(\mathbf{Payable})_{jj}=1$ that Entity $j$ pays its own Top-up Tax.
 - The vector $\mathbf{qiir}\in\{0,1\}^{N\times1}$ of Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights.md](<Taxing Rights.md>).
 
 ## Exports
@@ -33,23 +33,9 @@ Each non-zero Parent-Entity-by-low-taxed-Entity cell of the result is reported a
 
 A Parent Entity that pays its own Top-up Tax is reported with itself as the low-taxed Entity. For a JV or JV Subsidiary subject to the analogous Article 6.4 calculation, low_taxed_constituent_entity_id identifies the relevant low-taxed Entity even though it is not a Constituent Entity of the MNE Group.
 
-# Validation
-
-## Structural Validation
-
-- All imported vectors and matrices must use the same fiscal year and Entity ordering.
-
-## Domain Validation
-
-- The inputs pass the validation of [Ownership Interest.md](<Ownership Interest.md#validation>).
-
 # Operation
 
 $\operatorname{diag}$ retains the diagonal of a square matrix or builds a diagonal matrix from a vector. $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$, applied to the diagonal entries of a diagonal matrix. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise.
-
-## Imported Payability
-
-$(\mathbf{Payable})_{ij}=1$ means that Parent Entity $i$ is payable for Entity $j$ for the current Fiscal Year, and $(\mathbf{Payable})_{jj}=1$ that Entity $j$ pays its own Top-up Tax. Parent Entity identification, the implementation of each jurisdiction, and the top-down and split-ownership rules are determined in [Taxing Rights.md](<Taxing Rights.md#iir-payability>).
 
 ## Income Inclusion Ratio
 
@@ -115,28 +101,7 @@ and $\lim_{q\to\infty}\mathbf{Iir\text{-}paid}_q=\mathbf{Net\text{-}iir}^{Q}$. T
 
 #### Calculation from Y
 
-$\mathbf{H}$ follows from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>). For Entity $j$, let $\mathcal{S}_j$ be the Parent Entities with $(\mathbf{Q})_{kj}=1$; where $j$ is one of them, its column of $\mathbf{H}$ is zero and $(\mathbf{Net\text{-}iir}^{Q})_{jj}=1$. Otherwise let $\mathbf{N}_j:=g(\mathbf{Y})_{\mathcal{S}_j\mathcal{S}_j}^{-1}\mathbf{Y}_{\mathcal{S}_j,:}$. Then
-
-$$
-\boxed{
-\begin{aligned}
-(\mathbf{Net\text{-}iir}^{Q})_{kj}&=(\mathbf{N}_j)_{kj}, && k\in\mathcal{S}_j,\\
-(\mathbf{H})_{pj}&=\frac{(\mathbf{Y})_{pj}-\sum_{k\in\mathcal{S}_j}(\mathbf{Y})_{pk}(\mathbf{Net\text{-}iir}^{Q})_{kj}}{1-\sum_{k\in\mathcal{S}_j}(\mathbf{Y})_{pk}(\mathbf{N}_j)_{kp}}, && p\notin\mathcal{S}_j,\ p\ne j.
-\end{aligned}
-}
-$$
-
-The numerator is $p$'s Allocable Share less the part brought into charge by a Parent Entity in $\mathcal{S}_j$ below it. The denominator is 1 unless $p$ and a Parent Entity in $\mathcal{S}_j$ hold each other.
-
-#### Circular Holdings Between Parent Entities
-
-Where $p$ and a Parent Entity $k\in\mathcal{S}_j$ below it hold each other, part of what $k$ brings into charge reaches $k$ through $p$ itself. That part is $p$'s interest in itself, and the denominator grosses $p$'s remaining interest up by it.
-
-For example, $p$ holds 60% of $k$, $k$ holds 50% of $p$, $p$ holds 100% of $j$, and $k$ pays under a Qualified IIR. $k$ holds 50% of $j$ through $p$, and $p$'s share of it through $k$ is $0.6\times0.5=30\%$. Every such path runs $p\to k\to p\to j$: it is $p$'s 30% interest in itself, not an interest in $j$ held by $k$ apart from $p$. So
-
-$$
-(\mathbf{H})_{pj}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
-$$
+$\mathbf{H}$ needs no second solve of the ownership graph. It follows from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>), with the Parent Entities $k$ that have $(\mathbf{Q})_{kj}=1$ as the absorbing set of column $j$. The entries of $\mathbf{Net\text{-}iir}^{Q}$ are the first case of that form and the rows of $\mathbf{H}$ outside it the second. A column without such a Parent Entity equals that of $\mathbf{Y}$.
 
 ## Allocation of Top-up Tax
 
@@ -162,17 +127,3 @@ $$
 $$
 
 $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, including a Parent Entity that pays its [own Top-up Tax](<Taxing Rights.md#domestic-iir-on-the-parent-entity-itself>).
-
-# Implementation Notes
-
-### 1. Prepare the Profit Ownership Graph
-
-Take the Profit Ownership Graph from [Ownership Interest.md](<Ownership Interest.md#profit-ownership-graph>). Treasury shares stay on the diagonal; $f$ and $h$ handle them.
-
-### 2. Correct $\mathbf{Y}$ for Each IIR-Payable Column
-
-Group the potential low-taxed Entities by their set $\mathcal{S}_j$. For each group, factorize $g(\mathbf{Y})_{\mathcal{S}_j\mathcal{S}_j}$ once and read $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{H}$ from $\mathbf{Y}$ as [above](#calculation-from-y). Columns without a Parent Entity payable under a Qualified IIR equal $\mathbf{Y}$.
-
-### 3. Allocate Top-up Tax
-
-Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ and multiply it by that Entity's Top-up Tax.

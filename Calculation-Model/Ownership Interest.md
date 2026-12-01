@@ -229,6 +229,12 @@ $$
 
 $g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies in $(0,1]$, because $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ by the [Direct Method](#direct-method) and every principal submatrix of $\mathbf{L}$ is invertible.
 
+**Circular holding with an absorbing Parent Entity.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. $k$ holds 50% of $j$ through $i$, and $i$'s share of it through $k$ is $0.6\times0.5=30\%$. Every such path runs $i\to k\to i\to j$: it is $i$'s 30% interest in itself, not an interest in $j$ that $k$ holds apart from $i$. So
+
+$$
+h_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
+$$
+
 Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
 
 ## Implementation

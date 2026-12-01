@@ -40,7 +40,7 @@ A Flow-through Entity that is the UPE is located where it was created from the s
 
 # Required to Apply an IIR
 
-An Entity is required to apply an IIR when, located in its jurisdiction of creation, it would be payable for an Entity that has Top-up Tax after the QDMTT, itself included: a Parent Entity that pays its own Top-up Tax under a domestic IIR is treated as applying an IIR (Commentary on Article 2.1.6 ¶25–26). Payability is tested with every Flow-through Entity at its jurisdiction of creation: $\mathbf{Payable}^{c}$ is the $\mathbf{Iir\text{-}payable}$ of [Taxing Rights](<Taxing Rights.md#iir-payability>) evaluated with
+An Entity is required to apply an IIR when, located in its jurisdiction of creation, it would be payable for an Entity that has Top-up Tax after the QDMTT, itself included: a Parent Entity that pays its own Top-up Tax under a domestic IIR is treated as applying an IIR (Commentary on Article 2.1.6 ¶25–26). Payability is tested with every Flow-through Entity at its jurisdiction of creation: $\mathbf{Payable}^{c}$ is the $\mathbf{Payable}$ of [Taxing Rights](<Taxing Rights.md#iir-payability>) evaluated with
 
 $$
 \mathbf{Entt\text{-}jur}(\mathbf{s}_0\land\neg\mathbf{fte}).

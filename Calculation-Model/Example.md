@@ -296,7 +296,7 @@ Which Parent Entity may be charged the Top-up Tax of which Entity, from [Taxing 
 - P1 does not displace P2, because it holds only 80% of P2.
 - B is payable for the JV Group and for the Stateless Entity ST.
 - D does not displace E for F. D controls E and is under a Qualified IIR, but that IIR does not apply to F, which is in D's own jurisdiction. A Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is charged for that Entity, so E pays for F. The same holds between a UPE and an Intermediate Parent Entity below it.
-- A and P1 pay their own Top-up Tax ($\mathbf{self\text{-}payable}$): XN allows it, and no Parent Entity that covers them is a candidate for them under a Qualified IIR. The UPE controls A but has no IIR.
+- A and P1 pay their own Top-up Tax (the diagonal of $\mathbf{Payable}$): XN allows it, and no Parent Entity that covers them is a candidate for them under a Qualified IIR. The UPE controls A but has no IIR.
 
 Aggregated to jurisdictions, $\mathbf{Iir\text{-}taxing\text{-}rights}$ is:
 
