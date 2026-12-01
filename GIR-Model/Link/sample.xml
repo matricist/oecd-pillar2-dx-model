@@ -523,6 +523,86 @@
             <globe:UPEOwnership>true</globe:UPEOwnership>
           </globe:QUTPR>
         </globe:CE>
+        <globe:CE>
+          <globe:ID>
+            <globe:Name>V</globe:Name>
+            <globe:ResCountryCode>HM</globe:ResCountryCode>
+            <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-V</globe:TIN>
+            <globe:Rules>GIR201</globe:Rules>
+            <globe:GlobeStatus>GIR301</globe:GlobeStatus>
+          </globe:ID>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR801</globe:OwnershipType>
+            <globe:TIN issuedBy="US" TypeOfTIN="GIR3001">TIN-UPE</globe:TIN>
+            <globe:OwnershipPercentage>0.79</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR806</globe:OwnershipType>
+            <globe:TIN unknown="true" TypeOfTIN="GIR3004">NOTIN</globe:TIN>
+            <globe:OwnershipPercentage>0.21</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:QIIR>
+            <globe:POPE-IPE>GIR901</globe:POPE-IPE>
+          </globe:QIIR>
+          <globe:QUTPR>
+            <globe:Art9.3>false</globe:Art9.3>
+            <globe:AggOwnership>0.0</globe:AggOwnership>
+            <globe:UPEOwnership>false</globe:UPEOwnership>
+          </globe:QUTPR>
+        </globe:CE>
+        <globe:CE>
+          <globe:ID>
+            <globe:Name>W1</globe:Name>
+            <globe:ResCountryCode>GS</globe:ResCountryCode>
+            <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-W1</globe:TIN>
+            <globe:Rules>GIR205</globe:Rules>
+            <globe:GlobeStatus>GIR301</globe:GlobeStatus>
+          </globe:ID>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR802</globe:OwnershipType>
+            <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-V</globe:TIN>
+            <globe:OwnershipPercentage>0.6</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR806</globe:OwnershipType>
+            <globe:TIN unknown="true" TypeOfTIN="GIR3004">NOTIN</globe:TIN>
+            <globe:OwnershipPercentage>0.4</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:QUTPR>
+            <globe:Art9.3>false</globe:Art9.3>
+            <globe:AggOwnership>0.6</globe:AggOwnership>
+            <globe:UPEOwnership>true</globe:UPEOwnership>
+          </globe:QUTPR>
+        </globe:CE>
+        <globe:CE>
+          <globe:ID>
+            <globe:Name>W2</globe:Name>
+            <globe:ResCountryCode>GS</globe:ResCountryCode>
+            <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-W2</globe:TIN>
+            <globe:Rules>GIR205</globe:Rules>
+            <globe:GlobeStatus>GIR301</globe:GlobeStatus>
+          </globe:ID>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR801</globe:OwnershipType>
+            <globe:TIN issuedBy="US" TypeOfTIN="GIR3001">TIN-UPE</globe:TIN>
+            <globe:OwnershipPercentage>0.01</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR802</globe:OwnershipType>
+            <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-V</globe:TIN>
+            <globe:OwnershipPercentage>0.6</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR806</globe:OwnershipType>
+            <globe:TIN unknown="true" TypeOfTIN="GIR3004">NOTIN</globe:TIN>
+            <globe:OwnershipPercentage>0.39</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:QUTPR>
+            <globe:Art9.3>false</globe:Art9.3>
+            <globe:AggOwnership>0.6</globe:AggOwnership>
+            <globe:UPEOwnership>false</globe:UPEOwnership>
+          </globe:QUTPR>
+        </globe:CE>
         <globe:ExcludedEntity>
           <globe:Name>EE</globe:Name>
           <globe:Type>GIR1004</globe:Type>
@@ -898,6 +978,32 @@
       <globe:DocSpec>
         <stf:DocTypeIndic>OECD1</stf:DocTypeIndic>
         <stf:DocRefId>DOC-Summary-14</stf:DocRefId>
+      </globe:DocSpec>
+    </globe:Summary>
+    <globe:Summary>
+      <globe:RecJurCode>US</globe:RecJurCode>
+      <globe:Jurisdiction>
+        <globe:JurisdictionName>GS</globe:JurisdictionName>
+      </globe:Jurisdiction>
+      <globe:JurWithTaxingRights>
+        <globe:JurisdictionName>AQ</globe:JurisdictionName>
+      </globe:JurWithTaxingRights>
+      <globe:JurWithTaxingRights>
+        <globe:JurisdictionName>BV</globe:JurisdictionName>
+      </globe:JurWithTaxingRights>
+      <globe:JurWithTaxingRights>
+        <globe:JurisdictionName>HM</globe:JurisdictionName>
+      </globe:JurWithTaxingRights>
+      <globe:ETRRange>GIR1301</globe:ETRRange>
+      <globe:SBIE>
+        <globe:NotApplicable>true</globe:NotApplicable>
+        <globe:NoTut>false</globe:NoTut>
+      </globe:SBIE>
+      <globe:QDMTTut>GIR1401</globe:QDMTTut>
+      <globe:GLoBETut>GIR1502</globe:GLoBETut>
+      <globe:DocSpec>
+        <stf:DocTypeIndic>OECD1</stf:DocTypeIndic>
+        <stf:DocRefId>DOC-Summary-15</stf:DocRefId>
       </globe:DocSpec>
     </globe:Summary>
     <globe:JurisdictionSection>
@@ -1529,9 +1635,79 @@
             </globe:ETRComputation>
           </globe:ETRStatus>
         </globe:ETR>
+        <globe:ETR>
+          <globe:ETRStatus>
+            <globe:ETRComputation>
+              <globe:CEComputation>
+                <globe:AdjustedFANIL>
+                  <globe:Total>100</globe:Total>
+                  <globe:FANIL>100</globe:FANIL>
+                </globe:AdjustedFANIL>
+                <globe:NetGlobeIncome>
+                  <globe:Total>100</globe:Total>
+                </globe:NetGlobeIncome>
+                <globe:AdjustedIncomeTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:IncomeTax>0</globe:IncomeTax>
+                </globe:AdjustedIncomeTax>
+                <globe:AdjustedCoveredTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:DeferTaxAdjustAmt>
+                    <globe:Total>0</globe:Total>
+                    <globe:DeferTaxExpense>0</globe:DeferTaxExpense>
+                  </globe:DeferTaxAdjustAmt>
+                </globe:AdjustedCoveredTax>
+                <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-W1</globe:TIN>
+              </globe:CEComputation>
+              <globe:CEComputation>
+                <globe:AdjustedFANIL>
+                  <globe:Total>100</globe:Total>
+                  <globe:FANIL>100</globe:FANIL>
+                </globe:AdjustedFANIL>
+                <globe:NetGlobeIncome>
+                  <globe:Total>100</globe:Total>
+                </globe:NetGlobeIncome>
+                <globe:AdjustedIncomeTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:IncomeTax>0</globe:IncomeTax>
+                </globe:AdjustedIncomeTax>
+                <globe:AdjustedCoveredTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:DeferTaxAdjustAmt>
+                    <globe:Total>0</globe:Total>
+                    <globe:DeferTaxExpense>0</globe:DeferTaxExpense>
+                  </globe:DeferTaxAdjustAmt>
+                </globe:AdjustedCoveredTax>
+                <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-W2</globe:TIN>
+              </globe:CEComputation>
+              <globe:OverallComputation>
+                <globe:FANIL>200</globe:FANIL>
+                <globe:AdjustedFANIL>200</globe:AdjustedFANIL>
+                <globe:NetGlobeIncome>
+                  <globe:Total>200</globe:Total>
+                </globe:NetGlobeIncome>
+                <globe:IncomeTaxExpense>0</globe:IncomeTaxExpense>
+                <globe:ETRRate>0.0</globe:ETRRate>
+                <globe:TopUpTaxPercentage>0.15</globe:TopUpTaxPercentage>
+                <globe:AdjustedCoveredTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:AggregrateCurrentTax>0</globe:AggregrateCurrentTax>
+                </globe:AdjustedCoveredTax>
+                <globe:ExcessProfits>200</globe:ExcessProfits>
+                <globe:TopUpTax>30</globe:TopUpTax>
+                <globe:ExcessNegTaxExpense>
+                  <globe:PriorYearBalance>0</globe:PriorYearBalance>
+                  <globe:GeneratedInRFY>0</globe:GeneratedInRFY>
+                  <globe:UtilizedInRFY>0</globe:UtilizedInRFY>
+                  <globe:Remaining>0</globe:Remaining>
+                </globe:ExcessNegTaxExpense>
+              </globe:OverallComputation>
+            </globe:ETRComputation>
+          </globe:ETRStatus>
+        </globe:ETR>
       </globe:GLoBETax>
       <globe:LowTaxJurisdiction>
-        <globe:TopUpTaxAmount>112</globe:TopUpTaxAmount>
+        <globe:TopUpTaxAmount>142</globe:TopUpTaxAmount>
         <globe:LTCE>
           <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE1</globe:TIN>
           <globe:IIR>
@@ -1603,10 +1779,42 @@
             <globe:TopUpTax>3</globe:TopUpTax>
           </globe:IIR>
         </globe:LTCE>
+        <globe:LTCE>
+          <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-W1</globe:TIN>
+          <globe:IIR>
+            <globe:NetGlobeIncome>100</globe:NetGlobeIncome>
+            <globe:TopUpTax>15</globe:TopUpTax>
+            <globe:ParentEntity>
+              <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-V</globe:TIN>
+              <globe:ResCountryCode>HM</globe:ResCountryCode>
+              <globe:OtherOwnershipAllocation>40</globe:OtherOwnershipAllocation>
+              <globe:InclusionRatio>0.6</globe:InclusionRatio>
+              <globe:TopUpTaxShare>9</globe:TopUpTaxShare>
+              <globe:IIROffSet>0</globe:IIROffSet>
+              <globe:TopUpTax>9</globe:TopUpTax>
+            </globe:ParentEntity>
+          </globe:IIR>
+        </globe:LTCE>
+        <globe:LTCE>
+          <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-W2</globe:TIN>
+          <globe:IIR>
+            <globe:NetGlobeIncome>100</globe:NetGlobeIncome>
+            <globe:TopUpTax>15</globe:TopUpTax>
+            <globe:ParentEntity>
+              <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-V</globe:TIN>
+              <globe:ResCountryCode>HM</globe:ResCountryCode>
+              <globe:OtherOwnershipAllocation>40</globe:OtherOwnershipAllocation>
+              <globe:InclusionRatio>0.6</globe:InclusionRatio>
+              <globe:TopUpTaxShare>9</globe:TopUpTaxShare>
+              <globe:IIROffSet>0</globe:IIROffSet>
+              <globe:TopUpTax>9</globe:TopUpTax>
+            </globe:ParentEntity>
+          </globe:IIR>
+        </globe:LTCE>
         <globe:UTPR>
           <globe:UTPRCalculation>
-            <globe:TotalUTPRTopUpTax>3</globe:TotalUTPRTopUpTax>
-            <globe:Article2.5.1TopUpTax>3</globe:Article2.5.1TopUpTax>
+            <globe:TotalUTPRTopUpTax>9</globe:TotalUTPRTopUpTax>
+            <globe:Article2.5.1TopUpTax>9</globe:Article2.5.1TopUpTax>
           </globe:UTPRCalculation>
         </globe:UTPR>
       </globe:LowTaxJurisdiction>
@@ -2313,6 +2521,27 @@
                 </globe:AdjustedCoveredTax>
                 <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-C</globe:TIN>
               </globe:CEComputation>
+              <globe:CEComputation>
+                <globe:AdjustedFANIL>
+                  <globe:Total>0</globe:Total>
+                  <globe:FANIL>0</globe:FANIL>
+                </globe:AdjustedFANIL>
+                <globe:NetGlobeIncome>
+                  <globe:Total>0</globe:Total>
+                </globe:NetGlobeIncome>
+                <globe:AdjustedIncomeTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:IncomeTax>0</globe:IncomeTax>
+                </globe:AdjustedIncomeTax>
+                <globe:AdjustedCoveredTax>
+                  <globe:Total>0</globe:Total>
+                  <globe:DeferTaxAdjustAmt>
+                    <globe:Total>0</globe:Total>
+                    <globe:DeferTaxExpense>0</globe:DeferTaxExpense>
+                  </globe:DeferTaxAdjustAmt>
+                </globe:AdjustedCoveredTax>
+                <globe:TIN issuedBy="HM" TypeOfTIN="GIR3001">TIN-V</globe:TIN>
+              </globe:CEComputation>
               <globe:OverallComputation>
                 <globe:FANIL>615</globe:FANIL>
                 <globe:AdjustedFANIL>565</globe:AdjustedFANIL>
@@ -2656,9 +2885,9 @@
         <globe:Employees>60</globe:Employees>
         <globe:TangibleAssetValue>1200</globe:TangibleAssetValue>
         <globe:UTPRPercentage>1.0</globe:UTPRPercentage>
-        <globe:UTPRTopUpTaxAttributed>133</globe:UTPRTopUpTaxAttributed>
+        <globe:UTPRTopUpTaxAttributed>139</globe:UTPRTopUpTaxAttributed>
         <globe:AddCashTaxExpense>133</globe:AddCashTaxExpense>
-        <globe:UTPRTopUpTaxCarriedForward>0</globe:UTPRTopUpTaxCarriedForward>
+        <globe:UTPRTopUpTaxCarriedForward>6</globe:UTPRTopUpTaxCarriedForward>
       </globe:Attribution>
       <globe:AdditionalDataPoint>
         <globe:Description>UTPR in force for the whole year</globe:Description>

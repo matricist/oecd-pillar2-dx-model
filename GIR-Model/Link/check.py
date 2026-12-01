@@ -18,17 +18,19 @@ with contextlib.redirect_stdout(io.StringIO()):
     import generate as g
 
 # ================================================================ Input
-names = ["UPE", "EE", "A", "B", "C", "PE", "IE1", "ST", "JV", "JS1", "JS2", "P1", "P2", "P3", "IE2", "S", "IE3", "L1", "L2", "D", "E", "F"]
-jur = ["US", "US", "XN", "XQ", "XR", "XQ", "XL", None, "XL", "XL", "XL", "XN", "XR", "XR", "XL", "XD", "XL", "XM", "XM", "XK", "XQ", "XK"]
+names = ["UPE", "EE", "A", "B", "C", "PE", "IE1", "ST", "JV", "JS1", "JS2", "P1", "P2", "P3", "IE2", "S", "IE3", "L1", "L2", "D", "E", "F", "V", "W1", "W2"]
+jur = ["US", "US", "XN", "XQ", "XR", "XQ", "XL", None, "XL", "XL", "XL", "XN", "XR", "XR", "XL", "XD", "XL", "XM", "XM", "XK", "XQ", "XK", "XR", "XL", "XL"]
 # The placeholder jurisdictions are replaced by arbitrary valid ISO codes only so
 # that the CountryCode type predicate can be evaluated.
 iso = {"US": "US", "XN": "AQ", "XQ": "BV", "XR": "HM", "XD": "TF", "XL": "GS", "XM": "IO", "XK": "CX"}
 own = [("UPE", "EE", 1), ("UPE", "A", 1), ("A", "B", 1), ("B", "C", .9), ("C", "C", .1), ("C", "PE", 1),
        ("C", "IE1", .6), ("B", "IE1", .4), ("B", "ST", 1), ("B", "JV", .5), ("JV", "JS1", 1), ("JV", "JS2", .3),
        ("UPE", "P1", .3), ("P1", "P2", .8), ("P2", "P3", 1), ("P3", "IE2", 1), ("EE", "S", .25), ("UPE", "IE3", .2),
-       ("B", "L1", 1), ("B", "L2", 1), ("A", "D", 1), ("D", "E", 1), ("E", "F", 1)]
+       ("B", "L1", 1), ("B", "L2", 1), ("A", "D", 1), ("D", "E", 1), ("E", "F", 1),
+       ("UPE", "V", .79), ("V", "W1", .6), ("V", "W2", .6), ("UPE", "W2", .01)]
 ctl = [("UPE", "EE"), ("UPE", "A"), ("A", "B"), ("B", "C"), ("C", "PE"), ("C", "IE1"), ("B", "ST"), ("JV", "JS1"),
-       ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3"), ("B", "L1"), ("B", "L2"), ("A", "D"), ("D", "E"), ("E", "F")]
+       ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3"), ("B", "L1"), ("B", "L2"), ("A", "D"), ("D", "E"), ("E", "F"),
+       ("UPE", "V"), ("V", "W1"), ("V", "W2")]
 N = len(names)
 ix = {n: i for i, n in enumerate(names)}
 
@@ -343,10 +345,13 @@ def amounts(**kw):
 
 
 fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=100,
-                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100, L1=-100, L2=-100, F=200)       # financial accounting net income
+                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100, L1=-100, L2=-100, F=200, W1=100, W2=100)       # financial accounting net income
 income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=12, P1=10, P3=20, S=10, L1=-15, L2=-18)
 # D (XK) holds E (XQ), which holds F (XK). The Qualified IIR of XK is not domestic, so D is not payable for F and
 # does not displace E, which pays the Top-up Tax of 30 of F.
+# V (XR), a POPE held 79% by the UPE, holds 60% of W1 and of W2 (XL); the UPE also holds 1% of W2 directly. V pays
+# 9 of the Top-up Tax of 15 of each under its Qualified IIR. All of the UPE's interest in W1 runs through V, so the
+# UTPR Top-up Tax of W1 is zero (Article 2.5.2); its direct 1% of W2 leaves 15 - 9 = 6 to the UTPR (Article 2.5.3).
 # L1 and L2 each have a GloBE Loss of 100. The Adjusted Covered Taxes of XM are -33 against an expected -30:
 # Additional Current Top-up Tax of 3 under Article 4.1.5, allocated to L2 alone, whose own -18 is below its
 # expected -15, with a GloBE Income of 20 for the IIR under Article 5.4.3 (Commentary on Article 5.4.3, paragraph 70).
