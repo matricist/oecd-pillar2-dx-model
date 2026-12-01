@@ -7,7 +7,7 @@ Every value vector of the [Output Model](../Output/Model.md) and where the [Link
 - **Aggregate:** a sum, a difference, or an average of atoms of the Input Model.
 - **Input:** an atom of the Input Model, passed through.
 
-The last column marks the 390 vectors that have a value in the example of `check.py`; the other 103 are linked but the example has nothing to report in them.
+The last column marks the 394 vectors that have a value in the example of `check.py`; the other 99 are linked but the example has nothing to report in them.
 
 | Section | Reference | Calculation | Aggregate | Input | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -424,10 +424,10 @@ The last column marks the 390 vectors that have a value in the example of `check
 | 573 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/NONArt4.1.5/Recalculated/TopUpTaxPercentage | Input | group detail | yes |
 | 574 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/NONArt4.1.5/Recalculated/TopUpTax | Input | group detail | yes |
 | 575 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/NONArt4.1.5/AdditionalTopUpTax | Aggregate | sum over the group | yes |
-| 577 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/AdjustedCoveredTax | Calculation | Top-up Tax Calculation |  |
-| 578 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/GlobeLoss | Calculation | Top-up Tax Calculation |  |
-| 579 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/ExpectedAdjustedCoveredTax | Calculation | Top-up Tax Calculation |  |
-| 580 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/AdditionalTopUpTax | Calculation | Top-up Tax Calculation |  |
+| 577 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/AdjustedCoveredTax | Calculation | Top-up Tax Calculation | yes |
+| 578 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/GlobeLoss | Calculation | Top-up Tax Calculation | yes |
+| 579 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/ExpectedAdjustedCoveredTax | Calculation | Top-up Tax Calculation | yes |
+| 580 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/AdditionalTopUpTax/Art4.1.5/AdditionalTopUpTax | Calculation | Top-up Tax Calculation | yes |
 | 582 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/QDMTT/FAS | Input | QDMTT terms of the jurisdiction | yes |
 | 583 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/QDMTT/Amount | Calculation | Top-up Tax Calculation | yes |
 | 585 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/OverallComputation/QDMTT/MinRate | Input | QDMTT terms of the jurisdiction | yes |

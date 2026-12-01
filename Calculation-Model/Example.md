@@ -306,5 +306,6 @@ Each case the documents distinguish, and the Entity that shows it.
 | Single MOCE | S |
 | Single MOCE that is an Investment Entity | IE3 |
 | QDMTT, UTPR | S; UPE, IE3 |
+| Top-up Tax without Net GloBE Income (Articles 4.1.5 and 5.4.3), with the amounts of [check.py](../GIR-Model/Link/check.py) | JS2 |
 
 Not covered: circular ownership, an equity-method Entity below 50%, $\mathbf{jv\text{-}excluded}$, a Minority-Owned Subgroup below a JV, an election under Article 7.5 or 7.6, a JV Subsidiary that is an Investment Entity, a JV Group member holding an interest in a CE, and changes within the Fiscal Year.

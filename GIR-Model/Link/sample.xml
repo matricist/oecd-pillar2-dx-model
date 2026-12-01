@@ -630,13 +630,12 @@
       <globe:JurWithTaxingRights>
         <globe:JurisdictionName>HM</globe:JurisdictionName>
       </globe:JurWithTaxingRights>
-      <globe:ETRRange>GIR1306</globe:ETRRange>
       <globe:SBIE>
         <globe:NotApplicable>true</globe:NotApplicable>
         <globe:NoTut>false</globe:NoTut>
       </globe:SBIE>
       <globe:QDMTTut>GIR1401</globe:QDMTTut>
-      <globe:GLoBETut>GIR1501</globe:GLoBETut>
+      <globe:GLoBETut>GIR1502</globe:GLoBETut>
       <globe:DocSpec>
         <stf:DocTypeIndic>OECD1</stf:DocTypeIndic>
         <stf:DocRefId>DOC-Summary-8</stf:DocRefId>
@@ -1121,8 +1120,8 @@
                   <globe:Year>2025-12-31</globe:Year>
                   <globe:Revenue>900</globe:Revenue>
                   <globe:GlobeRevenue>900</globe:GlobeRevenue>
-                  <globe:NetGlobeIncome>100</globe:NetGlobeIncome>
-                  <globe:FANIL>100</globe:FANIL>
+                  <globe:NetGlobeIncome>-1000</globe:NetGlobeIncome>
+                  <globe:FANIL>-1000</globe:FANIL>
                 </globe:FinancialData>
                 <globe:FinancialData>
                   <globe:Year>2024-12-31</globe:Year>
@@ -1141,26 +1140,26 @@
                 <globe:Average>
                   <globe:Revenue>800</globe:Revenue>
                   <globe:GlobeRevenue>800</globe:GlobeRevenue>
-                  <globe:NetGlobeIncome>90</globe:NetGlobeIncome>
-                  <globe:FANIL>90</globe:FANIL>
+                  <globe:NetGlobeIncome>-277</globe:NetGlobeIncome>
+                  <globe:FANIL>-277</globe:FANIL>
                 </globe:Average>
               </globe:Deminimis-SimplifiedNMCECalc>
             </globe:ETRException>
             <globe:ETRComputation>
               <globe:CEComputation>
                 <globe:AdjustedFANIL>
-                  <globe:Total>100</globe:Total>
-                  <globe:FANIL>100</globe:FANIL>
+                  <globe:Total>-1000</globe:Total>
+                  <globe:FANIL>-1000</globe:FANIL>
                 </globe:AdjustedFANIL>
                 <globe:NetGlobeIncome>
-                  <globe:Total>100</globe:Total>
+                  <globe:Total>-1000</globe:Total>
                 </globe:NetGlobeIncome>
                 <globe:AdjustedIncomeTax>
-                  <globe:Total>12</globe:Total>
-                  <globe:IncomeTax>12</globe:IncomeTax>
+                  <globe:Total>-213</globe:Total>
+                  <globe:IncomeTax>-213</globe:IncomeTax>
                 </globe:AdjustedIncomeTax>
                 <globe:AdjustedCoveredTax>
-                  <globe:Total>15</globe:Total>
+                  <globe:Total>-210</globe:Total>
                   <globe:Adjustments>
                     <globe:Amount>3</globe:Amount>
                     <globe:AdjustmentItem>GIR2414</globe:AdjustmentItem>
@@ -1173,17 +1172,17 @@
                 <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-JS2</globe:TIN>
               </globe:CEComputation>
               <globe:OverallComputation>
-                <globe:FANIL>100</globe:FANIL>
-                <globe:AdjustedFANIL>100</globe:AdjustedFANIL>
+                <globe:FANIL>-1000</globe:FANIL>
+                <globe:AdjustedFANIL>-1000</globe:AdjustedFANIL>
                 <globe:NetGlobeIncome>
-                  <globe:Total>100</globe:Total>
+                  <globe:Total>-1000</globe:Total>
                 </globe:NetGlobeIncome>
-                <globe:IncomeTaxExpense>12</globe:IncomeTaxExpense>
-                <globe:ETRRate>0.15</globe:ETRRate>
+                <globe:IncomeTaxExpense>-213</globe:IncomeTaxExpense>
+                <globe:ETRRate>0.0</globe:ETRRate>
                 <globe:TopUpTaxPercentage>0.0</globe:TopUpTaxPercentage>
                 <globe:AdjustedCoveredTax>
-                  <globe:Total>15</globe:Total>
-                  <globe:AggregrateCurrentTax>12</globe:AggregrateCurrentTax>
+                  <globe:Total>-210</globe:Total>
+                  <globe:AggregrateCurrentTax>-213</globe:AggregrateCurrentTax>
                   <globe:Adjustments>
                     <globe:Amount>3</globe:Amount>
                     <globe:AdjustmentItem>GIR2715</globe:AdjustmentItem>
@@ -1207,8 +1206,16 @@
                     </globe:Election>
                   </globe:DeemedDistTax>
                 </globe:AdjustedCoveredTax>
-                <globe:ExcessProfits>100</globe:ExcessProfits>
-                <globe:TopUpTax>0</globe:TopUpTax>
+                <globe:ExcessProfits>0</globe:ExcessProfits>
+                <globe:AdditionalTopUpTax>
+                  <globe:Art4.1.5>
+                    <globe:AdjustedCoveredTax>-210</globe:AdjustedCoveredTax>
+                    <globe:GlobeLoss>-1000</globe:GlobeLoss>
+                    <globe:ExpectedAdjustedCoveredTax>-150</globe:ExpectedAdjustedCoveredTax>
+                    <globe:AdditionalTopUpTax>60</globe:AdditionalTopUpTax>
+                  </globe:Art4.1.5>
+                </globe:AdditionalTopUpTax>
+                <globe:TopUpTax>60</globe:TopUpTax>
                 <globe:ExcessNegTaxExpense>
                   <globe:PriorYearBalance>0</globe:PriorYearBalance>
                   <globe:GeneratedInRFY>0</globe:GeneratedInRFY>
@@ -1275,7 +1282,7 @@
         </globe:ETR>
       </globe:GLoBETax>
       <globe:LowTaxJurisdiction>
-        <globe:TopUpTaxAmount>112</globe:TopUpTaxAmount>
+        <globe:TopUpTaxAmount>172</globe:TopUpTaxAmount>
         <globe:LTCE>
           <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE1</globe:TIN>
           <globe:IIR>
@@ -1321,6 +1328,22 @@
               <globe:TopUpTaxShare>10</globe:TopUpTaxShare>
               <globe:IIROffSet>0</globe:IIROffSet>
               <globe:TopUpTax>10</globe:TopUpTax>
+            </globe:ParentEntity>
+          </globe:IIR>
+        </globe:LTCE>
+        <globe:LTCE>
+          <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-JS2</globe:TIN>
+          <globe:IIR>
+            <globe:NetGlobeIncome>400</globe:NetGlobeIncome>
+            <globe:TopUpTax>60</globe:TopUpTax>
+            <globe:ParentEntity>
+              <globe:TIN issuedBy="BV" TypeOfTIN="GIR3001">TIN-B</globe:TIN>
+              <globe:ResCountryCode>BV</globe:ResCountryCode>
+              <globe:OtherOwnershipAllocation>340</globe:OtherOwnershipAllocation>
+              <globe:InclusionRatio>0.15</globe:InclusionRatio>
+              <globe:TopUpTaxShare>9</globe:TopUpTaxShare>
+              <globe:IIROffSet>0</globe:IIROffSet>
+              <globe:TopUpTax>9</globe:TopUpTax>
             </globe:ParentEntity>
           </globe:IIR>
         </globe:LTCE>

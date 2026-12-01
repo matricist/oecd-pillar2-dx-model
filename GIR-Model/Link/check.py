@@ -338,9 +338,11 @@ def amounts(**kw):
     return np.array([kw.get(nm, 0) for nm in names], float)
 
 
-fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=100,
+fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=-1000,
                 P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100)       # financial accounting net income
-income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=12, P1=10, P3=20, S=10)
+income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=-213, P1=10, P3=20, S=10)
+# JS2 has a GloBE Loss of 1,000 and Adjusted Covered Taxes of -210, below the expected -150: Additional Current
+# Top-up Tax of 60 under Article 4.1.5, and a GloBE Income of 400 for the IIR under Article 5.4.3.
 emp, tan = amounts(B=50, PE=10), amounts(B=1000, PE=200)
 tcsh_rev, tcsh_pbt, tcsh_tax, tcsh_sbie = 5 * fanil, fanil.copy(), income_tax.copy(), amounts(A=100)
 tcsh_elected_jur = {"US"}
