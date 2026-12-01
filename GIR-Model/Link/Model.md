@@ -107,8 +107,8 @@ $\mathbf{S}_{C}:=\operatorname{rows}\bigl((\mathbf{ce}\lor\mathbf{jvmember})\lan
 | `Ownership/TIN` | $\mathbf{Q}\times$ the owner's first TIN; `NOTIN`, flagged `unknown` with type GIR3004, for the aggregate rows |
 | $\boldsymbol{\pi}_{\text{QIIR}}$ | $\mathbf{S}_{C}\times\bigl((\mathbf{pope}\lor\mathbf{ipe})\land\mathbf{qiir}\bigr)$ |
 | `QIIR/POPE-IPE` | GIR901 where $\mathbf{pope}$, GIR902 where $\mathbf{ipe}$ |
-| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Iir\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: an IPE displaced for some Entity under [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
-| $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Iir\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: a POPE displaced for some Entity |
+| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: an IPE displaced for some Entity under [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
+| $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: a POPE displaced for some Entity |
 | $\boldsymbol{\pi}_{\text{Exception}}$ | $\boldsymbol{\pi}_{\text{Art2.1.3}}+\boldsymbol{\pi}_{\text{Art2.1.5}}$ |
 | `QIIR/Exception/TIN` | First TIN of the highest Parent Entity that covers it and displaces it for one of those Entities |
 | `OwnershipChange` | Table `change` under $\mathbf{S}_{C}$, with $\mathbf{Q}$ of that link |
@@ -139,7 +139,7 @@ One row per jurisdiction in which the group has CEs or JV Group members, with X5
 $$
 \begin{aligned}
 \mathbf{S}_{J}&:=\operatorname{rows}\bigl((\mathbf{Entt\text{-}jur}^{+T}\times(\mathbf{ce}\lor\mathbf{jvmember}))>0\bigr)\\
-\mathbf{Iir\text{-}rights}&:=\bigl(\mathbf{Entt\text{-}jur}^{T}\times(((\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{self\text{-}payable}))\times\mathbf{Entt\text{-}jur}^{+})>0)\bigr)>0\\
+\mathbf{Iir\text{-}rights}&:=\bigl(\mathbf{Entt\text{-}jur}^{T}\times((\mathbf{Payable}\times\mathbf{Entt\text{-}jur}^{+})>0)\bigr)>0\\
 \mathbf{Qdmtt\text{-}rights}&:=(\operatorname{diag}(\mathbf{qdmtt\text{-}impl})\;\;\mathbf{0})
 \end{aligned}
 $$
@@ -193,7 +193,7 @@ A group of Investment Entities inside a Minority-Owned Subgroup or a JV Group ca
 A jurisdiction has taxing rights over a unit if one of its Entities is payable under the IIR for a member of the unit, or if it applies a QDMTT to the unit:
 
 $$
-\mathbf{Unit\text{-}rights}:=\Bigl(\mathbf{Entt\text{-}jur}^{T}\times\bigl(((\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{self\text{-}payable}))\times\mathbf{Unit})>0\bigr)\Bigr)>0\;\lor\;\bigl(\operatorname{diag}(\mathbf{qdmtt\text{-}impl})\times\mathbf{Entt\text{-}jur}^{T}\times\mathbf{Unit}\bigr)>0
+\mathbf{Unit\text{-}rights}:=\Bigl(\mathbf{Entt\text{-}jur}^{T}\times\bigl((\mathbf{Payable}\times\mathbf{Unit})>0\bigr)\Bigr)>0\;\lor\;\bigl(\operatorname{diag}(\mathbf{qdmtt\text{-}impl})\times\mathbf{Entt\text{-}jur}^{T}\times\mathbf{Unit}\bigr)>0
 $$
 
 With $(\mathbf{R},\mathbf{Q})$ of `JurWithTaxingRights` in [Jurisdiction Section](#jurisdiction-section), `JurWithTaxingRights/Subgroup` has one row for each of its rows and each unit that is a subgroup of the same section over which the jurisdiction of the row has taxing rights:

@@ -61,13 +61,14 @@ $(\mathbf{Diff\text{-}jur})_{ij}$ is `True` when Entities $i$ and $j$ are not lo
 
 **Candidates**
 
-A Parent Entity is a candidate for an Entity in which it holds an Ownership Interest if its jurisdiction has an IIR and the Entity is located elsewhere, or the IIR also applies domestically. The Entities that can be low-taxed are CEs, JVs, and JV Subsidiaries.
+A Parent Entity is a candidate for an Entity in which it holds an Ownership Interest if its jurisdiction has an IIR and the Entity is located elsewhere, or the IIR also applies domestically. Where that domestic IIR lets it pay its own Top-up Tax, it is also a candidate for [itself](#domestic-iir-on-the-parent-entity-itself). The Entities that can be low-taxed are CEs, JVs, and JV Subsidiaries.
 
 $$
 \begin{aligned}
 \mathbf{target}&:=\mathbf{ce}\lor\mathbf{jv}\lor\mathbf{jvsub}\\
-\mathbf{Candidate}&:=\operatorname{diag}\bigl((\mathbf{upe}\lor\mathbf{ipe}\lor\mathbf{pope})\land\mathbf{iir}\bigr)\times\left(\mathbf{Diff\text{-}jur}\lor(\mathbf{dom\text{-}iir}\times\mathbf{1}_N^{T})\right)\times\operatorname{diag}(\mathbf{target})\\
-&\quad\land\mathbf{Own}
+\mathbf{payer}&:=\mathbf{upe}\lor\mathbf{ipe}\lor\mathbf{pope}\\
+\mathbf{Candidate}&:=\operatorname{diag}(\mathbf{payer}\land\mathbf{iir})\times\left(\mathbf{Diff\text{-}jur}\lor(\mathbf{dom\text{-}iir}\times\mathbf{1}_N^{T})\right)\times\operatorname{diag}(\mathbf{target})\land\mathbf{Own}\\
+&\quad\lor\operatorname{diag}(\mathbf{payer}\land\mathbf{self\text{-}iir})
 \end{aligned}
 $$
 
@@ -83,10 +84,16 @@ $$
 $$
 
 $$
-\boxed{\mathbf{Iir\text{-}payable}:=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\right)}
+\boxed{
+\begin{aligned}
+\mathbf{Payable}&:=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\right)\\
+\mathbf{Iir\text{-}payable}&:=\mathbf{Payable}\land\neg\mathbf{I}_N\\
+\mathbf{self\text{-}payable}&:=(\mathbf{Payable}\land\mathbf{I}_N)\times\mathbf{1}_N
+\end{aligned}
+}
 $$
 
-$(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$, and $(\mathbf{Iir\text{-}payable})_{ij}$ identifies Parent Entity $i$ as IIR-payable for Entity $j$. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md).
+$(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$. $(\mathbf{Iir\text{-}payable})_{ij}$ identifies Parent Entity $i$ as IIR-payable for another Entity $j$, and $\mathbf{self\text{-}payable}$, the diagonal of $\mathbf{Payable}$, identifies the Parent Entities that pay their own Top-up Tax. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md), which takes the two apart.
 
 - The displacement is decided for each low-taxed Entity. Article 2.1 defines applying the IIR as paying the Top-up Tax of a Low-Taxed Constituent Entity, so a Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is a candidate for that Entity. A covering Parent Entity whose IIR does not reach the Entity, because both are in the same jurisdiction and the IIR is not domestic, displaces no one for it.
 - One pass is enough. Control and whole ownership are transitive, so a Parent Entity that displaces another and is itself displaced leaves the same result: the one above it covers both.
@@ -94,31 +101,23 @@ $(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$
 
 ## Domestic IIR on the Parent Entity Itself
 
-Where the domestic IIR of its jurisdiction allows it, a POPE or an IPE pays 100% of its own Top-up Tax unless a Parent Entity that is payable for it blocks it:
+A jurisdiction may extend its IIR to the Top-up Tax that would be allocated to the Parent Entity itself. The tax is then the one that would be imposed had the Parent Entity held 100% of the Ownership Interests in itself, and it stays subject to the top-down and split-ownership rules (Commentary on Article 2.1.6 ¶24–26). So the Parent Entity is a candidate for itself, on the diagonal of $\mathbf{Candidate}$, and one formula decides both whom it pays for and whether it pays for itself.
 
-- a Parent Entity in its own jurisdiction;
-- for an IPE, also a UPE, and an IPE that controls it.
+- Any Parent Entity can pay its own Top-up Tax, a UPE included. An Entity that is not a Parent Entity cannot: that would be a domestic minimum top-up tax.
+- It is displaced as for any other Entity: by a Parent Entity that covers it and is a candidate for it under a Qualified IIR. In the Commentary's example a UPE in jurisdiction A holds B Co 1, which holds B Sub 1, both in jurisdiction B. If A has a Qualified IIR, only the UPE is payable, for both; if A has no IIR, B Co 1 is payable for B Sub 1 and for itself.
+- A Parent Entity that holds an interest in it without covering it does not displace it. Both are payable, and the offset in [IIR](<IIR.md#net-income-inclusion-ratio>) leaves the upper Parent Entity nothing where the lower one pays under a Qualified IIR.
 
-$$
-\begin{aligned}
-\mathbf{Block}&:=\left(\mathbf{Iir\text{-}payable}\land\neg\mathbf{Diff\text{-}jur}\right)\lor\left[\operatorname{diag}(\mathbf{upe})\times\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{ipe})\times(\mathbf{Iir\text{-}payable}\land\mathbf{C})\right]\times\operatorname{diag}(\mathbf{ipe})\\
-\mathbf{self\text{-}payable}&:=\mathbf{self\text{-}iir}\land(\mathbf{pope}\lor\mathbf{ipe})\land\neg\left(\mathbf{Block}^{T}\times\mathbf{1}_N\right)
-\end{aligned}
-$$
-
-$(\mathbf{Block})_{ki}$ is `True` iff Parent Entity $k$ blocks Entity $i$ from paying its own Top-up Tax.
-
-$\mathbf{self\text{-}payable}$ is kept apart from $\mathbf{Iir\text{-}payable}$, whose diagonal stays `False`. It enters the Net Income Inclusion Ratio of [IIR](<IIR.md#net-income-inclusion-ratio>) on the diagonal.
+Two limits apply. This rule is the Commentary's: the Model Rules apply the IIR only to Entities in other jurisdictions (Article 2.1.6), and the legislation of a jurisdiction may set other conditions; $\mathbf{self\text{-}iir\text{-}impl}$ states that a jurisdiction applies the rule as the Commentary describes it. And the Commentary speaks of a Qualified IIR; a Parent Entity paying its own Top-up Tax under an IIR that is not qualified is treated by analogy with the rest of the model: it is payable, and it neither displaces nor offsets.
 
 # Jurisdiction-Level Taxing Rights
 
 ## IIR Taxing Rights
 
 $$
-\mathbf{Iir\text{-}taxing\text{-}rights}:=\mathbf{Entt\text{-}jur}^{T}\times\left(\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{self\text{-}payable})\right)\times\mathbf{Entt\text{-}jur}
+\mathbf{Iir\text{-}taxing\text{-}rights}:=\mathbf{Entt\text{-}jur}^{T}\times\mathbf{Payable}\times\mathbf{Entt\text{-}jur}
 $$
 
-$(\mathbf{Iir\text{-}taxing\text{-}rights})_{kl}$ is `True` iff a Parent Entity in jurisdiction $k$ is IIR-payable for an Entity in jurisdiction $l$.
+$(\mathbf{Iir\text{-}taxing\text{-}rights})_{kl}$ is `True` iff a Parent Entity in jurisdiction $k$ is payable for an Entity in jurisdiction $l$, itself included.
 
 ## UTPR Taxing Rights
 

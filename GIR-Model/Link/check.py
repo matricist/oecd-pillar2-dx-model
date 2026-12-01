@@ -117,13 +117,13 @@ samejur = (EJ @ EJ.T) > 0
 target = ce | jvt | jvsub
 Own = (Yg > 1e-12) & ~Ib
 bp = lambda *Ms: __import__("functools").reduce(lambda A, B: (np.asarray(A).astype(int) @ np.asarray(B).astype(int)) > 0, Ms)  # Boolean product
-Candidate = (np.diag((upe | ipe | pope) & iir) @ (~samejur | np.outer(dom, np.ones(N, bool))) @ np.diag(target)).astype(bool) & Own
+self_iir = (EJ @ jv("self")).astype(bool)
+payer = upe | ipe | pope
+Candidate = ((np.diag(payer & iir) @ (~samejur | np.outer(dom, np.ones(N, bool))) @ np.diag(target)).astype(bool) & Own) | np.diag(payer & self_iir)
 wholly = (np.abs(Yg - 1) < 1e-9) & ~Ib
 Cover = bp(np.diag(upe | ipe), C, np.diag(upe | ipe)) | bp(np.diag(pope), wholly, np.diag(pope))
-Iir_payable = Candidate & ~bp(Cover.T, np.diag(qiir), Candidate)
-self_iir = (EJ @ jv("self")).astype(bool)
-Block = (Iir_payable & samejur) | bp(bp(np.diag(upe), Iir_payable) | bp(np.diag(ipe), Iir_payable & C), np.diag(ipe))
-self_payable = self_iir & (pope | ipe) & ~bp(Block.T, one)
+Payable = Candidate & ~bp(Cover.T, np.diag(qiir), Candidate)
+Iir_payable, self_payable = Payable & ~Ib, np.diag(Payable).copy()
 
 # Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
 R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6 election in the example
@@ -273,7 +273,7 @@ tin_block(CS + "CE/Ownership/TIN", Q, pick(Q, tin + ["NOTIN", "NOTIN"]), pick(Q,
           pick(Q, tin_type + ["GIR3004", "GIR3004"]), agg)
 
 # A Parent Entity under a Qualified IIR falls under the exception when it is displaced for some Entity
-Out = Candidate & ~Iir_payable
+Out = Candidate & ~Payable
 exc213, exc215 = ipe & qiir & Out.any(axis=1), pope & qiir & Out.any(axis=1)
 
 
