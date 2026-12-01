@@ -61,9 +61,9 @@ $$
 
 Thus, $g$ replaces the diagonal of a square matrix with ones and leaves all off-diagonal entries unchanged.
 
-## Imported IIR Payability
+## Imported Payability
 
-$(\mathbf{Iir\text{-}payable})_{ij}=1$ means that Parent Entity $i$ may apply the IIR to potential low-taxed Entity $j$ for the current fiscal year. Parent Entity identification, jurisdictional implementation conditions, and the top-down and split-ownership priority rules are calculated in [Taxing Rights.md](<Taxing Rights.md#iir-payability>).
+$(\mathbf{Payable})_{ij}=1$ means that Parent Entity $i$ is payable for Entity $j$ for the current Fiscal Year, and $(\mathbf{Payable})_{jj}=1$ that Entity $j$ pays its own Top-up Tax. Parent Entity identification, the implementation of each jurisdiction, and the top-down and split-ownership rules are determined in [Taxing Rights.md](<Taxing Rights.md#iir-payability>).
 
 ## Income Inclusion Ratio
 

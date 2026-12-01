@@ -190,6 +190,7 @@ Removing column $k$ removes every interest held in $k$, so no path to $j$ passes
 
 - For an absorbing Parent Entity $k$ of $j$, $h_{kj}$ is $k$'s interest in $j$ through Entities that are not absorbing.
 - For any other Entity $i$, $h_{ij}$ is $i$'s interest in $j$ that reaches $i$ without passing through an absorbing Parent Entity.
+- Where $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, its own column is removed, no path leads into it, and column $j$ of $h$ is zero.
 - With no absorbing Parent Entities, $h(\mathbf{X};\mathbf{0})=f(\mathbf{X})$.
 
 Treasury shares and circular ownership are handled inside $f$, so $\mathbf{X}$ keeps its diagonal.
@@ -200,7 +201,7 @@ Column $j$ of $h$ is the limit of the recurrence of the iterative method run on 
 
 ## Correction Form
 
-$h$ needs no second solve of the ownership graph. For one column $j$, let $\mathcal{S}$ be its absorbing Parent Entities, $\mathbf{Y}:=f(\mathbf{X})$, and
+$h$ needs no second solve of the ownership graph. For one column $j$ that does not absorb for itself, let $\mathcal{S}$ be its absorbing Parent Entities, $\mathbf{Y}:=f(\mathbf{X})$, and
 
 $$
 \mathbf{N}_{\mathcal{S}}:=g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}
