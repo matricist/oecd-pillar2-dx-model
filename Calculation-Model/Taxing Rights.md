@@ -75,6 +75,8 @@ $$
 
 A UPE or IPE is displaced by a UPE or IPE that controls it and is a candidate under a Qualified IIR.
 
+The displacement is decided for each low-taxed Entity. Article 2.1 defines applying the IIR as paying the Top-up Tax of a Low-Taxed Constituent Entity, so a Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is a candidate for that Entity. A controlling Parent Entity whose IIR does not reach the Entity, because both are in the same jurisdiction and the IIR is not domestic, displaces no one for it.
+
 $$
 \begin{aligned}
 \mathbf{Top}&:=\operatorname{diag}(\mathbf{upe}\lor\mathbf{ipe})\times\mathbf{Candidate}\\

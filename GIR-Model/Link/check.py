@@ -18,17 +18,17 @@ with contextlib.redirect_stdout(io.StringIO()):
     import generate as g
 
 # ================================================================ Input
-names = ["UPE", "EE", "A", "B", "C", "PE", "IE1", "ST", "JV", "JS1", "JS2", "P1", "P2", "P3", "IE2", "S", "IE3", "L1", "L2"]
-jur = ["US", "US", "XN", "XQ", "XR", "XQ", "XL", None, "XL", "XL", "XL", "XN", "XR", "XR", "XL", "XD", "XL", "XM", "XM"]
+names = ["UPE", "EE", "A", "B", "C", "PE", "IE1", "ST", "JV", "JS1", "JS2", "P1", "P2", "P3", "IE2", "S", "IE3", "L1", "L2", "D", "E", "F"]
+jur = ["US", "US", "XN", "XQ", "XR", "XQ", "XL", None, "XL", "XL", "XL", "XN", "XR", "XR", "XL", "XD", "XL", "XM", "XM", "XK", "XQ", "XK"]
 # The placeholder jurisdictions are replaced by arbitrary valid ISO codes only so
 # that the CountryCode type predicate can be evaluated.
-iso = {"US": "US", "XN": "AQ", "XQ": "BV", "XR": "HM", "XD": "TF", "XL": "GS", "XM": "IO"}
+iso = {"US": "US", "XN": "AQ", "XQ": "BV", "XR": "HM", "XD": "TF", "XL": "GS", "XM": "IO", "XK": "CX"}
 own = [("UPE", "EE", 1), ("UPE", "A", 1), ("A", "B", 1), ("B", "C", .9), ("C", "C", .1), ("C", "PE", 1),
        ("C", "IE1", .6), ("B", "IE1", .4), ("B", "ST", 1), ("B", "JV", .5), ("JV", "JS1", 1), ("JV", "JS2", .3),
        ("UPE", "P1", .3), ("P1", "P2", .8), ("P2", "P3", 1), ("P3", "IE2", 1), ("EE", "S", .25), ("UPE", "IE3", .2),
-       ("B", "L1", 1), ("B", "L2", 1)]
+       ("B", "L1", 1), ("B", "L2", 1), ("A", "D", 1), ("D", "E", 1), ("E", "F", 1)]
 ctl = [("UPE", "EE"), ("UPE", "A"), ("A", "B"), ("B", "C"), ("C", "PE"), ("C", "IE1"), ("B", "ST"), ("JV", "JS1"),
-       ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3"), ("B", "L1"), ("B", "L2")]
+       ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3"), ("B", "L1"), ("B", "L2"), ("A", "D"), ("D", "E"), ("E", "F")]
 N = len(names)
 ix = {n: i for i, n in enumerate(names)}
 
@@ -56,7 +56,7 @@ EJ = np.zeros((N, M), int)
 for i, j in enumerate(jur):
     if j:
         EJ[i, jurs.index(j)] = 1
-impl = {"XN": "iir dom self", "XQ": "iir qiir dom qutpr qdmtt", "XR": "iir qiir", "XD": "qdmtt"}
+impl = {"XN": "iir dom self", "XQ": "iir qiir dom qutpr qdmtt", "XR": "iir qiir", "XD": "qdmtt", "XK": "iir qiir"}
 jv = lambda key: np.array([key in impl.get(j, "").split() for j in jurs], int)
 tin = ["TIN-" + n for n in names]                      # one TIN per Entity
 ET = np.eye(N, dtype=int)                               # Entity-to-TIN matrix
@@ -117,10 +117,11 @@ samejur = (EJ @ EJ.T) > 0
 member = ce | jvt | jvsub
 Own = (Yg > 1e-12) & ~Ib
 cond = ((np.diag(iir) @ ~samejur) | np.outer(dom & iir, np.ones(N, bool))) & member[None, :] & Own
-UI = (np.diag(upe ^ ipe) @ cond).astype(bool)
-PC = (np.diag(pope) @ cond).astype(bool)
-UI &= ~((C.T.astype(int) @ (np.diag(qiir) @ UI).astype(int)) > 0)
-PC &= ~(((np.abs(Yg - 1) < 1e-9).T.astype(int) @ (np.diag(qiir) @ PC).astype(int)) > 0)
+Top = (np.diag(upe ^ ipe) @ cond).astype(bool)
+Split = (np.diag(pope) @ cond).astype(bool)
+wholly = (np.abs(Yg - 1) < 1e-9) & ~Ib
+UI = Top & ~((C.T.astype(int) @ (np.diag(qiir) @ Top).astype(int)) > 0)
+PC = Split & ~((wholly.T.astype(int) @ (np.diag(qiir) @ Split).astype(int)) > 0)
 Iir_payable = UI ^ PC
 self_iir = (EJ @ jv("self")).astype(bool)
 covered_same = ((Iir_payable & samejur).T.astype(int) @ one) > 0
@@ -275,10 +276,9 @@ agg = [j >= N for j in np.argmax(Q, axis=1)]
 tin_block(CS + "CE/Ownership/TIN", Q, pick(Q, tin + ["NOTIN", "NOTIN"]), pick(Q, tin_issued + [None, None]),
           pick(Q, tin_type + ["GIR3004", "GIR3004"]), agg)
 
-q_upe_ipe = qiir & (upe ^ ipe)
-exc213 = ipe & qiir & ((C.T.astype(int) @ q_upe_ipe) > 0)
-wholly = (np.abs(Y - 1) < 1e-9) & ~Ib
-exc215 = pope & qiir & ((wholly.T.astype(int) @ (qiir & pope)) > 0)
+# A Parent Entity under a Qualified IIR falls under the exception when it is displaced for some Entity
+Out213, Out215 = Top & ~UI, Split & ~PC
+exc213, exc215 = ipe & qiir & Out213.any(axis=1), pope & qiir & Out215.any(axis=1)
 
 
 def top(i, above, cand):
@@ -287,7 +287,8 @@ def top(i, above, cand):
     return next(k for k in ks if not any(above[m, k] for m in ks))
 
 
-displacer = [top(i, C, q_upe_ipe) if exc213[i] else top(i, wholly, qiir & pope) if exc215[i] else None for i in range(N)]
+displacer = [top(i, C, qiir & Top[:, Out213[i]].any(axis=1)) if exc213[i]
+             else top(i, wholly, qiir & Split[:, Out215[i]].any(axis=1)) if exc215[i] else None for i in range(N)]
 exc = S_C @ (exc213 | exc215)
 presence(CS + "CE/QIIR", S_C @ ((pope | ipe) & qiir))
 value(CS + "CE/QIIR/POPE-IPE", pick(S_C, ["GIR901" if p else "GIR902" for p in pope]), S_C @ ((pope | ipe) & qiir))
@@ -340,8 +341,10 @@ def amounts(**kw):
 
 
 fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=100,
-                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100, L1=-100, L2=-100)       # financial accounting net income
+                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100, L1=-100, L2=-100, F=200)       # financial accounting net income
 income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=12, P1=10, P3=20, S=10, L1=-15, L2=-18)
+# D (XK) holds E (XQ), which holds F (XK). The Qualified IIR of XK is not domestic, so D is not payable for F and
+# does not displace E, which pays the Top-up Tax of 30 of F.
 # L1 and L2 each have a GloBE Loss of 100. The Adjusted Covered Taxes of XM are -33 against an expected -30:
 # Additional Current Top-up Tax of 3 under Article 4.1.5, allocated to L2 alone, whose own -18 is below its
 # expected -15, with a GloBE Income of 20 for the IIR under Article 5.4.3 (Commentary on Article 5.4.3, paragraph 70).

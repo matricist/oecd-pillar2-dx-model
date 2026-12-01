@@ -107,10 +107,10 @@ $\mathbf{S}_{C}:=\operatorname{rows}\bigl((\mathbf{ce}\lor\mathbf{jvmember})\lan
 | `Ownership/TIN` | $\mathbf{Q}\times$ the owner's first TIN; `NOTIN`, flagged `unknown` with type GIR3004, for the aggregate rows |
 | $\boldsymbol{\pi}_{\text{QIIR}}$ | $\mathbf{S}_{C}\times\bigl((\mathbf{pope}\lor\mathbf{ipe})\land\mathbf{qiir}\bigr)$ |
 | `QIIR/POPE-IPE` | GIR901 where $\mathbf{pope}$, GIR902 where $\mathbf{ipe}$ |
-| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl((\mathbf{C}^{T}\times(\mathbf{qiir}\land(\mathbf{upe}\oplus\mathbf{ipe})))>0\bigr)\bigr]$ |
-| $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl((\mathbf{Wholly\text{-}own}^{T}\times(\mathbf{qiir}\land\mathbf{pope}))>0\bigr)\bigr]$ |
+| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Top}\land\neg\mathbf{Upe\text{-}ipe\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: displaced for some Entity under the top-down rule of [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
+| $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl(((\mathbf{Split}\land\neg\mathbf{Pope\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: displaced for some Entity under the split-ownership rule |
 | $\boldsymbol{\pi}_{\text{Exception}}$ | $\boldsymbol{\pi}_{\text{Art2.1.3}}+\boldsymbol{\pi}_{\text{Art2.1.5}}$ |
-| `QIIR/Exception/TIN` | First TIN of the displacing Parent Entity that is not itself displaced |
+| `QIIR/Exception/TIN` | First TIN of the highest Parent Entity that displaces it for one of those Entities |
 | `OwnershipChange` | Table `change` under $\mathbf{S}_{C}$, with $\mathbf{Q}$ of that link |
 | `OwnershipChange/PreGlobeStatus` | $\operatorname{cells}$ of the statuses of each row; value GIR701 to GIR721 |
 | `OwnershipChange/PreOwnership` | $\operatorname{cells}(\mathbf{Q}\times\mathbf{W}^{pre})$, with type, TIN, and percentage as in `Ownership` |
@@ -412,7 +412,7 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 - **Interests held through non-group members.** Looked through only for Excluded Entities; non-group members are not Entities of the Input Model.
 - **GIR309.** Assigned to Single MOCEs only, although a MOPE and a MOS are also MOCEs.
 - **Several statuses per owner.** The user guide asks for a separate `ID` where owners treat a Flow-through Entity differently; one `ID` per Entity is produced here.
-- **`QIIR/Exception`.** Decided per Entity here, whereas [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) decides displacement per low-taxed Entity.
+- **`QIIR/Exception`.** Reported once for a Parent Entity that is displaced for at least one Entity. [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) decides displacement per low-taxed Entity, and the return cannot say for which.
 - **Units.** One `Summary` row and one `ETR` row per unit is an assumption, as is treating a group under an applied TCSH as having no Top-up Tax.
 - **Subgroup TIN.** `NOTIN` is reported for a group of Investment Entities and for a TCSH unit of CEs, which have no single top Entity.
 - **`SafeHarbour`.** Every TCSH test that is passed is reported.
