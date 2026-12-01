@@ -107,10 +107,10 @@ $\mathbf{S}_{C}:=\operatorname{rows}\bigl((\mathbf{ce}\lor\mathbf{jvmember})\lan
 | `Ownership/TIN` | $\mathbf{Q}\times$ the owner's first TIN; `NOTIN`, flagged `unknown` with type GIR3004, for the aggregate rows |
 | $\boldsymbol{\pi}_{\text{QIIR}}$ | $\mathbf{S}_{C}\times\bigl((\mathbf{pope}\lor\mathbf{ipe})\land\mathbf{qiir}\bigr)$ |
 | `QIIR/POPE-IPE` | GIR901 where $\mathbf{pope}$, GIR902 where $\mathbf{ipe}$ |
-| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Top}\land\neg\mathbf{Upe\text{-}ipe\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: displaced for some Entity under the top-down rule of [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
-| $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl(((\mathbf{Split}\land\neg\mathbf{Pope\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: displaced for some Entity under the split-ownership rule |
+| $\boldsymbol{\pi}_{\text{Art2.1.3}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{ipe}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Iir\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: an IPE displaced for some Entity under [Taxing Rights](<../../Calculation-Model/Taxing Rights.md#iir-payability>) |
+| $\boldsymbol{\pi}_{\text{Art2.1.5}}$ | $\mathbf{S}_{C}\times\bigl[\mathbf{pope}\land\mathbf{qiir}\land\bigl(((\mathbf{Candidate}\land\neg\mathbf{Iir\text{-}payable})\times\mathbf{1}_N)>0\bigr)\bigr]$: a POPE displaced for some Entity |
 | $\boldsymbol{\pi}_{\text{Exception}}$ | $\boldsymbol{\pi}_{\text{Art2.1.3}}+\boldsymbol{\pi}_{\text{Art2.1.5}}$ |
-| `QIIR/Exception/TIN` | First TIN of the highest Parent Entity that displaces it for one of those Entities |
+| `QIIR/Exception/TIN` | First TIN of the highest Parent Entity that covers it and displaces it for one of those Entities |
 | `OwnershipChange` | Table `change` under $\mathbf{S}_{C}$, with $\mathbf{Q}$ of that link |
 | `OwnershipChange/PreGlobeStatus` | $\operatorname{cells}$ of the statuses of each row; value GIR701 to GIR721 |
 | `OwnershipChange/PreOwnership` | $\operatorname{cells}(\mathbf{Q}\times\mathbf{W}^{pre})$, with type, TIN, and percentage as in `Ownership` |

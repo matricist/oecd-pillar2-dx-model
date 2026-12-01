@@ -114,20 +114,16 @@ qiir = (EJ @ jv("qiir")).astype(bool)
 # Taxing Rights: IIR payability
 iir, dom = (EJ @ jv("iir")).astype(bool), (EJ @ jv("dom")).astype(bool)
 samejur = (EJ @ EJ.T) > 0
-member = ce | jvt | jvsub
+target = ce | jvt | jvsub
 Own = (Yg > 1e-12) & ~Ib
-cond = ((np.diag(iir) @ ~samejur) | np.outer(dom & iir, np.ones(N, bool))) & member[None, :] & Own
-Top = (np.diag(upe ^ ipe) @ cond).astype(bool)
-Split = (np.diag(pope) @ cond).astype(bool)
+bp = lambda *Ms: __import__("functools").reduce(lambda A, B: (np.asarray(A).astype(int) @ np.asarray(B).astype(int)) > 0, Ms)  # Boolean product
+Candidate = (np.diag((upe | ipe | pope) & iir) @ (~samejur | np.outer(dom, np.ones(N, bool))) @ np.diag(target)).astype(bool) & Own
 wholly = (np.abs(Yg - 1) < 1e-9) & ~Ib
-UI = Top & ~((C.T.astype(int) @ (np.diag(qiir) @ Top).astype(int)) > 0)
-PC = Split & ~((wholly.T.astype(int) @ (np.diag(qiir) @ Split).astype(int)) > 0)
-Iir_payable = UI ^ PC
+Cover = bp(np.diag(upe | ipe), C, np.diag(upe | ipe)) | bp(np.diag(pope), wholly, np.diag(pope))
+Iir_payable = Candidate & ~bp(Cover.T, np.diag(qiir), Candidate)
 self_iir = (EJ @ jv("self")).astype(bool)
-covered_same = ((Iir_payable & samejur).T.astype(int) @ one) > 0
-covered_upe = (Iir_payable.T.astype(int) @ upe) > 0
-upper_ipe = ((C & ~samejur).T.astype(int) @ ipe) > 0
-self_payable = self_iir & ~covered_same & (pope | (ipe & ~covered_upe & ~upper_ipe))
+Block = (Iir_payable & samejur) | bp(bp(np.diag(upe), Iir_payable) | bp(np.diag(ipe), Iir_payable & C), np.diag(ipe))
+self_payable = self_iir & (pope | ipe) & ~bp(Block.T, one)
 
 # Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
 R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6 election in the example
@@ -277,8 +273,8 @@ tin_block(CS + "CE/Ownership/TIN", Q, pick(Q, tin + ["NOTIN", "NOTIN"]), pick(Q,
           pick(Q, tin_type + ["GIR3004", "GIR3004"]), agg)
 
 # A Parent Entity under a Qualified IIR falls under the exception when it is displaced for some Entity
-Out213, Out215 = Top & ~UI, Split & ~PC
-exc213, exc215 = ipe & qiir & Out213.any(axis=1), pope & qiir & Out215.any(axis=1)
+Out = Candidate & ~Iir_payable
+exc213, exc215 = ipe & qiir & Out.any(axis=1), pope & qiir & Out.any(axis=1)
 
 
 def top(i, above, cand):
@@ -287,8 +283,7 @@ def top(i, above, cand):
     return next(k for k in ks if not any(above[m, k] for m in ks))
 
 
-displacer = [top(i, C, qiir & Top[:, Out213[i]].any(axis=1)) if exc213[i]
-             else top(i, wholly, qiir & Split[:, Out215[i]].any(axis=1)) if exc215[i] else None for i in range(N)]
+displacer = [top(i, Cover, qiir & Candidate[:, Out[i]].any(axis=1)) if exc213[i] | exc215[i] else None for i in range(N)]
 exc = S_C @ (exc213 | exc215)
 presence(CS + "CE/QIIR", S_C @ ((pope | ipe) & qiir))
 value(CS + "CE/QIIR/POPE-IPE", pick(S_C, ["GIR901" if p else "GIR902" for p in pope]), S_C @ ((pope | ipe) & qiir))
@@ -983,7 +978,7 @@ tin_block(OC_ + "/PreOwnership/TIN", Qo, pick(Qo, tin + ["NOTIN", "NOTIN"]), pic
 value(CS + "UnreportChangeCorpStr", [unreported_change])
 
 # ---- Corporate structure: QUTPR
-q_any = (S_C @ (member & bool(utpr_jur.any()))) > 0                     # some jurisdiction applies a Qualified UTPR
+q_any = (S_C @ (target & bool(utpr_jur.any()))) > 0                     # some jurisdiction applies a Qualified UTPR
 upe_charges = Qpay[upe].sum(axis=0) > 0                                 # a UPE applies a Qualified IIR to the Entity
 q_share = q_any & (not art_93) & ((S_C @ ~upe_charges) > 0)
 presence(CS + "CE/QUTPR", q_any)

@@ -15,7 +15,7 @@ All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the sa
 | $\mathbf{dom\text{-}iir\text{-}impl}$ | $\{0,1\}^{M\times1}$ | Its IIR also applies to low-taxed Entities in the jurisdiction itself |
 | $\mathbf{self\text{-}iir\text{-}impl}$ | $\{0,1\}^{M\times1}$ | Its domestic IIR lets a Parent Entity pay its own Top-up Tax |
 
-$f$ is the [Ownership Interest method](<Ownership Interest.md#direct-method>). $\operatorname{diag}(\mathbf{v})$ is the diagonal matrix of a vector, so that $\operatorname{diag}(\mathbf{v})\times\mathbf{A}$ keeps the rows of $\mathbf{A}$ at which $\mathbf{v}$ is `True` and $\mathbf{A}\times\operatorname{diag}(\mathbf{v})$ keeps the columns. Comparisons and logical operations are element-wise, and Boolean entries are treated as 1 or 0 in matrix multiplication.
+$f$ is the [Ownership Interest method](<Ownership Interest.md#direct-method>). $\operatorname{diag}(\mathbf{v})$ is the diagonal matrix of a vector, so that $\operatorname{diag}(\mathbf{v})\times\mathbf{A}$ keeps the rows of $\mathbf{A}$ at which $\mathbf{v}$ is `True` and $\mathbf{A}\times\operatorname{diag}(\mathbf{v})$ keeps the columns. Comparisons and logical operations are element-wise. A product of Boolean matrices or vectors is taken over the Boolean semiring, $\lor$ in place of $+$ and $\land$ in place of $\times$, so an entry is `True` where some term is. In a product with a real matrix, Boolean entries are 1 or 0.
 
 # Validation
 
@@ -30,7 +30,7 @@ $$
 \begin{aligned}
 \mathbf{upe}&:=\mathbf{group\text{-}upe}\land\neg\mathbf{ee}\\
 \mathbf{Own}&:=(\mathbf{Y}>0)\land\neg\mathbf{I}_N\\
-\mathbf{parent}&:=\mathbf{ce}\land\left((\mathbf{Own}\times\mathbf{ce})>0\right)\\
+\mathbf{parent}&:=\mathbf{ce}\land(\mathbf{Own}\times\mathbf{ce})\\
 &\quad\land\neg(\mathbf{upe}\lor\mathbf{pe}\lor\mathbf{ie}\lor\mathbf{ee}\lor\mathbf{jv}\lor\mathbf{jvsub})\\
 \mathbf{Y}^{\mathrm{profit,ce}}&:=f\left(\operatorname{diag}(\mathbf{ce})\times\mathbf{X}_0^{\mathrm{profit}}\times\operatorname{diag}(\mathbf{ce})\right)\\
 \mathbf{external}&:=\mathbf{1}_N-(\mathbf{Y}^{\mathrm{profit,ce}})^{T}\times\mathbf{upe}\\
@@ -65,61 +65,48 @@ A Parent Entity is a candidate for an Entity in which it holds an Ownership Inte
 
 $$
 \begin{aligned}
-\mathbf{member}&:=\mathbf{ce}\lor\mathbf{jv}\lor\mathbf{jvsub}\\
-\mathbf{Candidate}&:=\operatorname{diag}(\mathbf{iir})\times\left(\mathbf{Diff\text{-}jur}\lor(\mathbf{dom\text{-}iir}\times\mathbf{1}_N^{T})\right)\times\operatorname{diag}(\mathbf{member})\\
+\mathbf{target}&:=\mathbf{ce}\lor\mathbf{jv}\lor\mathbf{jvsub}\\
+\mathbf{Candidate}&:=\operatorname{diag}\bigl((\mathbf{upe}\lor\mathbf{ipe}\lor\mathbf{pope})\land\mathbf{iir}\bigr)\times\left(\mathbf{Diff\text{-}jur}\lor(\mathbf{dom\text{-}iir}\times\mathbf{1}_N^{T})\right)\times\operatorname{diag}(\mathbf{target})\\
 &\quad\land\mathbf{Own}
 \end{aligned}
 $$
 
-**Top-down rule**
+**Priority**
 
-A UPE or IPE is displaced by a UPE or IPE that controls it and is a candidate under a Qualified IIR.
-
-The displacement is decided for each low-taxed Entity. Article 2.1 defines applying the IIR as paying the Top-up Tax of a Low-Taxed Constituent Entity, so a Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is a candidate for that Entity. A controlling Parent Entity whose IIR does not reach the Entity, because both are in the same jurisdiction and the IIR is not domestic, displaces no one for it.
+A candidate is displaced by a Parent Entity that covers it and is a candidate for the same Entity under a Qualified IIR. A UPE or IPE is covered by a UPE or IPE that controls it (the top-down rule, Article 2.1.3); a POPE only by a POPE that wholly owns it (the split-ownership rule, Articles 2.1.4 and 2.1.5).
 
 $$
 \begin{aligned}
-\mathbf{Top}&:=\operatorname{diag}(\mathbf{upe}\lor\mathbf{ipe})\times\mathbf{Candidate}\\
-\mathbf{Upe\text{-}ipe\text{-}payable}&:=\mathbf{Top}\land\neg\left[\left(\mathbf{C}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Top}\right)>0\right]
-\end{aligned}
-$$
-
-**Split-ownership rule**
-
-A POPE is displaced only by a POPE that wholly owns it and is a candidate under a Qualified IIR.
-
-$$
-\begin{aligned}
-\mathbf{Split}&:=\operatorname{diag}(\mathbf{pope})\times\mathbf{Candidate}\\
 \mathbf{Wholly\text{-}own}&:=(\mathbf{Y}=1)\\
-\mathbf{Pope\text{-}payable}&:=\mathbf{Split}\land\neg\left[\left(\mathbf{Wholly\text{-}own}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Split}\right)>0\right]
+\mathbf{Cover}&:=\operatorname{diag}(\mathbf{upe}\lor\mathbf{ipe})\times\mathbf{C}\times\operatorname{diag}(\mathbf{upe}\lor\mathbf{ipe})\;\lor\;\operatorname{diag}(\mathbf{pope})\times\mathbf{Wholly\text{-}own}\times\operatorname{diag}(\mathbf{pope})
 \end{aligned}
 $$
 
-**Result**
-
 $$
-\boxed{\mathbf{Iir\text{-}payable}:=\mathbf{Upe\text{-}ipe\text{-}payable}\lor\mathbf{Pope\text{-}payable}}
+\boxed{\mathbf{Iir\text{-}payable}:=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\right)}
 $$
 
-$(\mathbf{Iir\text{-}payable})_{ij}$ identifies Parent Entity $i$ as IIR-payable for Entity $j$. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md).
+$(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$, and $(\mathbf{Iir\text{-}payable})_{ij}$ identifies Parent Entity $i$ as IIR-payable for Entity $j$. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md).
+
+- The displacement is decided for each low-taxed Entity. Article 2.1 defines applying the IIR as paying the Top-up Tax of a Low-Taxed Constituent Entity, so a Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is a candidate for that Entity. A covering Parent Entity whose IIR does not reach the Entity, because both are in the same jurisdiction and the IIR is not domestic, displaces no one for it.
+- One pass is enough. Control and whole ownership are transitive, so a Parent Entity that displaces another and is itself displaced leaves the same result: the one above it covers both.
+- A UPE or IPE and a POPE never displace each other. Where both are payable for an Entity, the overlap is resolved by the offset in [IIR](IIR.md).
 
 ## Domestic IIR on the Parent Entity Itself
 
-Where the domestic IIR of its jurisdiction allows it, a Parent Entity pays 100% of its own Top-up Tax if no other Parent Entity is positioned to do so:
+Where the domestic IIR of its jurisdiction allows it, a POPE or an IPE pays 100% of its own Top-up Tax unless a Parent Entity that is payable for it blocks it:
 
-- a POPE, if no Parent Entity in its own jurisdiction is payable for it;
-- an IPE, if in addition no UPE is payable for it and no IPE in another jurisdiction controls it.
+- a Parent Entity in its own jurisdiction;
+- for an IPE, also a UPE, and an IPE that controls it.
 
 $$
 \begin{aligned}
-\mathbf{covered\text{-}same}&:=\left[\left(\mathbf{Iir\text{-}payable}\land\neg\mathbf{Diff\text{-}jur}\right)^{T}\times\mathbf{1}_N\right]>0\\
-\mathbf{covered\text{-}upe}&:=\left[\mathbf{Iir\text{-}payable}^{T}\times\mathbf{upe}\right]>0\\
-\mathbf{upper\text{-}ipe}&:=\left[\left(\mathbf{C}\land\mathbf{Diff\text{-}jur}\right)^{T}\times\mathbf{ipe}\right]>0\\
-\mathbf{self\text{-}payable}&:=\mathbf{self\text{-}iir}\land\neg\mathbf{covered\text{-}same}\\
-&\quad\land\left(\mathbf{pope}\lor(\mathbf{ipe}\land\neg\mathbf{covered\text{-}upe}\land\neg\mathbf{upper\text{-}ipe})\right)
+\mathbf{Block}&:=\left(\mathbf{Iir\text{-}payable}\land\neg\mathbf{Diff\text{-}jur}\right)\lor\left[\operatorname{diag}(\mathbf{upe})\times\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{ipe})\times(\mathbf{Iir\text{-}payable}\land\mathbf{C})\right]\times\operatorname{diag}(\mathbf{ipe})\\
+\mathbf{self\text{-}payable}&:=\mathbf{self\text{-}iir}\land(\mathbf{pope}\lor\mathbf{ipe})\land\neg\left(\mathbf{Block}^{T}\times\mathbf{1}_N\right)
 \end{aligned}
 $$
+
+$(\mathbf{Block})_{ki}$ is `True` iff Parent Entity $k$ blocks Entity $i$ from paying its own Top-up Tax.
 
 $\mathbf{self\text{-}payable}$ is kept apart from $\mathbf{Iir\text{-}payable}$, whose diagonal stays `False`. It enters the Net Income Inclusion Ratio of [IIR](<IIR.md#net-income-inclusion-ratio>) on the diagonal.
 
@@ -128,7 +115,7 @@ $\mathbf{self\text{-}payable}$ is kept apart from $\mathbf{Iir\text{-}payable}$,
 ## IIR Taxing Rights
 
 $$
-\mathbf{Iir\text{-}taxing\text{-}rights}:=\left[\mathbf{Entt\text{-}jur}^{T}\times\left(\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{self\text{-}payable})\right)\times\mathbf{Entt\text{-}jur}\right]>0
+\mathbf{Iir\text{-}taxing\text{-}rights}:=\mathbf{Entt\text{-}jur}^{T}\times\left(\mathbf{Iir\text{-}payable}\lor\operatorname{diag}(\mathbf{self\text{-}payable})\right)\times\mathbf{Entt\text{-}jur}
 $$
 
 $(\mathbf{Iir\text{-}taxing\text{-}rights})_{kl}$ is `True` iff a Parent Entity in jurisdiction $k$ is IIR-payable for an Entity in jurisdiction $l$.
