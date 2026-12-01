@@ -43,6 +43,7 @@ def vec(*ns):
 
 group_upe, ee, pe, ie = vec("UPE"), vec("EE"), vec("PE"), vec("IE1", "IE2", "IE3")
 stateless, eqt = vec("ST"), vec("JV")
+jv_excluded = vec()                                      # Entities excluded from the Joint Venture definition (Article 10.1): none
 fte, created = vec("ST"), {"ST": "XQ"}                   # Flow-through Entities and where they were created
 ce = ~vec("EE", "JV", "JS1", "JS2")
 ee_type = {"EE": "GIR1004"}                              # kind of Excluded Entity (GIR1001 to GIR1008)
@@ -97,7 +98,7 @@ def sub_of(c, u, S):
 
 
 upe_own = Y.T @ group_upe
-jvc = eqt & (upe_own >= .5 - 1e-12)
+jvc = eqt & (upe_own >= .5 - 1e-12) & ~jv_excluded
 J = sub_of(jvc, one.astype(bool), ALL).astype(int)
 jvt = top_of(jvc, ALL)
 jvsub = ((J.T @ one) > 0) & ~jvt

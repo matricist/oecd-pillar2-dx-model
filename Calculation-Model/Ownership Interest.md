@@ -10,7 +10,7 @@ $\mathbf{X}_0^{\mathrm{profit}}$ is the corresponding direct Profit Ownership In
 
 ## Effective Periods
 
-The matrices describe a period within the Fiscal Year during which no direct Ownership or Controlling Interest changes. Where one changes, the year is split at the change date and every validation and calculation is repeated for each period. The amounts of each period are calculated for that period alone and are not combined across periods. [Period Changes](#period-changes) updates the calculation from one period to the next.
+The matrices describe a period within the Fiscal Year during which no direct Ownership or Controlling Interest changes. Where one changes, the year is split at the change date and every validation and calculation is repeated for each period. The amounts of each period are calculated for that period alone. How the periods of a Fiscal Year combine into the amounts of the year is not modelled. [Period Changes](#period-changes) updates the calculation from one period to the next.
 
 ## Arithmetic
 

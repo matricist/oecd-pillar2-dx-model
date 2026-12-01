@@ -49,7 +49,10 @@ $$
 
 $$
 \begin{aligned}
-\mathbf{k}&:=\mathbf{Entt\text{-}jur}\times\mathbf{k\text{-}impl}\qquad\text{for }\mathbf{k}\in\{\mathbf{iir},\ \mathbf{qiir},\ \mathbf{dom\text{-}iir},\ \mathbf{self\text{-}iir}\}\\
+\mathbf{iir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{iir\text{-}impl}\\
+\mathbf{qiir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{qiir\text{-}impl}\\
+\mathbf{dom\text{-}iir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{dom\text{-}iir\text{-}impl}\\
+\mathbf{self\text{-}iir}&:=\mathbf{Entt\text{-}jur}\times\mathbf{self\text{-}iir\text{-}impl}\\
 \mathbf{Diff\text{-}jur}&:=\neg(\mathbf{Entt\text{-}jur}\times\mathbf{Entt\text{-}jur}^{T})
 \end{aligned}
 $$

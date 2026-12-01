@@ -8,7 +8,7 @@ $$
 (\mathbf{x}_{t+1},\ \mathbf{out}_t):=F(\mathbf{x}_t,\ \mathbf{in}_t)
 $$
 
-from the state $\mathbf{x}_t$ carried in and the year's input $\mathbf{in}_t$ (ownership, control, amounts, legislation) to the state carried out and the year's results $\mathbf{out}_t$ (Top-up Tax, IIR and UTPR allocation, return). Within $t$, the [effective periods](<Ownership Interest.md#effective-periods>) are calculated each for itself; the state changes only from one Fiscal Year to the next.
+from the state $\mathbf{x}_t$ carried in and the year's input $\mathbf{in}_t$ (ownership, control, amounts, legislation) to the state carried out and the year's results $\mathbf{out}_t$ (Top-up Tax, IIR and UTPR allocation, return). Within $t$, the [effective periods](<Ownership Interest.md#effective-periods>) are calculated each for itself, and their combination into the year is not modelled; the state changes only from one Fiscal Year to the next.
 
 | State | Kept for | In | Out |
 | --- | --- | --- | --- |
