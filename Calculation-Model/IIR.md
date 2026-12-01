@@ -209,5 +209,4 @@ Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ an
 # Open
 
 - **Paths through JV Groups.** The MNE Group's Allocable Share is read from the one graph of all members, so an interest in a CE Investment Entity held through a JV counts towards it.
-- **Offset by a Parent Entity paying its own Top-up Tax.** Article 2.3 speaks of an interest held through a lower Parent Entity. Treating a Parent Entity that pays its own Top-up Tax under a Qualified IIR as offsetting the Parent Entities above it is the same rule applied to the Entity itself, by analogy.
 - **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.
