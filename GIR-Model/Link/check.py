@@ -138,7 +138,9 @@ payer = upe | ipe | pope
 Candidate = ((np.diag(payer & iir) @ (~samejur | np.outer(dom, np.ones(N, bool))) @ np.diag(target)).astype(bool) & Own) | np.diag(payer & self_iir)
 wholly = (np.abs(Yg - 1) < 1e-9) & ~Ib
 Cover = bp(np.diag(upe | ipe), C, np.diag(upe | ipe)) | bp(np.diag(pope), wholly, np.diag(pope))
-Payable = Candidate & ~bp(Cover.T, np.diag(qiir), Candidate)
+Charge = bp(np.diag(qiir), Candidate)
+Gap = bp(bp(np.diag(group_upe), Own).T, ~Charge)                 # a UPE holding an interest is not charged (Article 6.5)
+Payable = Candidate & ~bp(bp(np.diag(~upe), Cover).T, Charge) & ~(bp(bp(np.diag(upe), Cover).T, Charge) & ~Gap)
 
 # Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
 R74 = np.ones((N, N))

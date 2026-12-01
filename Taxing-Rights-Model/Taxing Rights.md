@@ -83,15 +83,31 @@ $$
 \end{aligned}
 $$
 
+A UPE displaces only where every UPE of the group that holds an interest in the Parent Entity is charged for the same Entity under a Qualified IIR:
+
+$$
+\begin{aligned}
+\mathbf{Charge}&:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\\
+\mathbf{Gap}&:=\left(\operatorname{diag}(\mathbf{group\text{-}upe})\times\mathbf{Own}\right)^{T}\times\neg\mathbf{Charge}
+\end{aligned}
+$$
+
 $$
 \boxed{
-\mathbf{Payable}:=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\operatorname{diag}(\mathbf{qiir})\times\mathbf{Candidate}\right)
+\mathbf{Payable}:=\mathbf{Candidate}\land\neg\left(\left(\operatorname{diag}(\neg\mathbf{upe})\times\mathbf{Cover}\right)^{T}\times\mathbf{Charge}\right)\land\neg\left(\left(\operatorname{diag}(\mathbf{upe})\times\mathbf{Cover}\right)^{T}\times\mathbf{Charge}\land\neg\mathbf{Gap}\right)
 }
+$$
+
+$(\mathbf{Gap})_{ij}$ is `True` iff some UPE that holds an interest in Entity $i$ is not charged for Entity $j$ under a Qualified IIR. In a group with one UPE it is never `True` where that UPE displaces, and the formula is
+
+$$
+\mathbf{Payable}=\mathbf{Candidate}\land\neg\left(\mathbf{Cover}^{T}\times\mathbf{Charge}\right).
 $$
 
 $(\mathbf{Cover})_{ki}$ is `True` iff Parent Entity $k$ covers Parent Entity $i$. $(\mathbf{Payable})_{ij}$ identifies Parent Entity $i$ as payable for Entity $j$; the diagonal identifies the Parent Entities that pay their own Top-up Tax. Whether Entity $j$ is low-taxed, and the Parent Entity's Income Inclusion Ratio, are determined in [IIR](IIR.md).
 
 - The displacement is decided for each low-taxed Entity. Article 2.1 defines applying the IIR as paying the Top-up Tax of a Low-Taxed Constituent Entity, so a Parent Entity is required to apply a Qualified IIR (Article 2.1.3) for an Entity only if it is a candidate for that Entity. A covering Parent Entity whose IIR does not reach the Entity, because both are in the same jurisdiction and the IIR is not domestic, displaces no one for it.
+- In a Multi-Parented MNE Group (Article 6.5), $\mathbf{group\text{-}upe}$ marks every UPE. Two UPEs hold 60% and 40% of an Intermediate Parent Entity. If both are under a Qualified IIR it is displaced and they pay 60% and 40%; if only one is, $\mathbf{Gap}$ keeps it payable, it pays the whole, and the offset in [IIR](IIR.md) reduces that UPE to zero (Commentary on Article 6.5 ¶106–107).
 - One pass is enough. Control and whole ownership are transitive, so a Parent Entity that displaces another and is itself displaced leaves the same result: the one above it covers both.
 - A UPE or IPE and a POPE never displace each other. Where both are payable for an Entity, the overlap is resolved by the offset in [IIR](IIR.md).
 

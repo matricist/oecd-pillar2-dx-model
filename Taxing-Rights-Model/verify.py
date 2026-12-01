@@ -116,10 +116,15 @@ def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ):
     payer, target, ui = upe | ipe | pope, ce | jv | jvsub, upe | ipe
     Cand = ((payer & iir)[:, None] & (Diff | dom[:, None]) & target[None, :] & Own) | np.diag(payer & slf)
     Cover = (ui[:, None] & C & ui[None, :]) | (pope[:, None] & (np.abs(Yg - 1) < EPS) & ~I & pope[None, :])
-    Payable = Cand & ~bp(Cover.T, qiir[:, None] & Cand)
+    Charge = qiir[:, None] & Cand
+    Gap = bp((upe[:, None] & Own).T, ~Charge)
+    by_other, by_upe = (~upe)[:, None] & Cover, upe[:, None] & Cover
+    Payable = Cand & ~bp(by_other.T, Charge) & ~(bp(by_upe.T, Charge) & ~Gap)
+    if upe.sum() == 1:
+        check("with one UPE, Payable is the plain formula", (Payable == (Cand & ~bp(Cover.T, Charge))).all())
     P = Cand
     for _ in range(100):                                         # displacement by the Parent Entities that remain payable
-        P, old = Cand & ~bp(Cover.T, qiir[:, None] & P), P
+        P, old = Cand & ~bp(by_other.T, qiir[:, None] & P) & ~(bp(by_upe.T, qiir[:, None] & P) & ~Gap), P
         if (P == old).all():
             break
     check("one pass of displacement is its fixed point", (P == Payable).all())
@@ -288,8 +293,7 @@ case("Commentary, Article 6.5 ¶106", "Multi-Parented MNE Group: Sub Co is not a
     ("Sub Co is a POPE", R.pope[i["Sub"]], 0), ("UPE 1 share", R.Net[i["UPE1"], i["L"]], .6), ("UPE 2 share", R.Net[i["UPE2"], i["L"]], .4)])
 R = group(ents, [("UPE1", "Sub", .6), ("UPE2", "Sub", .4), ("Sub", "L", 1)], [("UPE1", "Sub"), ("Sub", "L")], {"A": Q_, "C": Q_})
 case("Commentary, Article 6.5 ¶107", "Multi-Parented MNE Group, one UPE without a Qualified IIR: the IPE below both pays", R, lambda R, i: [
-    ("Sub Co share", R.Net[i["Sub"], i["L"]], 1), ("UPE 1 share after offset", R.Net[i["UPE1"], i["L"]], 0)],
-    known="the model lets the UPE that controls the IPE displace it under Article 2.1.3(a), whatever the other UPE applies")
+    ("Sub Co share", R.Net[i["Sub"], i["L"]], 1), ("UPE 1 share after offset", R.Net[i["UPE1"], i["L"]], 0)])
 
 done = 0
 while done < GROUPS:
@@ -298,7 +302,8 @@ while done < GROUPS:
     eqt, ee, ie = np.zeros(n, bool), np.zeros(n, bool), np.zeros(n, bool)
     below_eqt = np.zeros(n, bool)
     C0, X0 = np.zeros((n, n)), np.zeros((n, n))
-    for k in range(1, n):
+    second = rng.random() < .25                                  # a Multi-Parented MNE Group: Entity 1 is a second UPE
+    for k in range(1 + second, n):
         if rng.random() < .15:
             eqt[k] = True
             owners = [i for i in range(k) if not eqt[i] and not below_eqt[i] and not ee[i]]
@@ -314,12 +319,12 @@ while done < GROUPS:
             ie[k] = rng.random() < .1
     for _ in range(int(rng.integers(0, 4))):                     # extra holdings, cycles included
         a, b = rng.integers(0, n, 2)
-        if b != 0:
+        if b != 0 and not (second and b == 1):
             X0[a, b] += rng.choice([.05, .1, .2])
     X0 = X0 / np.maximum(1, X0.sum(0) / .999)[None, :]
     if abs(np.linalg.det(np.eye(n) - X0)) < 1e-9:
         continue
-    upe = np.arange(n) == 0
+    upe = (np.arange(n) == 0) | (second & (np.arange(n) == 1))
     ce = ~eqt & ~below_eqt & ~ee
     M = 4
     jur = rng.integers(0, M, n)
@@ -330,7 +335,7 @@ while done < GROUPS:
     done += 1
     for key, hit in (("circular holding or treasury shares", (np.diag(R.Y) > EPS).any()), ("JV Group", R.jv.any()),
                      ("JV Subsidiary", R.jvsub.any()), ("Excluded Entity", R.ee.any()), ("adjustable Investment Entity", R.ie_adj.any()),
-                     ("POPE", R.pope.any()), ("displaced Parent Entity", (R.Cand & ~R.Payable).any()),
+                     ("POPE", R.pope.any()), ("two UPEs", R.upe.sum() > 1), ("displaced Parent Entity", (R.Cand & ~R.Payable).any()),
                      ("Parent Entity paying its own Top-up Tax", np.diag(R.Payable).any()),
                      ("payment under a non-qualified IIR", (R.Payable & ~R.Q).any()), ("UTPR switched on", (R.ratio > EPS).any())):
         count(key, hit)

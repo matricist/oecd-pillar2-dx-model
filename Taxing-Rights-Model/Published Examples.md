@@ -14,10 +14,10 @@ The examples the OECD has published for the rules of this model, each evaluated 
 | | Examples | Agree | Differ |
 | --- | --- | --- | --- |
 | Illustrative examples, Articles 2.1 to 2.6 | 10 | 10 | 0 |
-| Commentary | 9 | 8 | 1 |
-| **Total** | **19** | **18** | **1** |
+| Commentary | 9 | 9 | 0 |
+| **Total** | **19** | **19** | **0** |
 
-The one difference is a reading of Article 2.1.3(a) for a Multi-Parented MNE Group, see [below](#the-difference).
+One example did not agree when first compared, see [below](#what-the-comparison-changed).
 
 # Illustrative Examples
 
@@ -47,16 +47,16 @@ Examples 2.2.4-1 (income of a Reverse Hybrid Entity allocated to an owner outsid
 | Article 6.4.1 ¶91 | Hold Co 50% → JV Co 80% → Sub Co, each with a Top-up Tax of 100 | Allocable Share 50 and 40 | 50 and 40 |
 | Article 6.4.1 ¶93 | The same JV Group, with no Qualified IIR | JV Group Top-up Tax of 90 for the UTPR | 90 |
 | Article 6.5 ¶106 | Two UPEs hold 60% and 40% of Sub Co, which holds the low-taxed Entity | Sub Co is not a POPE. The UPEs pay 60% and 40% | not $\mathbf{pope}$; 0.6 and 0.4 |
-| Article 6.5 ¶107 | As before, but only the UPE with 60% is under a Qualified IIR | Sub Co applies the IIR, and that UPE is reduced under Article 2.3 | **Sub Co is displaced; that UPE pays 0.6** |
+| Article 6.5 ¶107 | As before, but only the UPE with 60% is under a Qualified IIR | Sub Co applies the IIR, and that UPE is reduced under Article 2.3 | Sub Co 1; that UPE 0 after the offset |
 | Article 7.4.5 ¶86 | An Investment Entity held 90% | The Inclusion Ratio is adjusted to 90% / 90% = 1 | $\alpha=0.9$; $\mathbf{Charged}$ 1 |
 
 The example of the Commentary on Article 5.4.3 ¶70, on Top-up Tax without Net GloBE Income, is worked in [Example](<Example.md#top-up-tax-without-net-globe-income>) with the amounts of the Commentary, and agrees.
 
-# The Difference
+# What the Comparison Changed
 
-In a Multi-Parented MNE Group, the Commentary on Article 6.5 ¶107 applies Article 2.1.3(a) only where every UPE that holds an interest in the Intermediate Parent Entity is required to apply a Qualified IIR. Where one of them is not, the Intermediate Parent Entity applies the IIR itself, and the UPE under a Qualified IIR is reduced by the offset.
+The example of the Commentary on Article 6.5 ¶107 did not agree at first. The model let a UPE that controls an Intermediate Parent Entity and is charged under a Qualified IIR displace it, whatever another UPE of the group applies: the UPE with 60% paid 60%, and the 40% of the other UPE was left to the UTPR.
 
-[Taxing Rights](<Taxing Rights.md#iir-payability>) lets a UPE that controls an Intermediate Parent Entity and is charged for the same Entity under a Qualified IIR displace it, whatever another UPE applies. In the example the UPE with 60% then pays 60%, and the 40% of the other UPE is left to the UTPR. The Commentary's reading collects the whole Top-up Tax under the IIR. A group with one UPE is not affected.
+The Commentary applies Article 2.1.3(a) only where every UPE that holds an interest in the Intermediate Parent Entity is required to apply a Qualified IIR. [Taxing Rights](<Taxing Rights.md#iir-payability>) now states this with $\mathbf{Gap}$. A group with one UPE is not affected: there the formula is the one it was, which [verify.py](verify.py) checks for every random group with one UPE.
 
 # Limits
 
