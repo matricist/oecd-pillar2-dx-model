@@ -52,7 +52,7 @@ $$
 
 ## Start Here
 
-- **[Example](Calculation-Model/Example.md)**: one 17-Entity group under a US UPE that exercises every classification, with its matrices, groups, and IIR payability worked out.
+- **[Example](Calculation-Model/Example.md)**: one 19-Entity group under a US UPE that exercises every classification, with its matrices, groups, and IIR payability worked out.
 - **[Workflow](Calculation-Model/Workflow.md)**: the Calculation Model documents in the order they apply.
 - **[Output equations](GIR-Model/Output/Equations.md)**: the return schema, relation by relation.
 

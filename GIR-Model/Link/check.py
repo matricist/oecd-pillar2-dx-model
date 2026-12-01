@@ -18,16 +18,17 @@ with contextlib.redirect_stdout(io.StringIO()):
     import generate as g
 
 # ================================================================ Input
-names = ["UPE", "EE", "A", "B", "C", "PE", "IE1", "ST", "JV", "JS1", "JS2", "P1", "P2", "P3", "IE2", "S", "IE3"]
-jur = ["US", "US", "XN", "XQ", "XR", "XQ", "XL", None, "XL", "XL", "XL", "XN", "XR", "XR", "XL", "XD", "XL"]
+names = ["UPE", "EE", "A", "B", "C", "PE", "IE1", "ST", "JV", "JS1", "JS2", "P1", "P2", "P3", "IE2", "S", "IE3", "L1", "L2"]
+jur = ["US", "US", "XN", "XQ", "XR", "XQ", "XL", None, "XL", "XL", "XL", "XN", "XR", "XR", "XL", "XD", "XL", "XM", "XM"]
 # The placeholder jurisdictions are replaced by arbitrary valid ISO codes only so
 # that the CountryCode type predicate can be evaluated.
-iso = {"US": "US", "XN": "AQ", "XQ": "BV", "XR": "HM", "XD": "TF", "XL": "GS"}
+iso = {"US": "US", "XN": "AQ", "XQ": "BV", "XR": "HM", "XD": "TF", "XL": "GS", "XM": "IO"}
 own = [("UPE", "EE", 1), ("UPE", "A", 1), ("A", "B", 1), ("B", "C", .9), ("C", "C", .1), ("C", "PE", 1),
        ("C", "IE1", .6), ("B", "IE1", .4), ("B", "ST", 1), ("B", "JV", .5), ("JV", "JS1", 1), ("JV", "JS2", .3),
-       ("UPE", "P1", .3), ("P1", "P2", .8), ("P2", "P3", 1), ("P3", "IE2", 1), ("EE", "S", .25), ("UPE", "IE3", .2)]
+       ("UPE", "P1", .3), ("P1", "P2", .8), ("P2", "P3", 1), ("P3", "IE2", 1), ("EE", "S", .25), ("UPE", "IE3", .2),
+       ("B", "L1", 1), ("B", "L2", 1)]
 ctl = [("UPE", "EE"), ("UPE", "A"), ("A", "B"), ("B", "C"), ("C", "PE"), ("C", "IE1"), ("B", "ST"), ("JV", "JS1"),
-       ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3")]
+       ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3"), ("B", "L1"), ("B", "L2")]
 N = len(names)
 ix = {n: i for i, n in enumerate(names)}
 
@@ -338,11 +339,12 @@ def amounts(**kw):
     return np.array([kw.get(nm, 0) for nm in names], float)
 
 
-fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=-1000,
-                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100)       # financial accounting net income
-income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=-213, P1=10, P3=20, S=10)
-# JS2 has a GloBE Loss of 1,000 and Adjusted Covered Taxes of -210, below the expected -150: Additional Current
-# Top-up Tax of 60 under Article 4.1.5, and a GloBE Income of 400 for the IIR under Article 5.4.3.
+fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=100,
+                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100, L1=-100, L2=-100)       # financial accounting net income
+income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=12, P1=10, P3=20, S=10, L1=-15, L2=-18)
+# L1 and L2 each have a GloBE Loss of 100. The Adjusted Covered Taxes of XM are -33 against an expected -30:
+# Additional Current Top-up Tax of 3 under Article 4.1.5, allocated to L2 alone, whose own -18 is below its
+# expected -15, with a GloBE Income of 20 for the IIR under Article 5.4.3 (Commentary on Article 5.4.3, paragraph 70).
 emp, tan = amounts(B=50, PE=10), amounts(B=1000, PE=200)
 tcsh_rev, tcsh_pbt, tcsh_tax, tcsh_sbie = 5 * fanil, fanil.copy(), income_tax.copy(), amounts(A=100)
 tcsh_elected_jur = {"US"}
