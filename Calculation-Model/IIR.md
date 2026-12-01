@@ -32,7 +32,7 @@ Each non-zero Parent-Entity-by-low-taxed-Entity cell of the result is reported a
 }
 ~~~
 
-For a JV or JV Subsidiary subject to the analogous Article 6.4 calculation, low_taxed_constituent_entity_id identifies the relevant low-taxed Entity even though it is not a Constituent Entity of the MNE Group.
+A Parent Entity that pays its own Top-up Tax is reported with itself as the low-taxed Entity. For a JV or JV Subsidiary subject to the analogous Article 6.4 calculation, low_taxed_constituent_entity_id identifies the relevant low-taxed Entity even though it is not a Constituent Entity of the MNE Group.
 
 # Validation
 
@@ -88,12 +88,18 @@ $$
 \mathbf{Q}:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Iir\text{-}payable}
 $$
 
+A Parent Entity that pays its own Top-up Tax pays all of it ($\mathbf{self\text{-}payable}$). Under a Qualified IIR it absorbs at the start, and nothing of its Top-up Tax is left for the Parent Entities above it:
+
+$$
+\mathbf{u}:=\mathbf{1}_N-(\mathbf{self\text{-}payable}\land\mathbf{qiir})
+$$
+
 $$
 \boxed{
 \begin{aligned}
 \mathbf{H}&:=h(\mathbf{X};\mathbf{Q})\\
-\mathbf{Net\text{-}iir}^{Q}&:=\mathbf{H}\odot\mathbf{Q}\\
-\mathbf{Net\text{-}iir}&:=\mathbf{H}\odot\mathbf{Iir\text{-}payable}
+\mathbf{Net\text{-}iir}^{Q}&:=(\mathbf{H}\odot\mathbf{Q})\times\operatorname{diag}(\mathbf{u})+\operatorname{diag}(\mathbf{1}_N-\mathbf{u})\\
+\mathbf{Net\text{-}iir}&:=(\mathbf{H}\odot\mathbf{Iir\text{-}payable})\times\operatorname{diag}(\mathbf{u})+\operatorname{diag}(\mathbf{self\text{-}payable})
 \end{aligned}
 }
 $$
@@ -102,7 +108,8 @@ $(\mathbf{H})_{ij}$ is Entity $i$'s interest in Entity $j$ that does not pass th
 
 - A Parent Entity under a Qualified IIR is offset only by Qualified IIRs below it, and offsets the Parent Entities above it: it absorbs.
 - A Parent Entity under an IIR that is not qualified is also offset only by Qualified IIRs below it, and never offsets anyone: it does not absorb.
-- Where every payable Parent Entity is qualified, $\mathbf{Q}=\mathbf{Iir\text{-}payable}$ and $\mathbf{Net\text{-}iir}=\mathbf{Net\text{-}iir}^{Q}$.
+- A Parent Entity that pays its own Top-up Tax under an IIR that is not qualified pays all of it and offsets no one: $u=1$, and only the diagonal of $\mathbf{Net\text{-}iir}$ is set.
+- Where every payable Parent Entity is qualified, $\mathbf{Net\text{-}iir}=\mathbf{Net\text{-}iir}^{Q}$.
 
 **Net Income Inclusion Ratio** is a modelling term for the portion of the Inclusion Ratio remaining after the IIR Offset Mechanism. The ratio before the offset mechanism, and the offset, are:
 
@@ -111,7 +118,9 @@ $$
 :=
 \mathbf{Y}
 \odot
-\mathbf{Iir\text{-}payable},
+\mathbf{Iir\text{-}payable}
++
+\operatorname{diag}(\mathbf{self\text{-}payable}),
 \qquad
 \mathbf{Iir\text{-}offset}
 :=
@@ -120,12 +129,12 @@ $$
 
 #### Iterative Reading
 
-For each potential low-taxed Entity $j$, start one unit of unpaid interest at $j$ and pass it up the ownership structure one level per step. At a Parent Entity with $\mathbf{Q}_{ij}=1$ it is paid; everywhere else it moves on:
+For each potential low-taxed Entity $j$, start one unit of unpaid interest at $j$ and pass it up the ownership structure one level per step. At a Parent Entity with $\mathbf{Q}_{ij}=1$ it is paid; everywhere else it moves on. An Entity that pays its own Top-up Tax under a Qualified IIR pays the unit before it moves:
 
 $$
 \begin{aligned}
-\mathbf{Iir\text{-}paid}_0&:=\mathbf{0}_{N\times N},\qquad
-\mathbf{Iir\text{-}unpaid}_0:=\mathbf{I}_N\\
+\mathbf{Iir\text{-}paid}_0&:=\operatorname{diag}(\mathbf{1}_N-\mathbf{u}),\qquad
+\mathbf{Iir\text{-}unpaid}_0:=\operatorname{diag}(\mathbf{u})\\
 \mathbf{Iir\text{-}paid}_{q+1}&:=\mathbf{Iir\text{-}paid}_{q}+\left(\mathbf{X}\cdot\mathbf{Iir\text{-}unpaid}_{q}\right)\odot\mathbf{Q}\\
 \mathbf{Iir\text{-}unpaid}_{q+1}&:=\left(\mathbf{X}\cdot\mathbf{Iir\text{-}unpaid}_{q}\right)\odot(\mathbf{1}_{N\times N}-\mathbf{Q})
 \end{aligned}
@@ -135,7 +144,7 @@ and $\lim_{q\to\infty}\mathbf{Iir\text{-}paid}_q=\mathbf{Net\text{-}iir}^{Q}$. T
 
 #### Calculation from Y
 
-$\mathbf{H}$ follows from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>). For Entity $j$, let $\mathcal{S}_j$ be the Parent Entities with $(\mathbf{Q})_{kj}=1$ and $\mathbf{N}_j:=g(\mathbf{Y})_{\mathcal{S}_j\mathcal{S}_j}^{-1}\mathbf{Y}_{\mathcal{S}_j,:}$. Then
+In a column with $u_j=1$, $\mathbf{Net\text{-}iir}^{Q}=\mathbf{H}\odot\mathbf{Q}$, and $\mathbf{H}$ follows from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>). For Entity $j$, let $\mathcal{S}_j$ be the Parent Entities with $(\mathbf{Q})_{kj}=1$ and $\mathbf{N}_j:=g(\mathbf{Y})_{\mathcal{S}_j\mathcal{S}_j}^{-1}\mathbf{Y}_{\mathcal{S}_j,:}$. Then
 
 $$
 \boxed{
@@ -178,7 +187,7 @@ This is the adjustment of the Inclusion Ratio in the Commentary on Article 7.4.5
 $\boldsymbol{\alpha}$ cancels: $\mathbf{tt\text{-}entt}$ is $\boldsymbol{\alpha}$ times the Top-up Tax on the whole income, so each Parent Entity is allocated $\mathbf{Net\text{-}iir}$ times the Top-up Tax on the whole income, as for any other Entity. The adjusted ratio exceeds 1 where a Parent Entity holds more of the Investment Entity than the UPE does, and the allocations then add up to more than $\mathbf{tt\text{-}entt}$. The UPE holds 80% of a POPE that holds 60% of an Investment Entity: $\alpha=48\%$, and the POPE is allocated $60\%/48\%=125\%$ of the Top-up Tax on 48% of the income, which is 60% of the Top-up Tax on the whole income. The same division is carried into the UTPR as $\mathbf{Charged}$:
 
 $$
-\boxed{\mathbf{Charged}:=\mathbf{Net\text{-}iir}^{Q}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}+\operatorname{diag}(\mathbf{self\text{-}payable}\land\mathbf{qiir})}
+\boxed{\mathbf{Charged}:=\mathbf{Net\text{-}iir}^{Q}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}}
 $$
 
 $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, including a Parent Entity that pays its own Top-up Tax ($\mathbf{self\text{-}payable}$ of [Taxing Rights.md](<Taxing Rights.md#domestic-iir-on-the-parent-entity-itself>)).
@@ -200,5 +209,5 @@ Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ an
 # Open
 
 - **Paths through JV Groups.** The MNE Group's Allocable Share is read from the one graph of all members, so an interest in a CE Investment Entity held through a JV counts towards it.
-- **Parent Entities paying their own Top-up Tax.** $\mathbf{self\text{-}payable}$ enters $\mathbf{Charged}$ but not $\mathbf{Iir\text{-}topup\text{-}taxes}$ or IncomeInclusions.
+- **Offset by a Parent Entity paying its own Top-up Tax.** Article 2.3 speaks of an interest held through a lower Parent Entity. Treating a Parent Entity that pays its own Top-up Tax under a Qualified IIR as offsetting the Parent Entities above it is the same rule applied to the Entity itself, by analogy.
 - **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.

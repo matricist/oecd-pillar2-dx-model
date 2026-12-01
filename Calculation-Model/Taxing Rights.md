@@ -119,7 +119,7 @@ $$
 \end{aligned}
 $$
 
-$\mathbf{self\text{-}payable}$ is kept apart from $\mathbf{Iir\text{-}payable}$, whose diagonal stays `False`. It enters $\mathbf{Charged}$ of [IIR](<IIR.md#allocation-of-top-up-tax>); the allocation matrix of IIR does not use it yet.
+$\mathbf{self\text{-}payable}$ is kept apart from $\mathbf{Iir\text{-}payable}$, whose diagonal stays `False`. It enters the Net Income Inclusion Ratio of [IIR](<IIR.md#net-income-inclusion-ratio>) on the diagonal.
 
 # Jurisdiction-Level Taxing Rights
 

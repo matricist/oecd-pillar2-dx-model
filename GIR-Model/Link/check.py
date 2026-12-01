@@ -565,13 +565,16 @@ assert np.allclose(EG.T @ tt_entt, tt_group)
 # IIR under Qualified IIRs: Net Income Inclusion Ratio
 Qpay = (np.diag(qiir) @ Iir_payable).astype(float)
 H = h(X_iir, Qpay)
-net = H * Qpay
-gross_iir = Y_iir * Qpay
+u_self = 1 - (self_payable & qiir)                                       # 0 where an Entity pays its own Top-up Tax under a Qualified IIR
+net = (H * Qpay) @ np.diag(u_self) + np.diag(1 - u_self)                         # Net-iir^Q
+net_all = (H * Iir_payable) @ np.diag(u_self) + np.diag(self_payable.astype(float))   # Net-iir
+gross_iir = Y_iir * Iir_payable + np.diag(self_payable.astype(float))
 adj = np.diag(dag(alpha))                                              # division by the MNE Group's Allocable Share
-charged = net @ adj + np.diag((self_payable & qiir).astype(float))
+charged = net @ adj
+iir_topup = net_all @ adj @ np.diag(tt_entt)
 
 # UTPR
-residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay)) @ np.diag(1 - (self_payable & qiir))
+residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay)) @ np.diag(u_self)
 base = ~jvmember + jvmember * (adj @ Y_iir.T @ group_upe)
 utpr_ratio = ((residual.T @ one) > 1e-12) * pos(base - charged.T @ one)
 utpr_tt = utpr_ratio * tt_entt
@@ -776,15 +779,15 @@ relation(LT + "/LTCE/IIR", np.eye(len(ltce), dtype=int))
 presence(LT + "/LTCE/IIR/NetGlobeIncome", [1] * len(ltce))
 value(LT + "/LTCE/IIR/NetGlobeIncome", [whole(globe_income[e]) for e in ltce])
 value(LT + "/LTCE/IIR/TopUpTax", [whole(tt_entt[e]) for e in ltce])
-R, Q = cells(Qpay[:, ltce].T)                                           # LTCE rows x Parent Entities
+R, Q = cells((Qpay + np.diag(1 - u_self))[:, ltce].T)                                           # LTCE rows x Parent Entities
 relation(LT + "/LTCE/IIR/ParentEntity", R)
 PE_ = LT + "/LTCE/IIR/ParentEntity"
 par = [int(k) for k in np.argmax(Q, axis=1)]
 low = [int(ltce[j]) for j in np.argmax(R, axis=0)] if R.shape[1] else []
 inline_tin(PE_ + "/TIN", par)
 value(PE_ + "/ResCountryCode", [iso[jur[k]] for k in par])
-value(PE_ + "/OtherOwnershipAllocation", [whole((1 - Y_iir[k, j]) * globe_income[j]) for k, j in zip(par, low)])
-value(PE_ + "/InclusionRatio", [ratio4(Y_iir[k, j]) for k, j in zip(par, low)])
+value(PE_ + "/OtherOwnershipAllocation", [whole((1 - gross_iir[k, j]) * globe_income[j]) for k, j in zip(par, low)])
+value(PE_ + "/InclusionRatio", [ratio4(gross_iir[k, j]) for k, j in zip(par, low)])
 value(PE_ + "/TopUpTaxShare", [whole(gross_iir[k, j] * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
 value(PE_ + "/IIROffSet", [whole((gross_iir[k, j] - net[k, j]) * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
 value(PE_ + "/TopUpTax", [whole(net[k, j] * dag(alpha)[j] * tt_entt[j]) for k, j in zip(par, low)])
