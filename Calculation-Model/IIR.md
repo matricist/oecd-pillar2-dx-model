@@ -173,7 +173,9 @@ $$
 
 Where $\boldsymbol{\alpha}=1$ the two ratios are equal. Each non-zero cell supplies top_up_tax_payable for the corresponding IncomeInclusions row.
 
-This is the adjustment of the Inclusion Ratio in the Commentary on Article 7.4.5 ¶86: a CE holds 90% of an Investment Entity, the Top-up Tax is calculated on 90 of 100 of income, and the adjusted ratio is $90\%/90\%=1$. The same division is carried into the UTPR as $\mathbf{Charged}$:
+This is the adjustment of the Inclusion Ratio in the Commentary on Article 7.4.5 ¶86: a CE holds 90% of an Investment Entity, the Top-up Tax is calculated on 90 of 100 of income, and the adjusted ratio is $90\%/90\%=1$.
+
+$\boldsymbol{\alpha}$ cancels: $\mathbf{tt\text{-}entt}$ is $\boldsymbol{\alpha}$ times the Top-up Tax on the whole income, so each Parent Entity is allocated $\mathbf{Net\text{-}iir}$ times the Top-up Tax on the whole income, as for any other Entity. The adjusted ratio exceeds 1 where a Parent Entity holds more of the Investment Entity than the UPE does, and the allocations then add up to more than $\mathbf{tt\text{-}entt}$. The UPE holds 80% of a POPE that holds 60% of an Investment Entity: $\alpha=48\%$, and the POPE is allocated $60\%/48\%=125\%$ of the Top-up Tax on 48% of the income, which is 60% of the Top-up Tax on the whole income. The same division is carried into the UTPR as $\mathbf{Charged}$:
 
 $$
 \boxed{\mathbf{Charged}:=\mathbf{Net\text{-}iir}^{Q}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}+\operatorname{diag}(\mathbf{self\text{-}payable}\land\mathbf{qiir})}
@@ -197,7 +199,6 @@ Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ an
 
 # Open
 
-- **Adjusted ratio above 1.** Where a Parent Entity holds more of an Investment Entity than the UPE does, such as a POPE or an Intermediate Parent Entity with minority holders above it, $\mathbf{Adjusted\text{-}net\text{-}iir}$ exceeds 1: the UPE holds 80% of a POPE that holds 60% of an Investment Entity, $\alpha=48\%$, and the POPE is allocated $60\%/48\%=125\%$ of the Top-up Tax calculated on 48% of the income. The Commentary's example has no such holder, and an Inclusion Ratio under Article 2.2.2 cannot exceed 1. The alternative reading allocates to each Parent Entity its part of the MNE Group's Allocable Share, $\operatorname{diag}(g(\mathbf{Y})^{T}\times\mathbf{group\text{-}upe})\times\mathbf{Net\text{-}iir}\times\operatorname{diag}(\boldsymbol{\alpha})^{\dagger}$ for a CE Investment Entity, which is 1 in this example.
 - **Paths through JV Groups.** The MNE Group's Allocable Share is read from the one graph of all members, so an interest in a CE Investment Entity held through a JV counts towards it.
 - **Parent Entities paying their own Top-up Tax.** $\mathbf{self\text{-}payable}$ enters $\mathbf{Charged}$ but not $\mathbf{Iir\text{-}topup\text{-}taxes}$ or IncomeInclusions.
 - **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.
