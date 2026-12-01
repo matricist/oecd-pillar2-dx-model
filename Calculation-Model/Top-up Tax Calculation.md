@@ -45,12 +45,13 @@ $\mathbf{income}$ is the Net GloBE Income or Loss of each group, $\mathbf{tax}$ 
 
 **Shortfall** (Articles 4.1.5, 5.1.1, 5.2.1)
 
-A balance of Excess Negative Tax Expense brought forward reduces positive Adjusted Covered Taxes, but not below zero. Where there is Net GloBE Income, negative Adjusted Covered Taxes count as zero. The resulting numerator falls short of the expected amount by $\mathbf{shortfall}$:
+A balance of Excess Negative Tax Expense brought forward reduces positive Adjusted Covered Taxes, but not below zero. Where there is Net GloBE Income, negative Adjusted Covered Taxes count as zero: the amount $\mathbf{neg}$ is added back and carried forward instead. The resulting numerator falls short of the expected amount by $\mathbf{shortfall}$:
 
 $$
 \begin{aligned}
 \mathbf{ente\text{-}left}&:=\left[\mathbf{ente\text{-}prior}-\mathbf{positive}\odot[\mathbf{tax}]^{+}\right]^{+},\qquad\mathbf{ente\text{-}used}:=\mathbf{ente\text{-}prior}-\mathbf{ente\text{-}left}\\
-\mathbf{numerator}&:=\mathbf{positive}\odot\left([\mathbf{tax}]^{+}-\mathbf{ente\text{-}used}\right)+\neg\mathbf{positive}\odot\mathbf{tax}\\
+\mathbf{neg}&:=\mathbf{positive}\odot[-\mathbf{tax}]^{+}\\
+\mathbf{numerator}&:=\mathbf{tax}+\mathbf{neg}-\mathbf{ente\text{-}used}\\
 \mathbf{shortfall}&:=\left[\mathbf{expected}-\mathbf{numerator}\right]^{+}
 \end{aligned}
 $$
@@ -82,7 +83,7 @@ $$
 \begin{aligned}
 \mathbf{art\text{-}4.1.5}&:=\neg\mathbf{positive}\land(\mathbf{shortfall}>0)\\
 \mathbf{actt\text{-}4.1.5}&:=(\mathbf{art\text{-}4.1.5}\land\neg\mathbf{ente\text{-}elected})\odot\mathbf{shortfall}\\
-\mathbf{ente\text{-}generated}&:=\mathbf{positive}\odot[-\mathbf{tax}]^{+}+(\mathbf{art\text{-}4.1.5}\land\mathbf{ente\text{-}elected})\odot\mathbf{shortfall}\\
+\mathbf{ente\text{-}generated}&:=\mathbf{neg}+(\mathbf{art\text{-}4.1.5}\land\mathbf{ente\text{-}elected})\odot\mathbf{shortfall}\\
 \mathbf{ente\text{-}next}&:=\mathbf{ente\text{-}left}+\mathbf{ente\text{-}generated}
 \end{aligned}
 $$

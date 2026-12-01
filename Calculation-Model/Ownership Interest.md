@@ -37,12 +37,22 @@ $\mathbf{Y}$ is the $N\times N$ direct and indirect Ownership Interest matrix: $
 
 Matrices are bold uppercase, vectors bold lowercase, and scalars such as $y_{ij}$ are not bold. $\operatorname{diag}$ retains only the diagonal entries of a matrix, setting all other entries to zero.
 
+## Unit-Diagonal Function
+
+$$
+\boxed{
+g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N
+}
+$$
+
+$g$ replaces the diagonal of a square matrix with ones and leaves every off-diagonal entry unchanged. $g(\mathbf{A})_{ik}$ is what Entity $i$ holds of Entity $k$ when $i$ counts as the whole of itself.
+
 ## Iterative Method
 
 $$
 \boxed{
 \begin{aligned}
-\mathbf{X}_{t+1}&=(\mathbf{X}_t-\operatorname{diag}(\mathbf{X}_t)+\mathbf{I}_N)\mathbf{X}_0\\
+\mathbf{X}_{t+1}&=g(\mathbf{X}_t)\,\mathbf{X}_0\\
 \mathbf{Y}&=\lim_{t\to\infty}\mathbf{X}_t
 \end{aligned}
 }
@@ -54,7 +64,7 @@ $$
 (\mathbf{X}_{t+1})_{ij} = (\mathbf{X}_0)_{ij} + \sum_{k \neq i}(\mathbf{X}_t)_{ik}(\mathbf{X}_0)_{kj}
 $$
 
-where $k\ne i$ excludes self-ownership arising from treasury shares or circular ownership as an intermediate interest.
+where $k\ne i$ excludes self-ownership arising from treasury shares or circular ownership as an intermediate interest. That exclusion is the unit diagonal of $g$.
 
 ## Direct Method
 
@@ -62,40 +72,34 @@ $$
 \boxed{
 \begin{aligned}
 \mathbf{L}&:=(\mathbf{I}_N-\mathbf{X}_0)^{-1}\\
-\mathbf{Y}&=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
+\mathbf{Y}&=f(\mathbf{X}_0):=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
 \end{aligned}
 }
 $$
 
-Element by element, $y_{ij}=\dfrac{l_{ij}-\delta_{ij}}{l_{ii}}$. In particular, the self-ownership is $y_{ii}=1-1/l_{ii}$.
+Element by element, $y_{ij}=\dfrac{l_{ij}-\delta_{ij}}{l_{ii}}$. In particular, the self-ownership is $y_{ii}=1-1/l_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
+
+With the diagonal set to one, the result is $\mathbf{L}$ with each row divided by its diagonal entry:
+
+$$
+\boxed{g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}}
+$$
 
 ### Derivation
 
-Taking the limit of the recurrence as $t\to\infty$ gives
+The limit of the recurrence is the fixed point
 
 $$
-\mathbf{Y} = (\mathbf{Y} - \operatorname{diag}(\mathbf{Y}) + \mathbf{I}_N)\mathbf{X}_0
+\mathbf{Y}=g(\mathbf{Y})\,\mathbf{X}_0
 $$
 
-Rearranging, and using that $\mathbf{I}_N-\mathbf{X}_0$ is invertible under the validation conditions,
+Write $\mathbf{G}:=g(\mathbf{Y})$ and $\mathbf{D}:=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})$, so that $\mathbf{Y}=\mathbf{G}-\mathbf{D}$. The fixed point reads $\mathbf{G}-\mathbf{D}=\mathbf{G}\mathbf{X}_0$, that is,
 
 $$
-\mathbf{Y} = (\mathbf{I}_N-\operatorname{diag}(\mathbf{Y}))\mathbf{X}_0\mathbf{L} = (\mathbf{I}_N-\operatorname{diag}(\mathbf{Y}))(\mathbf{L}-\mathbf{I}_N)
+\mathbf{G}(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{D}\quad\Longrightarrow\quad\mathbf{G}=\mathbf{D}\mathbf{L}
 $$
 
-since $\mathbf{X}_0\mathbf{L}=\mathbf{L}-\mathbf{I}_N$. The $(i,j)$-th element is
-
-$$
-y_{ij}=(1-y_{ii})(l_{ij}-\delta_{ij})
-$$
-
-Setting $j=i$ gives $y_{ii}=(1-y_{ii})(l_{ii}-1)$, so
-
-$$
-1-y_{ii}=\frac{1}{l_{ii}}
-$$
-
-Substituting back gives $y_{ij}=(l_{ij}-\delta_{ij})/l_{ii}$, the Direct Method.
+$\mathbf{G}$ has a unit diagonal and $\mathbf{D}$ is diagonal, so $\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}$. Hence $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ and $\mathbf{Y}=\mathbf{G}-\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)$, the Direct Method.
 
 $\operatorname{diag}(\mathbf{L})$ is invertible because $\mathbf{L}=\sum_{t\ge0}\mathbf{X}_0^t\ge\mathbf{I}_N$ entrywise, so every $l_{ii}\ge1$.
 
@@ -207,7 +211,7 @@ $$
 \mathbf{N}_{\mathcal{S}}:=g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}
 $$
 
-with $g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N$. Then
+Then
 
 $$
 \boxed{
@@ -223,7 +227,7 @@ $$
 - The numerator is $i$'s interest in $j$ less the part that passes through an absorbing Parent Entity. Each such path is split at the last absorbing Parent Entity on it.
 - $\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}$ in the denominator is $i$'s interest in itself that passes through an absorbing Parent Entity. Cutting removes it, so it grosses up $i$'s remaining interests the same way treasury shares gross up the other holders. Without such a circular holding the denominator is 1.
 
-$g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies in $(0,1]$, because $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ and every principal submatrix of $\mathbf{L}$ is invertible.
+$g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies in $(0,1]$, because $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ by the [Direct Method](#direct-method) and every principal submatrix of $\mathbf{L}$ is invertible.
 
 Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
 
@@ -255,22 +259,22 @@ Let $\mathbf{ce}$, $\mathbf{pe}$, and $\mathbf{group\text{-}upe}$ be $N\times1$ 
 
 ## Closure
 
-Each Entity has at most one controller and control is acyclic, so between two Entities there is at most one chain of control. The Boolean closure therefore equals the same sum over the integers, and it is the Leontief inverse of $\mathbf{C}_0$:
+Each Entity has at most one controller and control is acyclic, so between two Entities there is at most one chain of control. The Boolean closure therefore equals the same sum over the integers, and it is the ownership function $f$ applied to $\mathbf{C}_0$:
 
 $$
-\boxed{\mathbf{C}=w(\mathbf{C}_0):=(\mathbf{I}_N-\mathbf{C}_0)^{-1}-\mathbf{I}_N=\mathbf{C}_0+\mathbf{C}_0^{2}+\cdots}
+\boxed{\mathbf{C}=f(\mathbf{C}_0)=(\mathbf{I}_N-\mathbf{C}_0)^{-1}-\mathbf{I}_N=\mathbf{C}_0+\mathbf{C}_0^{2}+\cdots}
 $$
 
-Every entry is 0 or 1, and the sum is finite because $\mathbf{C}_0$ has no cycle. $\mathbf{C}$ is computed like $\mathbf{L}$ in the [implementation](#implementation) above: the control graph has no cyclic component, so every column is filled by propagation alone, and no normalization is needed.
+No chain of control returns to its start, so $\mathbf{L}=(\mathbf{I}_N-\mathbf{C}_0)^{-1}$ has a unit diagonal and the normalization of the [Direct Method](#direct-method) is the identity. Every entry is 0 or 1, and the sum is finite because $\mathbf{C}_0$ has no cycle. $\mathbf{C}$ is computed like $\mathbf{L}$ in the [implementation](#implementation) above: the control graph has no cyclic component, so every column is filled by propagation alone.
 
 # Model Matrices
 
-The model evaluates $f$ and $w$ once on the group's direct matrices:
+The model evaluates $f$ once on each of the group's direct matrices:
 
 $$
 \boxed{
 \mathbf{Y}:=f(\mathbf{X}_0),\qquad
-\mathbf{C}:=w(\mathbf{C}_0)
+\mathbf{C}:=f(\mathbf{C}_0)
 }
 $$
 

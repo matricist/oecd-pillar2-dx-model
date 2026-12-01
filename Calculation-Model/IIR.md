@@ -5,7 +5,7 @@
 - The Profit Ownership Graph $\mathbf{X}^{\mathrm{profit}}$, $\mathbf{Y}^{\mathrm{profit}}$ from [Ownership Interest.md](<Ownership Interest.md#profit-ownership-graph>).
 - The MNE Group's Allocable Share $\boldsymbol{\alpha}$ from [Ownership Interest.md](<Ownership Interest.md#mne-groups-allocable-share>).
 - The Top-up Tax of each Entity, $\mathbf{tt\text{-}entt}$, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>), calculated on the share $\boldsymbol{\alpha}$ of each Entity's income.
-- The cut ownership function $h(\mathbf{A};\mathbf{S})$ from [Ownership Interest.md](<Ownership Interest.md#ownership-with-absorbing-parent-entities>).
+- The cut ownership function $h(\mathbf{A};\mathbf{S})$ from [Ownership Interest.md](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) and the unit-diagonal function $g$ from [Ownership Interest.md](<Ownership Interest.md#unit-diagonal-function>).
 - The payability matrix $\mathbf{Payable}$ from [Taxing Rights.md](<Taxing Rights.md#iir-payability>): a Parent Entity is payable for other Entities off the diagonal, and for itself on it.
 - The vector $\mathbf{qiir}\in\{0,1\}^{N\times1}$ of Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights.md](<Taxing Rights.md>).
 
@@ -46,20 +46,6 @@ A Parent Entity that pays its own Top-up Tax is reported with itself as the low-
 # Operation
 
 $\operatorname{diag}$ retains the diagonal of a square matrix or builds a diagonal matrix from a vector. $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$, applied to the diagonal entries of a diagonal matrix. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise.
-
-## Unit-Diagonal Function
-
-Define:
-
-$$
-\boxed{
-g(\mathbf{A})
-:=
-\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N
-}
-$$
-
-Thus, $g$ replaces the diagonal of a square matrix with ones and leaves all off-diagonal entries unchanged.
 
 ## Imported Payability
 

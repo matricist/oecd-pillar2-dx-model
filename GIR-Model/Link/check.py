@@ -75,29 +75,37 @@ def f(X):
     return np.linalg.inv(I + np.diag(np.diag(E))) @ E
 
 
-def w(C):
-    C = C.copy()
-    for t in range(N):
-        C |= np.outer(C[:, t], C[t, :])
-    return C
+Y, C = f(X0), f(C0.astype(float)).round().astype(bool)                         # control is acyclic, so f needs no normalization
+# Subgroups
+ALL = np.ones((N, N), bool)
+idx = np.arange(1, N + 1)
+eq = lambda v: np.equal.outer(v, v)
 
 
-Y, C = f(X0), w(C0)
+def top_of(c, S):
+    return c & ~(((C & S).T.astype(int) @ c) > 0)
+
+
+def sub_of(c, u, S):
+    return (np.diag(top_of(c, S)) @ (Ib | C) @ np.diag(u)).astype(bool) & S
+
+
 upe_own = Y.T @ group_upe
 jvc = eqt & (upe_own >= .5 - 1e-12)
-jvsub = (C.T.astype(int) @ jvc) > 0
-jvt = jvc & ~jvsub
-J = np.diag(jvt) @ (Ib | C)
+J = sub_of(jvc, one.astype(bool), ALL).astype(int)
+jvt = top_of(jvc, ALL)
+jvsub = ((J.T @ one) > 0) & ~jvt
 jvmember = jvt | jvsub
-ord_ce = ce & ~jvmember
-S_grp = np.outer(ord_ce, ord_ce) | ((J.T.astype(int) @ J.astype(int)) > 0)
+jv_id = J.T @ idx
+S_sub = eq(jv_id) & np.outer(ce | jvmember, ce | jvmember)
 Ref = np.outer(group_upe, ce & ~group_upe) + J @ np.diag(jvsub)                 # reference owners
 mocec = (Ref.sum(axis=0) > 0) & ((Ref * Y).T @ one <= .3 + 1e-12)
-Cm = (np.diag(mocec) @ C @ np.diag(mocec)).astype(bool) & S_grp
-mope = ((Cm.astype(int) @ one) > 0) & ~((Cm.T.astype(int) @ one) > 0)
-Mosg = (np.diag(mope) @ (Ib | C) @ np.diag(mocec)).astype(bool) & S_grp
+Sub = sub_of(mocec, mocec, S_sub)
+size = Sub.astype(int) @ one
+mope = size >= 2
+Mosg = (np.diag(mope) @ Sub).astype(bool)
 mos = ((Mosg.T.astype(int) @ one) > 0) & ~mope
-smoce = mocec & ~mope & ~mos
+smoce = size == 1
 upe = group_upe & ~ee
 Yp = f(np.diag(ce) @ X0 @ np.diag(ce))
 # Ownership Interest: Group Ownership Graph
@@ -497,11 +505,8 @@ sbie = rho_p * payroll + rho_t * tangible
 # ================================================================ Calculation Model: groups, TCSH, Top-up Tax, IIR, UTPR
 dag = lambda v: np.where(v > 0, 1 / np.where(v > 0, v, 1), 0.0)
 pos = lambda v: np.maximum(v, 0)
-idx = np.arange(1, N + 1)
-jv_id = J.T.astype(int) @ idx
 mosg_id = Mosg.T.astype(int) @ idx + (smoce & ~ie) * idx
 group_id = stateless * idx + ~stateless * (mosg_id + (mosg_id == 0) * jv_id)
-eq = lambda v: np.equal.outer(v, v)
 
 
 def partition(Same):
@@ -552,12 +557,14 @@ income_entt, sbie_entt = alpha * globe_income, alpha * sbie            # MNE Gro
 g_income, g_tax = EG.T @ income_entt + income_adj, EG.T @ act + act_adj
 g_pos, g_expected = g_income > 0, r_min * g_income
 ente_used = g_pos * np.minimum(ente_prior, pos(g_tax))
-etr = g_pos * (pos(g_tax) - ente_used) * dag(pos(g_income))
+neg = g_pos * pos(-g_tax)
+numerator = g_tax + neg - ente_used
+etr = g_pos * numerator * dag(pos(g_income)) + 0.0
 tt_percent = g_pos * pos(r_min - etr)
 excess = pos(g_income - EG.T @ sbie_entt)
 art415 = ~g_pos & (g_tax < 0) & (g_tax < g_expected)
 actt415 = (art415 & ~ente_elected) * (g_expected - g_tax)
-ente_generated = g_pos * pos(-g_tax) + (art415 & ente_elected) * (g_expected - g_tax)
+ente_generated = neg + (art415 & ente_elected) * (g_expected - g_tax)
 ente_next = ente_prior - ente_used + ente_generated
 regular = tt_percent * excess
 gross = regular + actt415 + EG.T @ actt_prior

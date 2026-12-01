@@ -8,7 +8,7 @@ All inputs are for the same $N$ Entities and $M$ jurisdictions.
 | $\mathbf{Charged}$ | $\mathbb{R}_{\ge0}^{N\times N}$ | Share of each Entity's Top-up Tax that each Parent Entity pays under a Qualified IIR, from [IIR](<IIR.md#allocation-of-top-up-tax>) |
 | $\mathbf{Y},\boldsymbol{\alpha}$ | $[0,1]^{N\times N}$, $[0,1]^{N}$ | Direct and indirect Profit Ownership Interests and the MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
 | $\mathbf{jvmember}$ | $\{0,1\}^{N\times1}$ | JV Group members, from [Subgroups](<Subgroups.md#jv-groups>) |
-| $g$ | | Unit-diagonal function, $g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N$, from [IIR](<IIR.md#unit-diagonal-function>) |
+| $g$ | | Unit-diagonal function, $g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N$, from [Ownership Interest](<Ownership Interest.md#unit-diagonal-function>) |
 | $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | Payability, with a Parent Entity that pays its own Top-up Tax on the diagonal, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{group\text{-}upe},\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | UPEs (including a UPE that is an Excluded Entity) and Entities in a Qualified IIR jurisdiction, from [Taxing Rights](<Taxing Rights.md>) |
 | $\mathbf{tt\text{-}entt}$ | $\mathbb{R}_{\ge0}^{N}$ | Top-up Tax of each Entity, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>) |
