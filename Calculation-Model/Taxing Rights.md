@@ -41,7 +41,7 @@ $$
 
 - $\mathbf{Own}$ marks the Entities in which each Entity holds a direct or indirect Ownership Interest within the group: paths run through CEs and Excluded Entities, and through a JV Group only to its own members. A CE that reaches another CE only through a JV is not a Parent Entity.
 - $\mathbf{parent}$ identifies the CEs that own another CE and can therefore be a POPE or an IPE.
-- $\mathbf{external}$ is the share of each Entity's profits not held by the UPEs through CEs. A parent with more than 20% is a POPE; every other parent is an IPE.
+- $\mathbf{external}$ is the share of each Entity's profits not held by the UPEs through CEs. A parent with more than 20% is a POPE; every other parent is an IPE. An Excluded Entity is not a Constituent Entity (Article 1.3.3), so what is held through one counts as held by persons that are not Constituent Entities (Article 10.1), and every parent below a UPE that is an Excluded Entity is a POPE. This follows the text of the Model Rules and departs from the Commentary on Article 2.1.3 ¶18, which has an Intermediate Parent Entity below such a UPE.
 
 # IIR Payability
 
