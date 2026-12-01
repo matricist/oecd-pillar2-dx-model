@@ -115,7 +115,7 @@ $\mathbf{S}_{C}:=\operatorname{rows}\bigl((\mathbf{ce}\lor\mathbf{jvmember})\lan
 | `OwnershipChange/PreGlobeStatus` | $\operatorname{cells}$ of the statuses of each row; value GIR701 to GIR721 |
 | `OwnershipChange/PreOwnership` | $\operatorname{cells}(\mathbf{Q}\times\mathbf{W}^{pre})$, with type, TIN, and percentage as in `Ownership` |
 | $\boldsymbol{\pi}_{\text{QUTPR}}$ | $\mathbf{S}_{C}\times(\mathbf{ce}\lor\mathbf{jvmember})$ if some jurisdiction is in $\mathbf{utpr\text{-}jur}$, otherwise $\mathbf{0}$ |
-| `QUTPR/Art9.3` | $\mathit{art\text{-}9.3}$ |
+| `QUTPR/Art9.3` | $\mathit{art\text{-}9.3}$ of [UTPR](<../../Calculation-Model/UTPR.md#exclusions>) |
 | `QUTPR/AggOwnership` | $\mathbf{S}_{C}\times(\mathbf{Charged}^{T}\times\mathbf{1}_N)$: the share of the Entity's Top-up Tax charged under Qualified IIRs |
 | `QUTPR/UPEOwnership` | $\mathbf{S}_{C}\times(\mathbf{r}=\mathbf{0})$: no interest of a UPE is left uncharged |
 
@@ -399,7 +399,7 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 
 # Open
 
-- **Effects that are reported but not calculated.** The elections, the de minimis exclusion, the simplified calculation for non-material Entities, the Transitional UTPR Safe Harbour, and Article 9.3 change the calculation, and the Calculation Model does not apply them. The return is consistent only if the amounts of the Input already reflect them.
+- **Effects that are reported but not calculated.** The elections, the de minimis exclusion, and the simplified calculation for non-material Entities change the calculation, and the Calculation Model does not apply them. The return is consistent only if the amounts of the Input already reflect them.
 - **Changes during the year.** `OwnershipChange` is passed through from the `change` table; the Calculation Model uses the structure at the end of the year, without [effective periods](<../../Calculation-Model/Ownership Interest.md#effective-periods>).
 - **Recalculations.** The `recalc` rows are inputs: prior Fiscal Years are not recalculated here.
 - **Deferred tax.** The Total Deferred Tax Adjustment Amount is taken as expense plus adjustments plus both recasts. The recapture accounts and the transition balances are passed through, not rolled forward from earlier years.

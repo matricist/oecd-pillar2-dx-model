@@ -26,7 +26,7 @@ iso = {"US": "US", "XN": "AQ", "XQ": "BV", "XR": "HM", "XD": "TF", "XL": "GS", "
 own = [("UPE", "EE", 1), ("UPE", "A", 1), ("A", "B", 1), ("B", "C", .9), ("C", "C", .1), ("C", "PE", 1),
        ("C", "IE1", .6), ("B", "IE1", .4), ("B", "ST", 1), ("B", "JV", .5), ("JV", "JS1", 1), ("JV", "JS2", .3),
        ("UPE", "P1", .3), ("P1", "P2", .8), ("P2", "P3", 1), ("P3", "IE2", 1), ("EE", "S", .25), ("UPE", "IE3", .2),
-       ("B", "L1", 1), ("B", "L2", 1), ("A", "D", 1), ("D", "E", 1), ("E", "F", 1),
+       ("B", "L1", 1), ("B", "L2", 1), ("A", "D", 1), ("D", "E", .9), ("F", "E", .1), ("E", "F", 1), ("JS1", "S", .06),
        ("UPE", "V", .79), ("V", "W1", .6), ("V", "W2", .6), ("UPE", "W2", .01)]
 ctl = [("UPE", "EE"), ("UPE", "A"), ("A", "B"), ("B", "C"), ("C", "PE"), ("C", "IE1"), ("B", "ST"), ("JV", "JS1"),
        ("JV", "JS2"), ("UPE", "P1"), ("P1", "P2"), ("P2", "P3"), ("P3", "IE2"), ("EE", "S"), ("UPE", "IE3"), ("B", "L1"), ("B", "L2"), ("A", "D"), ("D", "E"), ("E", "F"),
@@ -43,6 +43,7 @@ def vec(*ns):
 
 group_upe, ee, pe, ie = vec("UPE"), vec("EE"), vec("PE"), vec("IE1", "IE2", "IE3")
 stateless, eqt = vec("ST"), vec("JV")
+fte, created = vec("ST"), {"ST": "XQ"}                   # Flow-through Entities and where they were created
 ce = ~vec("EE", "JV", "JS1", "JS2")
 ee_type = {"EE": "GIR1004"}                              # kind of Excluded Entity (GIR1001 to GIR1008)
 nmce = vec("S")                                          # Non-material Constituent Entities
@@ -58,6 +59,9 @@ EJ = np.zeros((N, M), int)
 for i, j in enumerate(jur):
     if j:
         EJ[i, jurs.index(j)] = 1
+EJc = EJ.copy()                                          # Entt-cjur
+for nm, j in created.items():
+    EJc[ix[nm], jurs.index(j)] = 1
 impl = {"XN": "iir dom self", "XQ": "iir qiir dom qutpr qdmtt", "XR": "iir qiir", "XD": "qdmtt", "XK": "iir qiir"}
 jv = lambda key: np.array([key in impl.get(j, "").split() for j in jurs], int)
 tin = ["TIN-" + n for n in names]                      # one TIN per Entity
@@ -136,7 +140,8 @@ Cover = bp(np.diag(upe | ipe), C, np.diag(upe | ipe)) | bp(np.diag(pope), wholly
 Payable = Candidate & ~bp(Cover.T, np.diag(qiir), Candidate)
 
 # Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
-R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6 election in the example
+R74 = np.ones((N, N))
+R74[ix["UPE"], ix["IE3"]] = .5                           # half of the UPE's interest in IE3 is under an Article 7.5 election
 ie_adj = ie & ((ce & ~group_upe) | jvsub)
 X_iir = m_group(X0 * g_unit(R74))
 Y_iir = f(X_iir)
@@ -344,11 +349,15 @@ def amounts(**kw):
     return np.array([kw.get(nm, 0) for nm in names], float)
 
 
-fanil = amounts(UPE=1000, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=100,
-                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=100, L1=-100, L2=-100, F=200, W1=100, W2=100)       # financial accounting net income
+fanil = amounts(UPE=1020, A=780, B=640, PE=150, C=615, IE1=300, ST=100, JV=400, JS1=200, JS2=100,
+                P1=200, P2=300, P3=100, IE2=100, S=200, IE3=200, L1=-100, L2=-100, F=200, W1=100, W2=100)       # financial accounting net income
 income_tax = amounts(UPE=250, A=40, B=51, PE=15, C=105, JV=20, JS1=10, JS2=12, P1=10, P3=20, S=10, L1=-15, L2=-18)
 # D (XK) holds E (XQ), which holds F (XK). The Qualified IIR of XK is not domestic, so D is not payable for F and
 # does not displace E, which pays the Top-up Tax of 30 of F.
+# The UPE holds 20% of IE3 and has made an Article 7.5 election for half of that interest: its share of 20 of the
+# income of IE3 is part of its own income, and the MNE Group's Allocable Share of IE3 falls from 20% to 10%.
+# F holds 10% of its parent E: a circular holding. JS1, a JV Subsidiary, holds 6% of S: an interest that counts for
+# the 30% test of S but not as an interest of A or B, the Parent Entities above the JV.
 # V (XR), a POPE held 79% by the UPE, holds 60% of W1 and of W2 (XL); the UPE also holds 1% of W2 directly. V pays
 # 9 of the Top-up Tax of 15 of each under its Qualified IIR. All of the UPE's interest in W1 runs through V, so the
 # UTPR Top-up Tax of W1 is zero (Article 2.5.2); its direct 1% of W2 leaves 15 - 9 = 6 to the UTPR (Article 2.5.3).
@@ -452,7 +461,7 @@ ent_elect = {("B", "Art3.2.1b"): (True, "2024-01-01", None), ("B", "Art4.4.7"): 
 ent_flag = {("S", "SimplCalculations"): True, ("P2", "Art3.2.1"): True}
 art634 = [dict(entity="P3", trigger="2025-12-31", option="ii")]
 tax_groups = [dict(tin="TCG-XL-1", issued="XL", type="GIR3001", members=["JV", "JS1"])]
-art75, art76 = [], []                                                   # Investment Entity elections: none
+art75, art76 = [dict(entity="IE3", status=True, year="2024-01-01", owners=["UPE"])], []   # Investment Entity elections
 other_fas = {"JS1": "Local GAAP"}
 grp_elect = {("B", "Art3.2.2"): (True, "2024-01-01", None), ("A", "Art3.2.1.c"): (True, "2024-01-01", None),
              ("P2", "Art3.2.5"): (True, "2024-01-01", None), ("JV", "Art3.2.8"): (False, "2020-01-01", "2025-01-01"),
@@ -466,7 +475,8 @@ qdmtt_terms = {"XQ": dict(fas="US GAAP", sbie=True, demin=True, currency="EUR",
                "XD": dict(fas="US GAAP", sbie=True, demin=True, currency="EUR", min_rate=0.16,
                           blending="Blended by Entity")}
 # UTPR
-art_93, utpr_sh, cit_rate = False, True, 0.21                           # Article 9.3; Transitional UTPR Safe Harbour
+in_93_period, utpr_sh, cit_rate = False, True, 0.21                     # within the five years of Article 9.3.4; Transitional UTPR Safe Harbour
+d_93 = 50_000_000                                                       # Article 9.3.2(b)
 initial = dict(start="2025-01-01", ref="US", tangible={"US": 5000, "XQ": 1200})   # reported only under Article 9.3
 # Corporate structure
 changes = [dict(entity="C", date="2025-07-01", status=["GIR701"], owners={"B": 1.0})]
@@ -596,13 +606,21 @@ iir_topup = net_all @ adj @ np.diag(tt_entt)
 # UTPR
 residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay))
 base = ~jvmember + jvmember * (adj @ Y_iir.T @ group_upe)
-utpr_ratio = ((residual.T @ one) > 1e-12) * pos(base - charged.T @ one)
+upe_jur = (EJ.T @ group_upe) > 0
+ref_jur = np.array([j == initial["ref"] for j in jurs])
+n_jur = int(((EJ.T @ ce) > 0).sum())
+tan_abroad = (~ref_jur) @ EJ.T @ (ce * tan)
+art_93 = bool(in_93_period and n_jur <= 6 and tan_abroad <= d_93)       # initial phase of international activity
+utpr_excluded = art_93 | (utpr_sh & ((EJ @ upe_jur) > 0))               # Article 9.3; UTPR safe harbour of the UPE jurisdiction
+utpr_ratio = ~utpr_excluded * ((residual.T @ one) > 1e-12) * pos(base - charged.T @ one)
 utpr_tt = utpr_ratio * tt_entt
 utpr_total = utpr_tt.sum()
 qutpr, utpr_zero = jv("qutpr").astype(bool), np.zeros(M, bool)
 avail = qutpr & ~utpr_zero
 utpr_jur = avail | (qutpr & (avail.sum() == 0))
-data_jur = np.diag(utpr_jur) @ EJ.T @ np.diag(ce & ~ie) @ np.stack([emp, tan], axis=1)
+has_ce = (EJ.T @ ce) > 0
+where = EJ + np.diag(fte & stateless) @ EJc @ np.diag(has_ce)           # Article 2.6.2(b)
+data_jur = np.diag(utpr_jur) @ where.T @ np.diag(ce & ~ie) @ np.stack([emp, tan], axis=1)
 utpr_percentage = data_jur @ np.diag(dag(data_jur.sum(axis=0))) @ np.array([.5, .5])
 utpr_amount = utpr_total * utpr_percentage
 

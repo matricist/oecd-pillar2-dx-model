@@ -174,7 +174,7 @@ A five-year election is a triple of status, election year and revocation year.
 
 | Atom | Type | Meaning |
 | --- | --- | --- |
-| $\mathit{art\text{-}9.3}$ | Boolean | The group is in the initial phase of its international activity |
+| $\mathit{art\text{-}9.3\text{-}period}$ | Boolean | The Fiscal Year starts within the five years of Article 9.3.4 |
 | Initial phase | | First day of the first Fiscal Year in scope; the Reference Jurisdiction; tangible assets by jurisdiction in that year, $\mathbf{tan}^{0}\in\mathbb{R}_{\ge0}^{M}$ |
 | $\mathit{utpr\text{-}sh},\mathit{cit\text{-}rate}$ | Boolean, $[0,1]$ | The Transitional UTPR Safe Harbour applies; corporate income tax rate of the UPE jurisdiction |
 

@@ -384,9 +384,14 @@
             <globe:OwnershipPercentage>0.25</globe:OwnershipPercentage>
           </globe:Ownership>
           <globe:Ownership>
+            <globe:OwnershipType>GIR804</globe:OwnershipType>
+            <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-JS1</globe:TIN>
+            <globe:OwnershipPercentage>0.06</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:Ownership>
             <globe:OwnershipType>GIR806</globe:OwnershipType>
             <globe:TIN unknown="true" TypeOfTIN="GIR3004">NOTIN</globe:TIN>
-            <globe:OwnershipPercentage>0.75</globe:OwnershipPercentage>
+            <globe:OwnershipPercentage>0.69</globe:OwnershipPercentage>
           </globe:Ownership>
           <globe:QUTPR>
             <globe:Art9.3>false</globe:Art9.3>
@@ -493,7 +498,12 @@
           <globe:Ownership>
             <globe:OwnershipType>GIR802</globe:OwnershipType>
             <globe:TIN issuedBy="CX" TypeOfTIN="GIR3001">TIN-D</globe:TIN>
-            <globe:OwnershipPercentage>1.0</globe:OwnershipPercentage>
+            <globe:OwnershipPercentage>0.9</globe:OwnershipPercentage>
+          </globe:Ownership>
+          <globe:Ownership>
+            <globe:OwnershipType>GIR802</globe:OwnershipType>
+            <globe:TIN issuedBy="CX" TypeOfTIN="GIR3001">TIN-F</globe:TIN>
+            <globe:OwnershipPercentage>0.1</globe:OwnershipPercentage>
           </globe:Ownership>
           <globe:QIIR>
             <globe:POPE-IPE>GIR902</globe:POPE-IPE>
@@ -517,6 +527,15 @@
             <globe:TIN issuedBy="BV" TypeOfTIN="GIR3001">TIN-E</globe:TIN>
             <globe:OwnershipPercentage>1.0</globe:OwnershipPercentage>
           </globe:Ownership>
+          <globe:QIIR>
+            <globe:POPE-IPE>GIR902</globe:POPE-IPE>
+            <globe:Exception>
+              <globe:ExceptionRule>
+                <globe:Art2.1.3>true</globe:Art2.1.3>
+              </globe:ExceptionRule>
+              <globe:TIN issuedBy="CX" TypeOfTIN="GIR3001">TIN-D</globe:TIN>
+            </globe:Exception>
+          </globe:QIIR>
           <globe:QUTPR>
             <globe:Art9.3>false</globe:Art9.3>
             <globe:AggOwnership>1.0</globe:AggOwnership>
@@ -1018,8 +1037,8 @@
           <globe:ETRStatus>
             <globe:ETRException>
               <globe:TransitionalCbCRSafeHarbour>
-                <globe:Revenue>5000</globe:Revenue>
-                <globe:Profit>1000</globe:Profit>
+                <globe:Revenue>5100</globe:Revenue>
+                <globe:Profit>1020</globe:Profit>
                 <globe:IncomeTax>250</globe:IncomeTax>
               </globe:TransitionalCbCRSafeHarbour>
               <globe:UTPRSafeHarbour>
@@ -1329,11 +1348,11 @@
               </globe:CEComputation>
               <globe:CEComputation>
                 <globe:AdjustedFANIL>
-                  <globe:Total>100</globe:Total>
-                  <globe:FANIL>100</globe:FANIL>
+                  <globe:Total>200</globe:Total>
+                  <globe:FANIL>200</globe:FANIL>
                 </globe:AdjustedFANIL>
                 <globe:NetGlobeIncome>
-                  <globe:Total>100</globe:Total>
+                  <globe:Total>200</globe:Total>
                 </globe:NetGlobeIncome>
                 <globe:AdjustedIncomeTax>
                   <globe:Total>0</globe:Total>
@@ -1347,10 +1366,17 @@
                   </globe:DeferTaxAdjustAmt>
                 </globe:AdjustedCoveredTax>
                 <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE3</globe:TIN>
+                <globe:Elections>
+                  <globe:Art7.5>
+                    <globe:Status>true</globe:Status>
+                    <globe:ElectionYear>2024-01-01</globe:ElectionYear>
+                    <globe:CEOwnerTIN issuedBy="US" TypeOfTIN="GIR3001">TIN-UPE</globe:CEOwnerTIN>
+                  </globe:Art7.5>
+                </globe:Elections>
               </globe:CEComputation>
               <globe:OverallComputation>
-                <globe:FANIL>400</globe:FANIL>
-                <globe:AdjustedFANIL>400</globe:AdjustedFANIL>
+                <globe:FANIL>500</globe:FANIL>
+                <globe:AdjustedFANIL>500</globe:AdjustedFANIL>
                 <globe:NetGlobeIncome>
                   <globe:Total>320</globe:Total>
                 </globe:NetGlobeIncome>
@@ -1775,7 +1801,7 @@
         <globe:LTCE>
           <globe:TIN issuedBy="GS" TypeOfTIN="GIR3001">TIN-IE3</globe:TIN>
           <globe:IIR>
-            <globe:NetGlobeIncome>100</globe:NetGlobeIncome>
+            <globe:NetGlobeIncome>200</globe:NetGlobeIncome>
             <globe:TopUpTax>3</globe:TopUpTax>
           </globe:IIR>
         </globe:LTCE>

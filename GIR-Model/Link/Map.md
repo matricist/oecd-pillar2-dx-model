@@ -7,7 +7,7 @@ Every value vector of the [Output Model](../Output/Model.md) and where the [Link
 - **Aggregate:** a sum, a difference, or an average of atoms of the Input Model.
 - **Input:** an atom of the Input Model, passed through.
 
-The last column marks the 394 vectors that have a value in the example of `check.py`; the other 99 are linked but the example has nothing to report in them.
+The last column marks the 399 vectors that have a value in the example of `check.py`; the other 94 are linked but the example has nothing to report in them.
 
 | Section | Reference | Calculation | Aggregate | Input | Total |
 | --- | --- | --- | --- | --- | --- |
@@ -296,13 +296,13 @@ The last column marks the 394 vectors that have a value in the example of `check
 | 405 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art4.5.6/Status | Input | elections |  |
 | 407 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art4.5.6/ElectionYear | Input | elections |  |
 | 409 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art4.5.6/RevocationYear | Input | elections |  |
-| 410 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/Status | Input | elections |  |
-| 412 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/ElectionYear | Input | elections |  |
+| 410 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/Status | Input | elections | yes |
+| 412 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/ElectionYear | Input | elections | yes |
 | 414 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/RevocationYear | Input | elections |  |
-| 415 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/#text | Reference | Entity, TIN, or jurisdiction |  |
-| 417 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/@issuedBy | Reference | Entity, TIN, or jurisdiction |  |
+| 415 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/#text | Reference | Entity, TIN, or jurisdiction | yes |
+| 417 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/@issuedBy | Reference | Entity, TIN, or jurisdiction | yes |
 | 419 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/@unknown | Reference | Entity, TIN, or jurisdiction |  |
-| 421 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/@TypeOfTIN | Reference | Entity, TIN, or jurisdiction |  |
+| 421 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.5/CEOwnerTIN/@TypeOfTIN | Reference | Entity, TIN, or jurisdiction | yes |
 | 422 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.6/Status | Input | elections |  |
 | 423 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.6/ElectionYear | Input | elections |  |
 | 425 | JurisdictionSection/GLoBETax/ETR/ETRStatus/ETRComputation/CEComputation/Elections/Art7.6/RevocationYear | Input | elections |  |
