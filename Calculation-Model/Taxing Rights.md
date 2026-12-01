@@ -4,7 +4,7 @@ All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the sa
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
-| $\mathbf{Y}$ | $[0,1]^{N\times N}$ | Direct and indirect Ownership Interest matrix, from [Ownership Interest](<Ownership Interest.md#model-matrices>) |
+| $\mathbf{Y}$ | $[0,1]^{N\times N}$ | Direct and indirect Ownership Interest within the group, $\mathbf{Y}^{\mathrm{group}}$ of [Ownership Interest](<Ownership Interest.md#group-ownership-graph>) |
 | $\mathbf{C}$ | $\{0,1\}^{N\times N}$ | Direct and indirect Controlling Interest matrix, from [Ownership Interest](<Ownership Interest.md#model-matrices>) |
 | $\mathbf{jv},\mathbf{jvsub}$ | $\{0,1\}^{N\times1}$ | Top-level JVs and JV Subsidiaries, from [Subgroups](<Subgroups.md#jv-groups>) |
 | $\mathbf{X}_0^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | [Direct Profit Ownership Interest matrix](<Ownership Interest.md#direct-ownership-matrix>) |
@@ -39,7 +39,7 @@ $$
 \end{aligned}
 $$
 
-- $\mathbf{Own}$ marks the Entities in which each Entity holds a direct or indirect Ownership Interest, on the full ownership graph, including paths through Excluded Entities.
+- $\mathbf{Own}$ marks the Entities in which each Entity holds a direct or indirect Ownership Interest within the group: paths run through CEs and Excluded Entities, and through a JV Group only to its own members. A CE that reaches another CE only through a JV is not a Parent Entity.
 - $\mathbf{parent}$ identifies the CEs that own another CE and can therefore be a POPE or an IPE.
 - $\mathbf{external}$ is the share of each Entity's profits not held by the UPEs through CEs. A parent with more than 20% is a POPE; every other parent is an IPE.
 

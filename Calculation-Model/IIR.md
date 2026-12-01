@@ -208,5 +208,4 @@ Divide each column of the Net Income Inclusion Ratio by $\boldsymbol{\alpha}$ an
 
 # Open
 
-- **Paths through JV Groups.** The MNE Group's Allocable Share is read from the one graph of all members, so an interest in a CE Investment Entity held through a JV counts towards it.
 - **Deemed GloBE Income.** Where Additional Current Top-up Tax arises without Net GloBE Income, Articles 5.4.2 and 5.4.3 give each Entity a deemed GloBE Income for the IIR; not modelled.

@@ -1,4 +1,4 @@
-This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the Profit Ownership Graph of the group and the MNE Group's Allocable Share read from it. Every other document imports its interest matrices from here.
+This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the ownership graphs of the group and the MNE Group's Allocable Share read from them. Every other document imports its interest matrices from here.
 
 # Direct Ownership Matrix
 
@@ -275,9 +275,9 @@ $$
 
 These are the direct and indirect Ownership and Controlling Interest matrices imported by the other documents. Documents that need another graph, such as the Profit Ownership Interests of the members, evaluate $f$ on it themselves.
 
-# Profit Ownership Graph
+# Group Ownership Graph
 
-The IIR, the UTPR and Article 7.4 all read Profit Ownership Interests from one graph of the group. Besides $\mathbf{X}_0^{\mathrm{profit}}$ it needs the Entity indicator vectors $\mathbf{ce}$, $\mathbf{ee}$, $\mathbf{ie}$ and $\mathbf{group\text{-}upe}$, the JV vectors $\mathbf{jv}$, $\mathbf{jvsub}$ and the JV Group matrix $\mathbf{J}$ of [Subgroups](<Subgroups.md#jv-groups>), and the Article 7.4 applicability matrix $\mathbf{R}^{7.4}\in[0,1]^{N\times N}$, an input.
+Parent Entities, the IIR, the UTPR and Article 7.4 follow interests through the group only. Besides the direct matrices this needs the Entity indicator vectors $\mathbf{ce}$, $\mathbf{ee}$, $\mathbf{ie}$ and $\mathbf{group\text{-}upe}$, and the JV vectors $\mathbf{jv}$, $\mathbf{jvsub}$, $\mathbf{jvmember}$ and the JV Group matrix $\mathbf{J}$ of [Subgroups](<Subgroups.md#jv-groups>).
 
 **Members**
 
@@ -286,6 +286,33 @@ $$
 $$
 
 Excluded Entities stay in the graph. They are not Parent Entities and are never payable, but they are Group Entities consolidated in the UPE's financial statements, so an interest a Parent Entity or a UPE holds through one is still its interest. Removing them would cut every chain that runs through them: a UPE that is itself an Excluded Entity would hold nothing, and the Entities below an Excluded Entity would escape the UTPR (Article 2.5.2; Commentary on Article 2.1.3 ¶18). Entities outside the group are left out.
+
+**JV Groups**
+
+A JV Group is calculated as a separate MNE Group (Article 6.4.1(a)) and is not consolidated, so what its members hold outside it belongs to other owners (Article 2.2.3). An interest held by a JV Group member counts only within its own JV Group:
+
+$$
+\mathbf{Keep}:=\left(\neg\mathbf{jvmember}\times\mathbf{1}_N^{T}\right)\lor\left(\mathbf{J}^{T}\times\mathbf{J}\right)
+$$
+
+$(\mathbf{J}^{T}\times\mathbf{J})_{ij}$ is `True` iff Entities $i$ and $j$ are in the same JV Group. A JV or a JV Subsidiary is therefore the end of a path or a step within its own JV Group, never a step on the way to a CE or to another JV Group. If the UPE holds 50% of a JV that holds 80% of a JV Subsidiary, the UPE holds 40% of the JV Subsidiary (Commentary on Article 6.4.1 ¶91). If the JV also holds 20% of a CE, the UPE holds none of the CE through it.
+
+**Graph**
+
+$$
+\boxed{
+\begin{aligned}
+m(\mathbf{A})&:=\operatorname{diag}(\mathbf{member})\left(\mathbf{A}\odot\mathbf{Keep}\right)\operatorname{diag}(\mathbf{member})\\
+\mathbf{Y}^{\mathrm{group}}&:=f\bigl(m(\mathbf{X}_0)\bigr)
+\end{aligned}
+}
+$$
+
+$\mathbf{Y}$ of the [Model Matrices](#model-matrices) is needed first, since the JV Groups are identified from it.
+
+# Profit Ownership Graph
+
+The IIR, the UTPR and Article 7.4 read Profit Ownership Interests from the same graph, with the Article 7.4 applicability matrix $\mathbf{R}^{7.4}\in[0,1]^{N\times N}$, an input.
 
 **Investment Entities under Article 7.4**
 
@@ -302,7 +329,7 @@ For such an Entity $j$, $(\mathbf{R}^{7.4})_{ij}$ is the proportion of Entity $i
 $$
 \boxed{
 \begin{aligned}
-\mathbf{X}^{\mathrm{profit}}&:=\operatorname{diag}(\mathbf{member})\left(\mathbf{X}_0^{\mathrm{profit}}\odot g(\mathbf{R}^{7.4})\right)\operatorname{diag}(\mathbf{member})\\
+\mathbf{X}^{\mathrm{profit}}&:=m\bigl(\mathbf{X}_0^{\mathrm{profit}}\odot g(\mathbf{R}^{7.4})\bigr)\\
 \mathbf{Y}^{\mathrm{profit}}&:=f\bigl(\mathbf{X}^{\mathrm{profit}}\bigr)
 \end{aligned}
 }

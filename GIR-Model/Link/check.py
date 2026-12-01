@@ -98,7 +98,13 @@ mos = ((Mosg.T.astype(int) @ one) > 0) & ~mope
 smoce = mocec & ~mope & ~mos
 upe = group_upe & ~ee
 Yp = f(np.diag(ce) @ X0 @ np.diag(ce))
-owns_ce = np.array([(Y[i] > 1e-12)[ce & (np.arange(N) != i)].any() for i in range(N)])
+# Ownership Interest: Group Ownership Graph
+g_unit = lambda A: A - np.diag(np.diag(A)) + I
+group_member = ce | ee | jvt | jvsub
+Keep = np.outer(~jvmember, np.ones(N, bool)) | ((J.T.astype(int) @ J.astype(int)) > 0)
+m_group = lambda A: np.diag(group_member) @ (A * Keep) @ np.diag(group_member)
+Yg = f(m_group(X0))
+owns_ce = np.array([(Yg[i] > 1e-12)[ce & (np.arange(N) != i)].any() for i in range(N)])
 parent = ce & owns_ce & ~upe & ~pe & ~ie & ~ee & ~jvt & ~jvsub
 pope = parent & ((1 - one @ np.diag(upe) @ Yp @ np.diag(parent)) > .2)
 ipe = parent & ~pope
@@ -108,12 +114,12 @@ qiir = (EJ @ jv("qiir")).astype(bool)
 iir, dom = (EJ @ jv("iir")).astype(bool), (EJ @ jv("dom")).astype(bool)
 samejur = (EJ @ EJ.T) > 0
 member = ce | jvt | jvsub
-Own = (Y > 1e-12) & ~Ib
+Own = (Yg > 1e-12) & ~Ib
 cond = ((np.diag(iir) @ ~samejur) | np.outer(dom & iir, np.ones(N, bool))) & member[None, :] & Own
 UI = (np.diag(upe ^ ipe) @ cond).astype(bool)
 PC = (np.diag(pope) @ cond).astype(bool)
 UI &= ~((C.T.astype(int) @ (np.diag(qiir) @ UI).astype(int)) > 0)
-PC &= ~(((np.abs(Y - 1) < 1e-9).T.astype(int) @ (np.diag(qiir) @ PC).astype(int)) > 0)
+PC &= ~(((np.abs(Yg - 1) < 1e-9).T.astype(int) @ (np.diag(qiir) @ PC).astype(int)) > 0)
 Iir_payable = UI ^ PC
 self_iir = (EJ @ jv("self")).astype(bool)
 covered_same = ((Iir_payable & samejur).T.astype(int) @ one) > 0
@@ -122,10 +128,9 @@ upper_ipe = ((C & ~samejur).T.astype(int) @ ipe) > 0
 self_payable = self_iir & ~covered_same & (pope | (ipe & ~covered_upe & ~upper_ipe))
 
 # Ownership Interest: Profit Ownership Graph and MNE Group's Allocable Share
-g_unit = lambda A: A - np.diag(np.diag(A)) + I
 R74 = np.ones((N, N))                                    # no Article 7.5 or 7.6 election in the example
 ie_adj = ie & ((ce & ~group_upe) | jvsub)
-X_iir = np.diag(ce | ee | jvt | jvsub) @ (X0 * g_unit(R74)) @ np.diag(ce | ee | jvt | jvsub)
+X_iir = m_group(X0 * g_unit(R74))
 Y_iir = f(X_iir)
 Ref = np.outer(group_upe, ce & ~group_upe) + J @ np.diag(jvsub)
 alpha = 1 - ie_adj + ie_adj * ((Ref * Y_iir).T @ one)
