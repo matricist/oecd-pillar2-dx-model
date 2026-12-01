@@ -122,7 +122,7 @@ $$
 
 $\mathbf{Residual}$ is read from the UPE rows of $\mathbf{H}$, which follow from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>).
 
-# Open
+# Not Covered
 
 - **Article 9.3.5.** The optional provision under which the Reference Jurisdiction keeps its UTPR during the initial phase is not modelled.
 - **Side-by-Side Safe Harbour.** It deems the Top-up Tax to be zero for the IIR as well as the UTPR, and is not modelled.

@@ -18,9 +18,9 @@ from the state $\mathbf{x}_t$ carried in and the year's input $\mathbf{in}_t$ (o
 
 Group balances are kept for their keys as in [Continuity Across Fiscal Years](<Group.md#continuity-across-fiscal-years>).
 
-## 1. Foundations
+## 1. Example
 
-- [Example](Example.md)
+- [Example](Example.md): one group followed through every step below
 
 ## 2. Transitional CbCR Safe Harbours Test
 
@@ -35,12 +35,12 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 1. [Minority-Owned Subgroups](<Subgroups.md#minority-owned-subgroups>)
 2. [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>)
 3. [ETR Calculation Group](<Group.md#etr-calculation-group>)
-4. GloBE De Minimis — document pending
+4. De Minimis Exclusion (Article 5.5): not modelled
 5. [Top-up Tax Calculation](<Top-up Tax Calculation.md>)
 
 ## 4. Applying IIR
 
-1. Side by Side Safe harbour — document pending
+1. Side-by-Side Safe Harbour: not modelled
 2. [Location of Flow-through Entities](<Location.md#fixed-point>): repeat 3.3 to 3.5 until the location state no longer changes
 3. [Taxing Rights](<Taxing Rights.md>)
 4. [IIR](IIR.md)

@@ -84,9 +84,9 @@ $$
 This is work in progress.
 
 - **Settled:** Ownership Interest, Controlling Interest, JV, MOSG, Group, Transitional CbCR Safe Harbour, Top-up Tax Calculation, Taxing Rights, IIR, UTPR, and the Output model of the whole schema.
-- **Return:** on the example group the model produces a complete return: every Output equation holds and the XML is accepted by two XSD validators. All 493 value fields are linked, and the [Link Map](GIR-Model/Link/Map.md) gives the source of each. Elections, exclusions, and prior-year detail are reported from the input; their effect on the calculation is not modelled yet ([Open](GIR-Model/Link/Model.md#open)).
+- **Return:** on the example group the model produces a complete return: every Output equation holds and the XML is accepted by two XSD validators. All 493 value fields are linked, and the [Link Map](GIR-Model/Link/Map.md) gives the source of each. Most elections and prior-year detail are reported from the input without their effect on the calculation ([Open](GIR-Model/Link/Model.md#open)).
 - **Checked:** on random documents over the whole schema, "every Output equation holds" and "the XSD validators accept" have always coincided.
-- **Not modelled:** changes of ownership or control within a Fiscal Year, and the Simplified ETR Safe Harbour.
+- **Not modelled:** the De Minimis Exclusion, the Simplified ETR Safe Harbour, the Side-by-Side Safe Harbour, and the combination of the periods of a Fiscal Year in which ownership or control changes. Each document ends with what it does not cover.
 
 ## License
 

@@ -1,37 +1,15 @@
-# Interface
+# Inputs
 
-## Imports
+| Symbol | Type | Meaning |
+| --- | --- | --- |
+| $\mathbf{X}^{\mathrm{profit}},\mathbf{Y}^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | The Profit Ownership Graph, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
+| $\boldsymbol{\alpha}$ | $[0,1]^{N}$ | The MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#mne-groups-allocable-share>) |
+| $h$, $g$ | | The cut ownership function and the unit-diagonal function, from [Ownership Interest](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) |
+| $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | $(\mathbf{Payable})_{ij}=1$: Parent Entity $i$ is payable for Entity $j$; on the diagonal, Entity $j$ pays its own Top-up Tax. From [Taxing Rights](<Taxing Rights.md#iir-payability>) |
+| $\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
+| $\mathbf{tt\text{-}entt}$ | $\mathbb{R}_{\ge0}^{N}$ | Top-up Tax of each Entity, calculated on the share $\boldsymbol{\alpha}$ of its income, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>) |
 
-- The Profit Ownership Graph $\mathbf{X}^{\mathrm{profit}}$, $\mathbf{Y}^{\mathrm{profit}}$ from [Ownership Interest.md](<Ownership Interest.md#profit-ownership-graph>).
-- The MNE Group's Allocable Share $\boldsymbol{\alpha}$ from [Ownership Interest.md](<Ownership Interest.md#mne-groups-allocable-share>).
-- The Top-up Tax of each Entity, $\mathbf{tt\text{-}entt}$, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>), calculated on the share $\boldsymbol{\alpha}$ of each Entity's income.
-- The cut ownership function $h(\mathbf{A};\mathbf{S})$ from [Ownership Interest.md](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) and the unit-diagonal function $g$ from [Ownership Interest.md](<Ownership Interest.md#unit-diagonal-function>).
-- The payability matrix $\mathbf{Payable}$ from [Taxing Rights.md](<Taxing Rights.md#iir-payability>): $(\mathbf{Payable})_{ij}=1$ means that Parent Entity $i$ is payable for Entity $j$, and $(\mathbf{Payable})_{jj}=1$ that Entity $j$ pays its own Top-up Tax.
-- The vector $\mathbf{qiir}\in\{0,1\}^{N\times1}$ of Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights.md](<Taxing Rights.md>).
-
-## Exports
-
-### IIR Allocation Results
-
-This document calculates the Gross Income Inclusion Ratio, IIR Offset, Net Income Inclusion Ratio, Article 7.4-adjusted Net Income Inclusion Ratio, and IIR Top-up Tax allocated to each Parent Entity. It also exports $\mathbf{H}$ and $\mathbf{Charged}$ to [UTPR](UTPR.md).
-
-Each non-zero Parent-Entity-by-low-taxed-Entity cell of the result is reported as:
-
-**IncomeInclusions**
-
-~~~text
-{
-  fiscal_year,
-  parent_entity_id,
-  low_taxed_constituent_entity_id,
-  gross_income_inclusion_ratio,
-  iir_offset,
-  net_income_inclusion_ratio,
-  top_up_tax_payable
-}
-~~~
-
-A Parent Entity that pays its own Top-up Tax is reported with itself as the low-taxed Entity. For a JV or JV Subsidiary subject to the analogous Article 6.4 calculation, low_taxed_constituent_entity_id identifies the relevant low-taxed Entity even though it is not a Constituent Entity of the MNE Group.
+The results are the Gross and Net Income Inclusion Ratio, the IIR Offset and the Top-up Tax allocated to each Parent Entity for each low-taxed Entity, and $\mathbf{H}$ and $\mathbf{Charged}$ for [UTPR](UTPR.md). The low-taxed Entity may be the Parent Entity itself, a JV or a JV Subsidiary.
 
 # Operation
 
@@ -116,7 +94,7 @@ $$
 }
 $$
 
-Where $\boldsymbol{\alpha}=1$ the two ratios are equal. Each non-zero cell supplies top_up_tax_payable for the corresponding IncomeInclusions row.
+Where $\boldsymbol{\alpha}=1$ the two ratios are equal.
 
 This is the adjustment of the Inclusion Ratio in the Commentary on Article 7.4.5 ¶86: a CE holds 90% of an Investment Entity, the Top-up Tax is calculated on 90 of 100 of income, and the adjusted ratio is $90\%/90\%=1$.
 

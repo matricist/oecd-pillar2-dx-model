@@ -393,7 +393,7 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 | `OwnershipPercentage` is a percentage | $\mathbf{W}$ is rounded to four decimal places. |
 | At least one `ResCountryCode` | $\mathbf{Entt\text{-}jur}\times\mathbf{1}_M=\neg\mathbf{stateless}$, and a Stateless Entity reports X5. |
 
-`check.py` applies the links to the structure of [Example](../../Calculation-Model/Example.md), with example amounts and detail, and evaluates the 782 Output equations on the whole return; all hold. The example has a value in 390 of the 493 value vectors; [Map](Map.md) marks them. The others are linked, but the example has nothing to report in them: it has no Excluded UPE, Flow-through UPE, Investment Entity election, correction, or Article 9.3 exclusion.
+`check.py` applies the links to the structure of [Example](../../Calculation-Model/Example.md), with example amounts and detail, and evaluates every Output equation other than that of the root on the whole return; all 781 hold. [Map](Map.md) marks the value vectors in which the example has a value. The others are linked, but the example has nothing to report in them: it has no Excluded UPE, Flow-through UPE, Investment Entity election, correction, or Article 9.3 exclusion.
 
 `validate.py` writes the same atoms as XML with `../Output/serialize.py` and validates the document against the XSD with two validators. The document, [sample.xml](sample.xml), is valid without any filler value, and in six deliberately broken variants the equations and the validators reject the same thing. `fuzz.py` repeats the comparison on random documents over the whole schema; no disagreement has been found.
 
