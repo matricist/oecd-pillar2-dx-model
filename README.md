@@ -8,6 +8,14 @@ A formal model of the OECD Pillar Two (GloBE) rules and of the GloBE Information
 - **Checkable.** A rule written as an equation can be evaluated on an example, tested on edge cases, and compared with another rule for consistency.
 - **Small input.** Entities, direct ownership and control, Entity-level amounts, and elections are entered once. Everything else, including most of the return, is derived.
 
+## Scope
+
+This is a model of **taxing rights**: given the amounts of each Entity, who is charged how much Top-up Tax, under which rule, in which jurisdiction.
+
+- **Modelled:** direct and indirect ownership and control, JV Groups and Minority-Owned Subgroups, the location of Flow-through Entities, calculation groups, the Effective Tax Rate and Top-up Tax of each group and Entity, Parent Entities, IIR payability and allocation, the UTPR Top-up Tax and its allocation to jurisdictions, and the GloBE Information Return.
+- **Entered as input:** the GloBE Income or Loss, Adjusted Covered Taxes and Substance-based Income Exclusion of each Entity. The adjustments of Chapters 3 and 4 of the Model Rules that lead to them are reported item by item in the return, and are not derived here.
+- **Rules:** the OECD Model Rules and Commentary. Differences in the legislation of a jurisdiction are not modelled beyond what each jurisdiction has implemented.
+
 ## How It Works
 
 ```mermaid
@@ -25,7 +33,7 @@ flowchart LR
 ```
 
 1. **[Input](GIR-Model/Input/Model.md)** holds only what cannot be derived: an Entity list, the direct Ownership Interest matrix $\mathbf{X}_0$, the direct Controlling Interest matrix $\mathbf{C}_0$, jurisdictions, a few classification vectors, and the amounts, items, and tables of the return.
-2. **[Calculation Model](Calculation-Model/Workflow.md)** turns the input into results by matrix algebra: indirect ownership, JV Groups, Minority-Owned Subgroups, calculation groups, Parent Entities, and IIR payability.
+2. **[Calculation Model](Calculation-Model/Workflow.md)** turns the input into results by matrix algebra: indirect ownership, JV Groups, Minority-Owned Subgroups, calculation groups, Top-up Tax, Parent Entities, IIR payability, and the allocation of Top-up Tax under the IIR and the UTPR.
 3. **[Link](GIR-Model/Link/Model.md)** defines each atom of the return as a selection, expansion, or aggregation of inputs and results. It calculates nothing itself.
 4. **[Output](GIR-Model/Output/Model.md)** is the GIR XSD rewritten as 84 relations, their vectors, and 782 equations. A document is schema-valid exactly when every equation holds.
 
@@ -52,7 +60,7 @@ $$
 
 ## Start Here
 
-- **[Example](Calculation-Model/Example.md)**: one 25-Entity group under a US UPE that exercises every classification, with its matrices, groups, and IIR payability worked out.
+- **[Example](Calculation-Model/Example.md)**: one 25-Entity group under a US UPE that exercises every classification, with its matrices, groups, IIR payability, and the Top-up Tax allocated under the IIR and the UTPR worked out.
 - **[Workflow](Calculation-Model/Workflow.md)**: the Calculation Model documents in the order they apply.
 - **[Output equations](GIR-Model/Output/Equations.md)**: the return schema, relation by relation.
 
