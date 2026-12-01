@@ -67,6 +67,10 @@ $$
 | `GIR-Model/globe-xsd/` | The OECD GIR XSD |
 | `GIR-Model/xml schema.pdf`, `.txt` | The OECD GIR XML Schema user guide |
 
+## Related
+
+- **[Pillar Two Portal](https://www.pillartwoportal.com)**: a wiki of the GloBE rules in the order they apply, with sources, [jurisdiction facts and filing deadlines](https://www.pillartwoportal.com/wiki/jurisdictions), the [GIR as a form](https://www.pillartwoportal.com/wiki/gir-form) with its [codes](https://www.pillartwoportal.com/wiki/gir-codes), and calculators that follow this model.
+
 ## Status
 
 This is work in progress.
