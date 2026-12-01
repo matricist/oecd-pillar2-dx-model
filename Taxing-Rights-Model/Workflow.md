@@ -21,6 +21,7 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 ## 1. Example
 
 - [Example](Example.md): one group followed through every step below
+- [verify.py](verify.py): random groups, and the identities every group must satisfy
 
 ## 2. Transitional CbCR Safe Harbours Test
 
