@@ -23,6 +23,7 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 - [Example](Example.md): one group followed through every step below
 - [verify.py](verify.py): random groups, and the identities every group must satisfy
 - [Published Examples](<Published Examples.md>): the OECD's examples, compared with the model
+- [Multi-Parented MNE Groups](<Multi-Parented MNE Groups.md>): how a group with several UPEs is entered and read
 
 ## 2. Transitional CbCR Safe Harbours Test
 
