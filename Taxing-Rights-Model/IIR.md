@@ -62,6 +62,8 @@ $$
 \mathbf{Iir\text{-}offset}:=\mathbf{Gross\text{-}iir}-\mathbf{Net\text{-}iir}.
 $$
 
+*Design note:* the offset is ratio-based, applied when Top-up Tax is allocated and not when it is paid (Commentary, Article 2.3.2, ¶40), so it does not follow a lower jurisdiction that charges a different amount; an amount-based offset on the amount actually brought into charge would generalise it and reduce to it whenever the amounts agree.
+
 #### Iterative Reading
 
 For each potential low-taxed Entity $j$, start one unit of unpaid interest at $j$ and pass it up the ownership structure one level per step. At a Parent Entity with $\mathbf{Q}_{ij}=1$ it is paid; everywhere else it moves on. The unit is paid before it moves where $\mathbf{Q}_{jj}=1$:
