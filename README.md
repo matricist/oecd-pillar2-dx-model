@@ -2,13 +2,6 @@
 
 A formal model of how the OECD Pillar Two (GloBE) rules allocate taxing rights: who is charged how much Top-up Tax, under which rule, in which jurisdiction. It is written as vectors, matrices, and the equations they satisfy, so every result can be traced to its rule and checked.
 
-$$
-\mathbf{L}:=(\mathbf{I}-\mathbf{X}_0)^{-1},\qquad
-\mathbf{Y}:=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I})
-$$
-
-Direct ownership $\mathbf{X}_0$ becomes direct and indirect ownership $\mathbf{Y}$, with circular holdings and treasury shares resolved. The rest of the model is built the same way.
-
 ## Contents
 
 | | |
