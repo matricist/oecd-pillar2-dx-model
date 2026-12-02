@@ -1,3 +1,5 @@
+The share of the Top-up Tax of each low-taxed Entity that each payable Parent Entity pays (Articles 2.2 and 2.3): the Inclusion Ratio, read from ownership, and its reduction by what Parent Entities below bring into charge under a Qualified IIR. Notation is that of [Workflow](<Workflow.md#notation>).
+
 # Inputs
 
 | Symbol | Type | Meaning |
@@ -11,13 +13,9 @@
 
 The results are the Gross and Net Income Inclusion Ratio, the IIR Offset and the Top-up Tax allocated to each Parent Entity for each low-taxed Entity, and $\mathbf{H}$ and $\mathbf{Charged}$ for [UTPR](UTPR.md). The low-taxed Entity may be the Parent Entity itself, a JV or a JV Subsidiary.
 
-# Operation
+# Calculation
 
-$\operatorname{diag}$ retains the diagonal of a square matrix or builds a diagonal matrix from a vector. $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$, applied to the diagonal entries of a diagonal matrix. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise.
-
-## Income Inclusion Ratio
-
-### Ownership Graph
+## Ownership Graph
 
 The ratios below are read from the [Profit Ownership Graph](<Ownership Interest.md#profit-ownership-graph>), abbreviated as
 
@@ -29,7 +27,7 @@ $$
 
 Treasury shares stay on the diagonal of $\mathbf{X}$. For example, if an Entity holds 20% of its own Profit Ownership Interests and another Entity holds the remaining 80%, $f$ treats the other holder as holding 100% of the outstanding interests.
 
-### Net Income Inclusion Ratio
+## Net Income Inclusion Ratio
 
 Article 2.3.2 reduces a Parent Entity's Allocable Share by the part brought into charge by a lower Parent Entity **under a Qualified IIR**. A charge under an IIR that is not qualified offsets nothing. The Parent Entities payable under a Qualified IIR are therefore the absorbing Parent Entities, and a Parent Entity that pays its own Top-up Tax under one absorbs for itself:
 
@@ -62,9 +60,7 @@ $$
 \mathbf{Iir\text{-}offset}:=\mathbf{Gross\text{-}iir}-\mathbf{Net\text{-}iir}.
 $$
 
-*Design note:* This model assumes every jurisdiction computes the same Top-up Tax for each Entity. Where jurisdictions compute different amounts, the result is outside the model.
-
-#### Iterative Reading
+### Iterative Reading
 
 For each potential low-taxed Entity $j$, start one unit of unpaid interest at $j$ and pass it up the ownership structure one level per step. At a Parent Entity with $\mathbf{Q}_{ij}=1$ it is paid; everywhere else it moves on. The unit is paid before it moves where $\mathbf{Q}_{jj}=1$:
 
@@ -79,7 +75,7 @@ $$
 
 and $\lim_{q\to\infty}\mathbf{Iir\text{-}paid}_q=\mathbf{Net\text{-}iir}^{Q}$. The diagonal of $\mathbf{X}$ returns treasury shares to the unpaid interest of the same Entity, which grosses up its other holders.
 
-#### Calculation from Y
+### Calculation from Y
 
 $\mathbf{H}$ needs no second solve of the ownership graph. It follows from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>), with the Parent Entities $k$ that have $(\mathbf{Q})_{kj}=1$ as the absorbing set of column $j$. The entries of $\mathbf{Net\text{-}iir}^{Q}$ are the first case of that form and the rows of $\mathbf{H}$ outside it the second. A column without such a Parent Entity equals that of $\mathbf{Y}$.
 
@@ -107,3 +103,8 @@ $$
 $$
 
 $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Parent Entity $k$ pays under a Qualified IIR, including a Parent Entity that pays its [own Top-up Tax](<Taxing Rights.md#domestic-iir-on-the-parent-entity-itself>).
+
+# Not Covered
+
+- Jurisdictions that compute different Top-up Tax for the same Entity. The model assumes one amount for each Entity.
+- Income of a Flow-through Entity allocated to an owner outside the group (Article 2.2.4).

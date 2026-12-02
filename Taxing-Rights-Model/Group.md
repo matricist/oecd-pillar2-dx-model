@@ -1,3 +1,5 @@
+The Entities of a jurisdiction are divided into the groups in which amounts are aggregated: Tested Jurisdictions for the Transitional CbCR Safe Harbour, and Full Calculation Groups for the Effective Tax Rate and the Top-up Tax (Articles 5.1, 5.6, 6.4 and 7.4). Each group has a key that stays the same across Fiscal Years. Notation is that of [Workflow](<Workflow.md#notation>).
+
 # Inputs
 
 All inputs are for the same $N$ Entities and the same Fiscal Year.

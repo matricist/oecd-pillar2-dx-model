@@ -1,4 +1,4 @@
-Every Entity is given the jurisdiction where it is located, or for a Flow-through Entity or a Permanent Establishment described in paragraph (d) of its definition, the jurisdiction where it was created. Such an Entity starts stateless and moves to its jurisdiction of creation once it is required to apply an IIR (Article 10.3.2).
+Every Entity is given the jurisdiction where it is located, or for a Flow-through Entity or a Permanent Establishment described in paragraph (d) of its definition, the jurisdiction where it was created. Such an Entity starts stateless and moves to its jurisdiction of creation once it is required to apply an IIR (Article 10.3.2). Notation is that of [Workflow](<Workflow.md#notation>).
 
 # Inputs
 

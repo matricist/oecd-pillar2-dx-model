@@ -1,4 +1,4 @@
-This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the ownership graphs of the group and the MNE Group's Allocable Share read from them. Every other document imports its interest matrices from here.
+This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the ownership graphs of the group and the MNE Group's Allocable Share read from them. Every other document imports its interest matrices from here. Notation is that of [Workflow](<Workflow.md#notation>).
 
 # Direct Ownership Matrix
 
@@ -30,8 +30,6 @@ $\mathbf{X}_0$ and $\mathbf{X}_0^{\mathrm{profit}}$ are validated independently.
 # Calculation
 
 $\mathbf{Y}$ is the $N\times N$ direct and indirect Ownership Interest matrix: $(\mathbf{Y})_{ij}$ is the total share of Entity $j$ that Entity $i$ holds, directly and through other Entities. The diagonal entry $(\mathbf{Y})_{ii}$ is the share of Entity $i$ that it holds in itself, through treasury shares or circular ownership.
-
-Matrices are bold uppercase, vectors bold lowercase, and scalars such as $y_{ij}$ are not bold. $\operatorname{diag}$ retains only the diagonal entries of a matrix, setting all other entries to zero.
 
 ## Unit-Diagonal Function
 

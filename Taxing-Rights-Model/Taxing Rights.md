@@ -1,3 +1,5 @@
+Which Entities are Parent Entities, and which Parent Entity is payable under the IIR for which Entity (Article 2.1): the candidates, the top-down rule and the split-ownership rule. The result is the matrix $\mathbf{Payable}$. Notation is that of [Workflow](<Workflow.md#notation>).
+
 # Inputs
 
 All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the same Fiscal Year.
@@ -15,7 +17,7 @@ All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the sa
 | $\mathbf{dom\text{-}iir\text{-}impl}$ | $\{0,1\}^{M\times1}$ | Its IIR also applies to low-taxed Entities in the jurisdiction itself |
 | $\mathbf{self\text{-}iir\text{-}impl}$ | $\{0,1\}^{M\times1}$ | Its domestic IIR lets a Parent Entity pay its own Top-up Tax |
 
-$f$ is the [Ownership Interest method](<Ownership Interest.md#direct-method>). $\operatorname{diag}(\mathbf{v})$ is the diagonal matrix of a vector, so that $\operatorname{diag}(\mathbf{v})\times\mathbf{A}$ keeps the rows of $\mathbf{A}$ at which $\mathbf{v}$ is `True` and $\mathbf{A}\times\operatorname{diag}(\mathbf{v})$ keeps the columns. Comparisons and logical operations are element-wise. A product of Boolean matrices or vectors is taken over the Boolean semiring, $\lor$ in place of $+$ and $\land$ in place of $\times$, so an entry is `True` where some term is. In a product with a real matrix, Boolean entries are 1 or 0.
+In this document a product of Boolean matrices or vectors is taken over the Boolean semiring, $\lor$ in place of $+$ and $\land$ in place of $\times$, so an entry is `True` where some term is. In a product with a real matrix, Boolean entries are 1 or 0.
 
 # Validation
 

@@ -1,4 +1,4 @@
-JV Groups (Article 6.4) and Minority-Owned Subgroups (Article 5.6) are both sets of Entities headed by a top Entity and held together by control. Both are built by one rule from a set of candidates.
+JV Groups (Article 6.4) and Minority-Owned Subgroups (Article 5.6) are both sets of Entities headed by a top Entity and held together by control. Both are built by one rule from a set of candidates. Notation is that of [Workflow](<Workflow.md#notation>).
 
 # Inputs
 
@@ -13,7 +13,7 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 | $\mathbf{eqt}$ | $\{0,1\}^{N\times1}$ | Entities reported under the equity method |
 | $\mathbf{jv\text{-}excluded}$ | $\{0,1\}^{N\times1}$ | Entities excluded from the Joint Venture definition by Article 10.1.1(a)–(d) |
 
-$\mathbf{idx}:=(1,\ldots,N)^{T}$. For a vector $\mathbf{v}$, $\operatorname{eq}(\mathbf{v})$ is the $N\times N$ Boolean matrix whose $(i,j)$ entry is `True` iff $v_i=v_j$. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise, and Boolean entries are treated as 1 or 0 in arithmetic.
+$\mathbf{idx}:=(1,\ldots,N)^{T}$. For a vector $\mathbf{v}$, $\operatorname{eq}(\mathbf{v})$ is the $N\times N$ Boolean matrix whose $(i,j)$ entry is `True` iff $v_i=v_j$.
 
 # Validation
 

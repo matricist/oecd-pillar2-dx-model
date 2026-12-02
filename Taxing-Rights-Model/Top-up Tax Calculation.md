@@ -1,3 +1,5 @@
+The Effective Tax Rate and Top-up Tax of each Full Calculation Group (Articles 5.1 and 5.2), with Article 4.1.5, the Excess Negative Tax Expense and the QDMTT, and the allocation of the Top-up Tax to the Entities of the group. Notation is that of [Workflow](<Workflow.md#notation>).
+
 # Inputs
 
 Entity vectors are indexed by the $N$ Entities and group vectors by the $M_{Calc}$ Full Calculation Groups of [ETR Calculation Group](<Group.md#etr-calculation-group>). A group input belongs to the group's $\mathbf{group\text{-}key}$, so it follows an Entity that [moves](<Location.md#fixed-point>).
@@ -16,8 +18,6 @@ Entity vectors are indexed by the $N$ Entities and group vectors by the $M_{Calc
 | $\mathbf{qsh}$ | $\{0,1\}^{M_{Calc}}$ | The QDMTT Safe Harbour applies |
 | $\mathbf{ente\text{-}elected}$ | $\{0,1\}^{M_{Calc}}$ | The Excess Negative Tax Expense procedure is elected in place of Article 4.1.5 |
 | $r$ | $[0,1]$ | Minimum Rate, 0.15 |
-
-$[x]^{+}:=\max(x,0)$, and $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$; both apply element-wise, and $\dagger$ applies to the diagonal entries of a diagonal matrix. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise, and Boolean entries are treated as 1 or 0 in arithmetic.
 
 # Calculation
 

@@ -1,3 +1,5 @@
+The Top-up Tax that no Qualified IIR charges is left to the UTPR (Article 2.5) and allocated to the UTPR jurisdictions by Employees and Tangible Assets (Article 2.6). Notation is that of [Workflow](<Workflow.md#notation>).
+
 # Inputs
 
 All inputs are for the same $N$ Entities and $M$ jurisdictions.
@@ -22,8 +24,6 @@ All inputs are for the same $N$ Entities and $M$ jurisdictions.
 | $\mathit{art\text{-}9.3\text{-}period}$ | Boolean | The Fiscal Year starts within the five years of Article 9.3.4 |
 | $\mathbf{ref\text{-}jur}$ | $\{0,1\}^{M\times1}$ | The Reference Jurisdiction of Article 9.3.3 |
 | $d_{9.3}$ | $\mathbb{R}_{>0}$ | EUR 50 million, in the currency of $\mathbf{tan}$ (Article 9.3.2(b)) |
-
-$\operatorname{diag}$ retains the diagonal of a matrix or builds a diagonal matrix from a vector. $[x]^{+}:=\max(x,0)$, and $x^{\dagger}:=1/x$ for $x>0$ and $0$ for $x=0$, applied to the diagonal entries of a diagonal matrix. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise, and Boolean entries are treated as 1 or 0 in arithmetic.
 
 # Top-up Tax Left for the UTPR
 
