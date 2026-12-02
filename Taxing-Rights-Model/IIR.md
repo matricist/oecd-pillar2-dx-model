@@ -62,7 +62,7 @@ $$
 \mathbf{Iir\text{-}offset}:=\mathbf{Gross\text{-}iir}-\mathbf{Net\text{-}iir}.
 $$
 
-*Design note:* The offset is based on ratios, not on the tax actually paid (Commentary, Article 2.3.2, ¶40). If a lower jurisdiction charges a different amount, the two can differ; an offset based on amounts would catch this, and gives the same result when the amounts match.
+*Design note:* This model assumes every jurisdiction computes the same Top-up Tax for each Entity. Where jurisdictions compute different amounts, see the Viewer Extension.
 
 #### Iterative Reading
 
