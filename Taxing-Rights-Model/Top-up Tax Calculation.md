@@ -175,7 +175,7 @@ The sum runs over the years recalculated in $t$, and each Entity of year $\tau$ 
 - Top-up Tax under Article 7.6.2(c).
 - The calculation of Additional Current Top-up Tax from its causes (Articles 5.4.1, 7.3.5, 7.3.7); it is an input here.
 - The De Minimis Exclusion (Article 5.5).
-- Whether Excess Negative Tax Expense is tracked for a group under the QDMTT Safe Harbour, and whether a balance is kept through a Fiscal Year in which the group is left out under the Transitional CbCR Safe Harbour. As written, a group that is absent in a year passes no balance on.
+- Whether Excess Negative Tax Expense is tracked for a group under the QDMTT Safe Harbour.
 - A recalculation that lowers a group's Top-up Tax.
 - The deferred tax asset of the GloBE Loss Election (Article 4.5), which would follow the same recursion as the Excess Negative Tax Expense.
 - The recapture of deferred tax liabilities by year of origin (Article 4.4.4), which would add a balance for each year of origin, aged each year by a shift matrix, and the five-year elections.
