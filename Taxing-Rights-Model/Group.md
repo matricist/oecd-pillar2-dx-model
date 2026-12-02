@@ -15,7 +15,6 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 | $\mathbf{entity\text{-}id}$ | $\text{String}^{N}$ | Identifier of each Entity that stays the same across Fiscal Years |
 | $\mathbf{code}$ | $\text{CountryCode}^{M}$ | ISO code of each jurisdiction |
 | $\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | Investment Entities |
-| $\mathbf{X}_0,\mathbf{R}^{7.4}$ | $[0,1]^{N\times N}$ | Direct Ownership Interests and the Article 7.4 applicability matrix, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
 | $\mathbf{tcsh\text{-}entt}$ | $\{0,1\}^{N\times1}$ | Entities under an applied Transitional CbCR Safe Harbour, from [TCSH](<Transitional CbCR Safe Harbours Test.md#effect>); used by the ETR Calculation Group only |
 | $\mathbf{stateless}$ | $\{0,1\}^{N\times1}$ | Stateless Entities of the same location state, from [Location](<Location.md#location-state>); their rows of $\mathbf{Entt\text{-}jur}$ are all `False` |
 
@@ -25,22 +24,13 @@ $\mathbf{idx}:=(1,\ldots,N)^{T}$, and $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\ti
 
 The TCSH Group uses the initial location state $\mathbf{s}_0$ of [Location](<Location.md#location-state>). The ETR Calculation Group is built for each location state that Location evaluates, and finally for $\mathbf{stateless}$.
 
-Stateless Entities are out of scope. So is an Investment Entity, which keeps its separate calculation, unless no election under Article 7.5 or 7.6 is made for it and every CE that owns it directly is located in its jurisdiction:
-
-$$
-\begin{aligned}
-\mathbf{Owner\text{-}elsewhere}&:=\operatorname{diag}(\mathbf{ce})\times(\mathbf{X}_0>0)\land\neg(\mathbf{Entt\text{-}jur}\times\mathbf{Entt\text{-}jur}^{T})\\
-\mathbf{ie\text{-}tcsh}&:=\mathbf{ie}\land\neg\left[(\mathbf{Owner\text{-}elsewhere}^{T}\times\mathbf{1}_N)>0\right]\land\neg\left[\left((\mathbf{R}^{7.4}<1)^{T}\times\mathbf{1}_N\right)>0\right]
-\end{aligned}
-$$
-
-Only JV Groups are distinguished within a jurisdiction.
+Investment Entities and Stateless Entities are out of scope. Only JV Groups are distinguished within a jurisdiction.
 
 A Tested Jurisdiction is a jurisdiction, or a JV Group within it:
 
 $$
 \begin{aligned}
-\mathbf{in\text{-}scope}_{\mathrm{TCSH}}&:=(\mathbf{ce}\lor\mathbf{jvmember})\land(\neg\mathbf{ie}\lor\mathbf{ie\text{-}tcsh})\land\neg\mathbf{stateless}\\
+\mathbf{in\text{-}scope}_{\mathrm{TCSH}}&:=(\mathbf{ce}\lor\mathbf{jvmember})\land\neg\mathbf{ie}\land\neg\mathbf{stateless}\\
 \mathbf{tcsh\text{-}key}&:=\bigl(\mathbf{jur\text{-}code},\operatorname{id}(\mathbf{jv\text{-}id})\bigr)\\
 \mathbf{G}_{\mathrm{TCSH}}&:=\operatorname{part}(\mathbf{tcsh\text{-}key};\mathbf{in\text{-}scope}_{\mathrm{TCSH}})^{T}
 \end{aligned}

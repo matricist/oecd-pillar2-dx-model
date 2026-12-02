@@ -536,9 +536,7 @@ def partition(Same):
 
 
 EG = partition(eq(group_id) & eq(ie) & (samejur | Ib) & np.outer(in_scope, in_scope))       # Entt-group
-owner_elsewhere = ((np.diag(ce) @ (X0 > 0)).astype(bool) & ~samejur).any(axis=0)
-ie_tcsh = ie & ~owner_elsewhere & ~(R74 < 1).any(axis=0)       # an Investment Entity that needs no separate calculation
-in_tcsh = in_scope & (~ie | ie_tcsh) & ~stateless
+in_tcsh = in_scope & ~ie & ~stateless
 EGt = partition(eq(jv_id) & samejur & np.outer(in_tcsh, in_tcsh))                          # G_TCSH, transposed
 
 # TCSH

@@ -56,4 +56,4 @@ $$
 \boxed{\mathbf{tcsh\text{-}entt}:=\mathbf{G}_{\mathrm{TCSH}}^{T}\times\mathbf{applied}}
 $$
 
-over the $N_{\mathrm{TCSH}}$ in-scope Entities, and `False` for every other Entity. The [ETR Calculation Group](<Group.md#etr-calculation-group>) takes these Entities out of its scope. An Investment Entity that is outside the TCSH Group is not among them and is calculated in full, whatever the result for its jurisdiction.
+over the $N_{\mathrm{TCSH}}$ in-scope Entities, and `False` for every other Entity. The [ETR Calculation Group](<Group.md#etr-calculation-group>) takes these Entities out of its scope. An Investment Entity is outside the TCSH Group, so it is not among them and is calculated in full, whatever the result for its jurisdiction.
