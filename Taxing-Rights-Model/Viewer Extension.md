@@ -2,6 +2,8 @@
 
 The [Taxing Rights](<Taxing Rights.md>) and [IIR](IIR.md) documents assume that every jurisdiction computes the same Top-up Tax for each Entity. This document drops that assumption. Each jurisdiction, the *viewer*, computes the Top-up Tax under its own law and reading of the GloBE Rules, and the IIR is applied with what each Parent Entity's own jurisdiction computes. Where every viewer computes the same amounts, the extension reduces exactly to the base model.
 
+The assumption fails most often for a jurisdiction that has a QDMTT to which the QDMTT Safe Harbour does not apply. Each viewer then computes the Top-up Tax of that jurisdiction under its own rules and deducts the QDMTT, and the QDMTT and the viewers' own computations seldom match exactly, so the amount left differs from viewer to viewer.
+
 Indices are written as words: $[\text{viewer},\text{payer},\text{ltce}]$ is the viewer jurisdiction, the Parent Entity that pays, and the low-taxed Entity.
 
 # Inputs
@@ -72,7 +74,7 @@ $$
 }
 $$
 
-with $\boldsymbol{\rho}:=1$ where the denominator is 0, since the viewer then has nothing to allocate. The numerator is a fact of the payer's jurisdiction and the denominator is the viewer's, so $\boldsymbol{\rho}$ is 0 for every viewer that sees Top-up Tax or for none: its Boolean is the mask $\mathbf{A}$, and only its size depends on the viewer. A payer seen by its own jurisdiction has $\boldsymbol{\rho}=1$. The cap at 1 is the limit of Article 2.3.2: an offset does not exceed the share it reduces.
+with $\boldsymbol{\rho}:=1$ where the denominator is 0, since the viewer then has nothing to allocate. The numerator is a fact of the payer's jurisdiction and the denominator is the viewer's. $\boldsymbol{\rho}=0$ exactly where $\mathbf{A}$ is `False` and the viewer sees Top-up Tax; such a payer is already out of $\mathbf{Payable}^{\ast}$, so only the size of $\boldsymbol{\rho}$ depends on the viewer. A payer seen by its own jurisdiction has $\boldsymbol{\rho}=1$. The cap at 1 is the limit of Article 2.3.2: an offset does not exceed the share it reduces.
 
 ## Partial Absorption
 
@@ -93,7 +95,7 @@ $$
 }
 $$
 
-$h$ and $g$ are unchanged. $\boldsymbol{\rho}$ takes at most $M$ values for each low-taxed Entity, so the integral is a finite sum: sort the values $0=t_0<t_1<\dots<t_L=1$ and run the base model once for each interval,
+$h$ and $g$ are unchanged. For one viewer and one low-taxed Entity $\boldsymbol{\rho}$ takes at most $M$ values, so the integral is a finite sum. The columns of $h$ are independent, so each column needs only its own values; with one grid for all columns, sort every value of $\boldsymbol{\rho}[\text{viewer},:,:]$ as $0=t_0<t_1<\dots<t_L=1$ and run the base model once for each interval,
 
 $$
 \mathbf{Net\text{-}iir}^{(\text{viewer})}=\sum_{\ell=1}^{L}(t_\ell-t_{\ell-1})\,g\Bigl(h\bigl(\mathbf{X};\ \mathbf{Q}\odot(\boldsymbol{\rho}[\text{viewer},:,:]\ge t_\ell)\bigr)\Bigr)\odot\mathbf{Payable}^{\ast}.
@@ -120,7 +122,9 @@ The result is two-dimensional, payer by low-taxed Entity. The other pages, read 
 
 **Displacement.** A UPE in Korea controls an IPE in Germany, which holds 100% of a low-taxed Entity. Korea computes no Top-up Tax for it and Germany computes 100. Then $(\mathbf{A})_{\text{UPE},\text{ltce}}$ is `False`, the UPE drops out of $\mathbf{Candidate}^{\ast}$, it displaces no one, and the IPE pays 100. Masking after displacement would leave both at 0.
 
-**Offset.** An IPE A in Korea holds 50% of an IPE B in Germany, not a Controlling Interest, so both apply the IIR (Commentary on Article 2.3.1 ¶38). B holds 100% of a low-taxed Entity C, for which Korea computes 100.
+Displacement is all or nothing (Article 2.1.3). If Korea computed 60 instead, the UPE would pay 60 and still displace the IPE, and the 40 that Germany computes above it would not be charged under the IIR. Only the offset follows amounts.
+
+**Offset.** A UPE in a jurisdiction without an IIR holds all of an IPE A in Korea and 50% of an IPE B in Germany. A holds the other 50% of B, not a Controlling Interest, so both A and B apply the IIR (Commentary on Article 2.3.1 ¶38). B holds 100% of a low-taxed Entity C, for which Korea computes 100.
 
 | Germany computes | B pays | $\boldsymbol{\rho}[\text{Korea},B,C]$ | A's net ratio | A pays |
 | --- | --- | --- | --- | --- |
