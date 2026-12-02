@@ -107,4 +107,3 @@ $(\mathbf{Charged})_{kj}$ is the share of the Top-up Tax of Entity $j$ that Pare
 # Not Covered
 
 - Jurisdictions that compute different Top-up Tax for the same Entity. The model assumes one amount for each Entity.
-- Income of a Flow-through Entity allocated to an owner outside the group (Article 2.2.4).

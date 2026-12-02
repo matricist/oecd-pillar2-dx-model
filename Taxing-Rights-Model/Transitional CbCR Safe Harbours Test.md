@@ -47,3 +47,13 @@ $$
 $$
 
 $\mathbf{applied}$ identifies the Tested Jurisdictions to which the safe harbour applies. A Tested Jurisdiction that existed but did not apply it can never apply it again. Unrolled, $\mathbf{once\text{-}out}_{y}$ is the running OR of $\mathbf{existed}\land\neg\mathbf{applied}$ over all years up to $y$. It is kept for $\mathbf{tcsh\text{-}key}$ as in [Continuity Across Fiscal Years](<Group.md#continuity-across-fiscal-years>), so a Tested Jurisdiction that first appears starts with `False`.
+
+# Effect
+
+The Top-up Tax of a Tested Jurisdiction to which the safe harbour applies is deemed to be zero (Article 8.2.1). Its Entities are left out of the Top-up Tax calculation:
+
+$$
+\boxed{\mathbf{tcsh\text{-}entt}:=\mathbf{G}_{\mathrm{TCSH}}^{T}\times\mathbf{applied}}
+$$
+
+over the $N_{\mathrm{TCSH}}$ in-scope Entities, and `False` for every other Entity. The [ETR Calculation Group](<Group.md#etr-calculation-group>) takes these Entities out of its scope. An Investment Entity that is outside the TCSH Group is not among them and is calculated in full, whatever the result for its jurisdiction.

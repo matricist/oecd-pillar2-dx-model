@@ -536,7 +536,9 @@ def partition(Same):
 
 
 EG = partition(eq(group_id) & eq(ie) & (samejur | Ib) & np.outer(in_scope, in_scope))       # Entt-group
-in_tcsh = in_scope & ~ie & ~stateless
+owner_elsewhere = ((np.diag(ce) @ (X0 > 0)).astype(bool) & ~samejur).any(axis=0)
+ie_tcsh = ie & ~owner_elsewhere & ~(R74 < 1).any(axis=0)       # an Investment Entity that needs no separate calculation
+in_tcsh = in_scope & (~ie | ie_tcsh) & ~stateless
 EGt = partition(eq(jv_id) & samejur & np.outer(in_tcsh, in_tcsh))                          # G_TCSH, transposed
 
 # TCSH
@@ -547,7 +549,7 @@ t_elected = np.array([jur[i] in tcsh_elected_jur for i in first])
 t_applied = t_elected & (t_dm | t_setr | t_rp)
 tcsh_entity = (EGt @ t_applied) > 0
 
-# Top-up Tax Calculation; a group under an applied TCSH has no Top-up Tax
+# Top-up Tax Calculation; the Entities under an applied TCSH are left out: their groups have no Top-up Tax
 MC = EG.shape[1]
 g_first = EG.argmax(axis=0)
 safe = (EG.T @ tcsh_entity) == EG.sum(axis=0)

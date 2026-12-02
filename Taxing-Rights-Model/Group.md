@@ -15,6 +15,8 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 | $\mathbf{entity\text{-}id}$ | $\text{String}^{N}$ | Identifier of each Entity that stays the same across Fiscal Years |
 | $\mathbf{code}$ | $\text{CountryCode}^{M}$ | ISO code of each jurisdiction |
 | $\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | Investment Entities |
+| $\mathbf{X}_0,\mathbf{R}^{7.4}$ | $[0,1]^{N\times N}$ | Direct Ownership Interests and the Article 7.4 applicability matrix, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
+| $\mathbf{tcsh\text{-}entt}$ | $\{0,1\}^{N\times1}$ | Entities under an applied Transitional CbCR Safe Harbour, from [TCSH](<Transitional CbCR Safe Harbours Test.md#effect>); used by the ETR Calculation Group only |
 | $\mathbf{stateless}$ | $\{0,1\}^{N\times1}$ | Stateless Entities of the same location state, from [Location](<Location.md#location-state>); their rows of $\mathbf{Entt\text{-}jur}$ are all `False` |
 
 $\mathbf{idx}:=(1,\ldots,N)^{T}$, and $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\times(1,\ldots,M)^{T}$ is the index of each Entity's jurisdiction, 0 for a Stateless Entity. Keys use identifiers that stay the same across Fiscal Years: $\mathbf{jur\text{-}code}_i$ is $\mathbf{code}_{\mathbf{jur}_i}$, or `none` for a Stateless Entity, and for a vector $\mathbf{v}$ of Entity indices, $\operatorname{id}(\mathbf{v})_i$ is $\mathbf{entity\text{-}id}_{\mathbf{v}_i}$, or `main` where $\mathbf{v}_i=0$. For a key $\mathbf{k}$, a vector of tuples, and an indicator $\mathbf{u}$, $\operatorname{part}(\mathbf{k};\mathbf{u})\in\{0,1\}^{N\times M'}$ has one column for each of the $M'$ distinct keys among the Entities with $\mathbf{u}=1$, and its $(i,g)$ entry is 1 iff $u_i=1$ and $\mathbf{k}_i$ is the $g$-th key. It is built by sorting or hashing the keys. $\odot$ denotes element-wise multiplication; comparisons and logical operations are element-wise, and Boolean entries are treated as 1 or 0 in arithmetic.
@@ -23,13 +25,22 @@ $\mathbf{idx}:=(1,\ldots,N)^{T}$, and $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\ti
 
 The TCSH Group uses the initial location state $\mathbf{s}_0$ of [Location](<Location.md#location-state>). The ETR Calculation Group is built for each location state that Location evaluates, and finally for $\mathbf{stateless}$.
 
-Investment Entities and Stateless Entities are out of scope. Only JV Groups are distinguished within a jurisdiction.
+Stateless Entities are out of scope. So is an Investment Entity, which keeps its separate calculation, unless no election under Article 7.5 or 7.6 is made for it and every CE that owns it directly is located in its jurisdiction:
+
+$$
+\begin{aligned}
+\mathbf{Owner\text{-}elsewhere}&:=\operatorname{diag}(\mathbf{ce})\times(\mathbf{X}_0>0)\land\neg(\mathbf{Entt\text{-}jur}\times\mathbf{Entt\text{-}jur}^{T})\\
+\mathbf{ie\text{-}tcsh}&:=\mathbf{ie}\land\neg\left[(\mathbf{Owner\text{-}elsewhere}^{T}\times\mathbf{1}_N)>0\right]\land\neg\left[\left((\mathbf{R}^{7.4}<1)^{T}\times\mathbf{1}_N\right)>0\right]
+\end{aligned}
+$$
+
+Only JV Groups are distinguished within a jurisdiction.
 
 A Tested Jurisdiction is a jurisdiction, or a JV Group within it:
 
 $$
 \begin{aligned}
-\mathbf{in\text{-}scope}_{\mathrm{TCSH}}&:=(\mathbf{ce}\lor\mathbf{jvmember})\land\neg\mathbf{ie}\land\neg\mathbf{stateless}\\
+\mathbf{in\text{-}scope}_{\mathrm{TCSH}}&:=(\mathbf{ce}\lor\mathbf{jvmember})\land(\neg\mathbf{ie}\lor\mathbf{ie\text{-}tcsh})\land\neg\mathbf{stateless}\\
 \mathbf{tcsh\text{-}key}&:=\bigl(\mathbf{jur\text{-}code},\operatorname{id}(\mathbf{jv\text{-}id})\bigr)\\
 \mathbf{G}_{\mathrm{TCSH}}&:=\operatorname{part}(\mathbf{tcsh\text{-}key};\mathbf{in\text{-}scope}_{\mathrm{TCSH}})^{T}
 \end{aligned}
@@ -56,11 +67,11 @@ $\operatorname{first}$ takes, for each Entity, the first of its arguments that i
 
 **Full Calculation Groups**
 
-A Full Calculation Group is identified by its key: its jurisdiction, its top Entity, and whether its Entities are Investment Entities. The top Entity is the top-level MOPE, otherwise the top-level JV, otherwise `main` for the main MNE Group; an Entity in both a Minority-Owned Subgroup and a JV Group follows the Minority-Owned Subgroup. A Stateless Entity has jurisdiction `none` and is its own top Entity, so it forms a group of its own.
+An Entity under an applied Transitional CbCR Safe Harbour is left out of the calculation: it belongs to no Full Calculation Group and has no Top-up Tax. A Full Calculation Group is identified by its key: its jurisdiction, its top Entity, and whether its Entities are Investment Entities. The top Entity is the top-level MOPE, otherwise the top-level JV, otherwise `main` for the main MNE Group; an Entity in both a Minority-Owned Subgroup and a JV Group follows the Minority-Owned Subgroup. A Stateless Entity has jurisdiction `none` and is its own top Entity, so it forms a group of its own.
 
 $$
 \begin{aligned}
-\mathbf{in\text{-}scope}&:=\mathbf{ce}\lor\mathbf{jvmember}\\
+\mathbf{in\text{-}scope}&:=(\mathbf{ce}\lor\mathbf{jvmember})\land\neg\mathbf{tcsh\text{-}entt}\\
 \mathbf{group\text{-}key}&:=\bigl(\mathbf{jur\text{-}code},\operatorname{id}(\mathbf{group\text{-}id}),\mathbf{ie}\bigr)\\
 \mathbf{Entt\text{-}group}&:=\operatorname{part}(\mathbf{group\text{-}key};\mathbf{in\text{-}scope})
 \end{aligned}
