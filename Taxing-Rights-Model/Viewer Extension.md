@@ -217,6 +217,34 @@ $$
 
 $\mathbf{Payable}^{c\ast}(\mathbf{s})$ is $\mathbf{Payable}^{\ast}$ evaluated with $\mathbf{E}^{c}$ and with the mask $\mathbf{A}$ of $\mathbf{Tt\text{-}view}(\mathbf{s})$. The [fixed point](<Location.md#fixed-point>) is taken with $\mathbf{required}^{\ast}$ in place of $\mathbf{required}$, and gives the $\mathbf{Entt\text{-}jur}$ used above. Unlike $\mathbf{Payable}^{c}$, $\mathbf{Payable}^{c\ast}$ depends on the location state through the mask and is evaluated in each step.
 
+# Periods
+
+Everything above is for one [effective period](<Ownership Interest.md#effective-periods>). Where a direct Ownership or Controlling Interest changes within the Fiscal Year, the year is split, and one more index is written in front: $[\text{period},\text{viewer},\text{payer},\text{ltce}]$.
+
+| Input | By period |
+| --- | --- |
+| Ownership and control, and what follows from them ($\mathbf{X}$, $\mathbf{Y}$, $\boldsymbol{\alpha}$, $\mathbf{Candidate}$) | Yes |
+| $\mathbf{Tt\text{-}view}$ | Yes: the Top-up Tax of the period, as the viewer computes it |
+| $\mathbf{Entt\text{-}jur}$ | No: an Entity that changes its location during the Fiscal Year is located where it was at the beginning of the year (Article 10.3.6) |
+| Legislation ($\mathbf{qiir}$) and the UTPR percentage | No |
+
+Each period is evaluated by itself, from the mask to the ratio: $\mathbf{A}_{\text{period}}$, $\mathbf{Payable}^{\ast}_{\text{period}}$, $\boldsymbol{\rho}[\text{period},\ldots]$, $\mathbf{Net\text{-}iir}^{\ast}_{\text{period}}$ and $\boldsymbol{\Delta}_{\text{period}}$ are the expressions above with that period's $\mathbf{Y}$ and $\mathbf{Tt\text{-}view}$. The year is the sum of the period's Top-up Tax times the period's allocation:
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf{Iir\text{-}topup\text{-}taxes}&:=\sum_{\text{period}}\left(\mathbf{Net\text{-}iir}^{\ast}_{\text{period}}\times\operatorname{diag}(\boldsymbol{\alpha}_{\text{period}})^{\dagger}\right)\odot\mathbf{Tt\text{-}own}_{\text{period}}\\
+\mathbf{total\text{-}view}&:=\sum_{\text{period}}\mathbf{Utpr\text{-}topup\text{-}view}_{\text{period}}\times\mathbf{1}_N
+\end{aligned}
+}
+$$
+
+- The periods do not interact. Displacement, offset and the UTPR in a period read only that period's ownership and amounts, so a Parent Entity whose jurisdiction sees no Top-up Tax in one period drops out for that period alone.
+- The two axes move different things. The period moves the structure, $\mathbf{Y}$ and the absorbing set $\mathcal{S}$; the viewer moves the amounts, $\boldsymbol{\rho}$. The layer $\widehat{\mathbf{G}}$ is the same expression at every point of $[\text{period},t]$.
+- The result of the year is an amount, payer by low-taxed Entity. The ratios stay with their periods: the year has no single Top-up Tax to which one ratio would apply.
+- $\mathbf{Y}$ of the next period follows from [Period Changes](<Ownership Interest.md#period-changes>). The step between periods and the cut at the absorbing Parent Entities are both small corrections of one solved graph.
+- [Location](#location) is evaluated once, with the first period: it gives the location at the beginning of the year.
+
 # Examples
 
 **QDMTT.** A jurisdiction outside the QDMTT Safe Harbour charges a QDMTT of 80 on an Entity. Korea computes a Top-up Tax of 100 before the QDMTT and Germany 80, so $\mathbf{Tt\text{-}view}$ is 20 for Korea and 0 for Germany.
