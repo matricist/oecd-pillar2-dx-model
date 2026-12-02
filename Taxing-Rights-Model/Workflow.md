@@ -47,6 +47,7 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 2. [Location of Flow-through Entities](<Location.md#fixed-point>): repeat 3.3 to 3.5 until the location state no longer changes
 3. [Taxing Rights](<Taxing Rights.md>)
 4. [IIR](IIR.md)
+5. [Viewer Extension](<Viewer Extension.md>): where jurisdictions compute different Top-up Tax
 
 ## 5. Applying UTPR
 

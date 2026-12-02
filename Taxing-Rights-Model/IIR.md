@@ -62,7 +62,7 @@ $$
 \mathbf{Iir\text{-}offset}:=\mathbf{Gross\text{-}iir}-\mathbf{Net\text{-}iir}.
 $$
 
-*Design note:* This model assumes every jurisdiction computes the same Top-up Tax for each Entity. Where jurisdictions compute different amounts, see the Viewer Extension.
+*Design note:* This model assumes every jurisdiction computes the same Top-up Tax for each Entity. Where jurisdictions compute different amounts, see the [Viewer Extension](<Viewer Extension.md>).
 
 #### Iterative Reading
 
