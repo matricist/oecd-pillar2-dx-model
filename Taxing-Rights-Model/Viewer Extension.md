@@ -130,10 +130,6 @@ The result is two-dimensional, payer by low-taxed Entity. The other pages, read 
 
 In the first row the layers $t\le0.6$ let B absorb and give A nothing, and the layers $t>0.6$ open the path and give A 50%; their weights are 0.6 and 0.4.
 
-# Reduction to the Base Model
-
-If every row of $\mathbf{Tt\text{-}view}$ equals $\mathbf{tt\text{-}entt}^{T}$, then $\mathbf{Gap\text{-}view}=\mathbf{0}$, $\mathbf{A}$ is all `True` and $\mathbf{Payable}^{\ast}=\mathbf{Payable}$. Every $\boldsymbol{\rho}$ on the support of $\mathbf{Q}$ is 1, every layer is $h(\mathbf{X};\mathbf{Q})$, and the integral is $g(\mathbf{H})$. Every viewer's page is the same, $\mathbf{Net\text{-}iir}$ is that of [IIR](IIR.md), and $\mathbf{Tt\text{-}own}=\mathbf{1}_N\mathbf{tt\text{-}entt}^{T}$ gives the same allocation.
-
 # Open
 
 - **Inclusion Ratio.** The Inclusion Ratio is read from $\mathbf{X}$ for every viewer. With non-proportional interests it can differ by viewer and becomes $[\text{viewer},\text{payer},\text{ltce}]$ itself; $\boldsymbol{\rho}$ then compares the amounts including it.
