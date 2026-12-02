@@ -87,7 +87,7 @@ This is work in progress.
 - **Return:** on the example group the model produces a complete return: every Output equation holds and the XML is accepted by two XSD validators. All 493 value fields are linked, and the [Link Map](GIR-Model/Link/Map.md) gives the source of each. Most elections and prior-year detail are reported from the input without their effect on the calculation ([Open](GIR-Model/Link/Model.md#open)).
 - **Compared:** the model reproduces the 19 examples the OECD has published for these rules that were compared, in the illustrative examples to Chapter 2 and in the Commentary; [Published Examples](<Taxing-Rights-Model/Published Examples.md>) lists them.
 - **Checked:** [verify.py](Taxing-Rights-Model/verify.py) builds random groups, with JV Groups, Excluded Entities, Investment Entities and circular holdings, and checks identities of ownership, IIR payability, the IIR offset and the UTPR that must hold for every group; none has failed. On random documents over the whole schema, "every Output equation holds" and "the XSD validators accept" have always coincided.
-- **Not modelled:** the De Minimis Exclusion, the Simplified ETR Safe Harbour, the Side-by-Side Safe Harbour, and the combination of the periods of a Fiscal Year in which ownership or control changes. Each document ends with what it does not cover.
+- **Not modelled:** the De Minimis Exclusion, the Simplified ETR Safe Harbour, and the Side-by-Side Safe Harbour. Each document ends with what it does not cover.
 
 ## License
 

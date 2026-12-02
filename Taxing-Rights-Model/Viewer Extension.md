@@ -219,7 +219,7 @@ $\mathbf{Payable}^{c\ast}(\mathbf{s})$ is $\mathbf{Payable}^{\ast}$ evaluated wi
 
 # Periods
 
-Everything above is for one [effective period](<Ownership Interest.md#effective-periods>). Where a direct Ownership or Controlling Interest changes within the Fiscal Year, the year is split, and one more index is written in front: $[\text{period},\text{viewer},\text{payer},\text{ltce}]$.
+Everything above, and every other document of the Taxing Rights Model, is for one period: a part of the Fiscal Year during which no direct Ownership or Controlling Interest changes. Where one changes, the year is split at the change date, and one more index is written in front: $[\text{period},\text{viewer},\text{payer},\text{ltce}]$.
 
 | Input | By period |
 | --- | --- |
@@ -254,8 +254,21 @@ $$
 - $\boldsymbol{\rho}$ has no period index. $\mathbf{W}$ multiplies its numerator and its denominator alike, so the offset ratio of the year holds in every period, and so does the mask wherever the period has a part of the Top-up Tax.
 - The two axes move different things. The period moves the structure, $\mathbf{Y}$ and the absorbing set $\mathcal{S}$; the viewer moves the amounts, $\boldsymbol{\rho}$. The layer $\widehat{\mathbf{G}}$ is the same expression at every point of $[\text{period},t]$.
 - The result is two-dimensional again, payer by low-taxed Entity, and stays a ratio. $\boldsymbol{\Delta}_{\text{year}}$ corrects the base ratio of the year, $\sum_{\text{period}}\mathbf{Net\text{-}iir}_{\text{period}}\times\operatorname{diag}(\boldsymbol{\alpha}_{\text{period}})^{\dagger}\times\operatorname{diag}(\mathbf{W}_{\text{period},:})$.
-- $\mathbf{Y}$ of the next period follows from [Period Changes](<Ownership Interest.md#period-changes>). The step between periods and the cut at the absorbing Parent Entities are both small corrections of one solved graph.
 - [Location](#location) is evaluated once, with the first period: it gives the location at the beginning of the year.
+
+## Period Changes
+
+Between two periods usually only a few direct interests change. Let $\mathcal{K}$ be the Entities whose column of $\mathbf{X}_0$ changes, and $\mathbf{D}:=(\mathbf{X}_0'-\mathbf{X}_0)_{:,\mathcal{K}}$ the change. By the Sherman–Morrison–Woodbury identity, the next period's $\mathbf{L}'=(\mathbf{I}_N-\mathbf{X}_0')^{-1}$ is a rank-$|\mathcal{K}|$ update of $\mathbf{L}$:
+
+$$
+\boxed{
+\mathbf{L}'=\mathbf{L}+\mathbf{L}\mathbf{D}\left(\mathbf{I}_{|\mathcal{K}|}-\mathbf{L}_{\mathcal{K},:}\mathbf{D}\right)^{-1}\mathbf{L}_{\mathcal{K},:}
+}
+$$
+
+The $|\mathcal{K}|\times|\mathcal{K}|$ matrix is invertible exactly when $\mathbf{X}_0'$ passes the [validation](<Ownership Interest.md#validation>). The [Direct Method](<Ownership Interest.md#direct-method>) then gives $\mathbf{Y}'$ from $\mathbf{L}'$.
+
+The step between periods and the cut at the absorbing Parent Entities are both small corrections of one solved graph.
 
 # Examples
 

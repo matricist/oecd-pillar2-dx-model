@@ -1,6 +1,6 @@
 # Inputs
 
-All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the same [effective period](<Ownership Interest.md#effective-periods>).
+All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the same [period](<Viewer Extension.md#periods>).
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |

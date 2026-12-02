@@ -400,7 +400,7 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 # Open
 
 - **Effects that are reported but not calculated.** The elections, the de minimis exclusion, and the simplified calculation for non-material Entities change the calculation, and the Taxing Rights Model does not apply them. The return is consistent only if the amounts of the Input already reflect them.
-- **Changes during the year.** `OwnershipChange` is passed through from the `change` table; the Link applies the Taxing Rights Model to the structure at the end of the year only, as one [effective period](<../../Taxing-Rights-Model/Ownership Interest.md#effective-periods>).
+- **Changes during the year.** `OwnershipChange` is passed through from the `change` table; the Link applies the Taxing Rights Model to the structure at the end of the year only, as one [period](<../../Taxing-Rights-Model/Viewer Extension.md#periods>).
 - **Recalculations.** The `recalc` rows are inputs: prior Fiscal Years are not recalculated here.
 - **Deferred tax.** The Total Deferred Tax Adjustment Amount is taken as expense plus adjustments plus both recasts. The recapture accounts and the transition balances are passed through, not rolled forward from earlier years.
 - **Adjusted Covered Taxes of a group.** Reported after Excess Negative Tax Expense, so that the items add up to the total.

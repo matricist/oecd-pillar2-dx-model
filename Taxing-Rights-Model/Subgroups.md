@@ -2,7 +2,7 @@ JV Groups (Article 6.4) and Minority-Owned Subgroups (Article 5.6) are both sets
 
 # Inputs
 
-All inputs are for the same $N$ Entities and the same [effective period](<Ownership Interest.md#effective-periods>).
+All inputs are for the same $N$ Entities and the same [period](<Viewer Extension.md#periods>).
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
