@@ -104,19 +104,29 @@ $$
 1-\max_{\text{absorbing payers below it on the path}}\boldsymbol{\rho}.
 $$
 
-The maximum is not linear. It is taken apart by layers. For a threshold $t\in(0,1]$, let the Parent Entities with $\boldsymbol{\rho}\ge t$ absorb fully and the others not at all. That is a base model, and a path is left open in it exactly when its maximum is below $t$:
+The maximum is not linear. It is taken apart by layers. For a threshold $t\in(0,1]$, let the Parent Entities with $\boldsymbol{\rho}\ge t$ absorb fully and the others not at all. That is a base model, and a path is left open in it exactly when its maximum is below $t$. With $\mathbf{Q}^{\ast}:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Payable}^{\ast}$, the absorbing Parent Entities of a low-taxed Entity at threshold $t$ are
+
+$$
+\mathcal{S}:=\left\{\text{payer}:\ (\mathbf{Q}^{\ast})_{\text{payer},\text{ltce}}\land\boldsymbol{\rho}[\text{viewer},\text{payer},\text{ltce}]\ge t\right\}
+$$
+
+and column $\text{ltce}$ of the layer is
 
 $$
 \boxed{
 \begin{aligned}
-\mathbf{Q}^{\ast}&:=\operatorname{diag}(\mathbf{qiir})\times\mathbf{Payable}^{\ast}\\
-\mathbf{G}^{(\text{viewer})}(t)&:=g\Bigl(h\bigl(\mathbf{X};\ \mathbf{Q}^{\ast}\odot(\boldsymbol{\rho}[\text{viewer},:,:]\ge t)\bigr)\Bigr)\odot\mathbf{Payable}^{\ast}\\
+\widehat{\mathbf{G}}&:=g(\mathbf{Y})-\mathbf{Y}_{:,\mathcal{S}}\;g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\;g(\mathbf{Y})_{\mathcal{S},:}\\
+\mathbf{G}^{(\text{viewer})}(t)_{:,\text{ltce}}&:=\left(\operatorname{diag}(\widehat{\mathbf{G}})^{-1}\times\widehat{\mathbf{G}}\right)_{:,\text{ltce}}\odot(\mathbf{Payable}^{\ast})_{:,\text{ltce}}\\
 \mathbf{Net\text{-}iir}^{(\text{viewer})}&:=\int_0^1\mathbf{G}^{(\text{viewer})}(t)\,dt
 \end{aligned}
 }
 $$
 
-$h$ and $g$ are unchanged, and integrating over $t$ gives $1-\max$ on every path. The extended IIR is a weighted average of base models.
+- $\mathbf{Y}_{:,\mathcal{S}}\,g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,g(\mathbf{Y})_{\mathcal{S},:}$ is the interest that passes through an absorbing Parent Entity. $g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}$ takes out what the absorbing Parent Entities hold in one another, so that each path is counted once, at the last of them.
+- $\operatorname{diag}(\widehat{\mathbf{G}})^{-1}$ takes out what an Entity holds in itself through an absorbing Parent Entity. Cutting removes that holding, and it grosses up the Entity's other interests as treasury shares do.
+- The expression is $g\bigl(h(\mathbf{X};\cdot)\bigr)$ of the [correction form](<Ownership Interest.md#correction-form>), written as one expression for every row. It holds with circular holdings, treasury shares, absorbing Parent Entities that hold one another, and a Parent Entity that absorbs for itself. $\mathbf{Y}$ is computed once; each layer solves only the $|\mathcal{S}|\times|\mathcal{S}|$ matrix.
+
+Integrating over $t$ gives $1-\max$ on every path. The extended IIR is a weighted average of base models.
 
 ## Delta
 
@@ -229,4 +239,4 @@ In the first row the layers $t\le0.6$ let B absorb and give A nothing, and the l
 
 # Not Covered
 
-- **Non-proportional interests.** The Inclusion Ratio is read from one $\mathbf{X}$ for every viewer. With proportional interests it does not depend on the income a viewer computes. With non-proportional interests it does, and $\mathbf{X}$ itself would differ by viewer. Then the amount a lower Parent Entity charges no longer corresponds to a share of a path in the upper viewer's graph, and the layers above do not apply.
+- **Non-proportional interests.** The Inclusion Ratio is read from one $\mathbf{X}$ for every viewer. Viewers that read the Ownership Interests themselves differently are a different disagreement and are not modelled.
