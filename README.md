@@ -17,20 +17,6 @@ Direct ownership $\mathbf{X}_0$ becomes direct and indirect ownership $\mathbf{Y
 | [Example](Taxing-Rights-Model/Example.md) | One group of 25 Entities followed through every step. |
 | [GIR Model](GIR-Model/Link/Model.md) | The GloBE Information Return: the [schema as equations](GIR-Model/Output/Model.md), the [input](GIR-Model/Input/Model.md), and the link that carries the results into the return. |
 
-## Scope
-
-- **Input:** Entities, direct ownership and control, jurisdictions, and the GloBE Income, Adjusted Covered Taxes and Substance-based Income Exclusion of each Entity. The adjustments of Chapters 3 and 4 of the Model Rules are not derived.
-- **Rules:** the OECD Model Rules and Commentary, not the legislation of any one jurisdiction.
-- **Not modelled:** the De Minimis Exclusion, the Simplified ETR Safe Harbour, and the Side-by-Side Safe Harbour. Each document ends with what it does not cover.
-
-## Checked
-
-- **Published examples.** The model reproduces the 19 examples of the OECD that were compared: [Published Examples](<Taxing-Rights-Model/Published Examples.md>).
-- **Random groups.** [verify.py](Taxing-Rights-Model/verify.py) checks identities that must hold for every group; none has failed.
-- **Return.** On the example group every equation of the schema holds and the XML is accepted by two XSD validators.
-
-This is work in progress.
-
 ## Related
 
 [Pillar Two Portal](https://www.pillartwoportal.com): a wiki of the GloBE rules in the order they apply, with sources, jurisdiction facts, the GIR as a form, and calculators that follow this model.
