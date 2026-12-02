@@ -1,97 +1,40 @@
 # OECD Pillar Two DX Model
 
-A formal model of how the OECD Pillar Two (GloBE) rules allocate taxing rights: who is charged how much Top-up Tax, under which rule, in which jurisdiction. A second model carries the result into the GloBE Information Return (GIR). Both are written in one language: vectors, matrices, and the equations they satisfy.
-
-## Why
-
-- **Traceable.** Every classification and every amount is a formula of its inputs, so a result can be followed back to the rule that produced it.
-- **Checkable.** A rule written as an equation can be evaluated on an example, tested on edge cases, and compared with another rule for consistency.
-- **Small input.** Entities, direct ownership and control, Entity-level amounts, and elections are entered once. Everything else, including most of the return, is derived.
-
-## Scope
-
-This is a model of **taxing rights**: given the amounts of each Entity, who is charged how much Top-up Tax, under which rule, in which jurisdiction.
-
-- **Modelled:** direct and indirect ownership and control, JV Groups and Minority-Owned Subgroups, the location of Flow-through Entities, calculation groups, the Effective Tax Rate and Top-up Tax of each group and Entity, Parent Entities, IIR payability and allocation, the UTPR Top-up Tax and its allocation to jurisdictions, and the GloBE Information Return.
-- **Entered as input:** the GloBE Income or Loss, Adjusted Covered Taxes and Substance-based Income Exclusion of each Entity. The adjustments of Chapters 3 and 4 of the Model Rules that lead to them are reported item by item in the return, and are not derived here.
-- **Rules:** the OECD Model Rules and Commentary. Differences in the legislation of a jurisdiction are not modelled beyond what each jurisdiction has implemented.
-
-## How It Works
-
-```mermaid
-flowchart LR
-    I["Input<br/>Entities, ownership, control,<br/>amounts, elections"]
-    C["Taxing Rights Model<br/>classification, groups,<br/>taxing rights, Top-up Tax"]
-    L["Link<br/>select, expand, aggregate"]
-    O["Output<br/>the GIR schema as<br/>vectors and equations"]
-    X["GIR XML"]
-    I --> C
-    I --> L
-    C --> L
-    L --> O
-    O --> X
-```
-
-1. **[Input](GIR-Model/Input/Model.md)** holds only what cannot be derived: an Entity list, the direct Ownership Interest matrix $\mathbf{X}_0$, the direct Controlling Interest matrix $\mathbf{C}_0$, jurisdictions, a few classification vectors, and the amounts, items, and tables of the return.
-2. **[Taxing Rights Model](Taxing-Rights-Model/Workflow.md)** turns the input into results by matrix algebra: indirect ownership, JV Groups, Minority-Owned Subgroups, calculation groups, Top-up Tax, Parent Entities, IIR payability, and the allocation of Top-up Tax under the IIR and the UTPR.
-3. **[Link](GIR-Model/Link/Model.md)** defines each atom of the return as a selection, expansion, or aggregation of inputs and results. It calculates nothing itself.
-4. **[Output](GIR-Model/Output/Model.md)** is the GIR XSD rewritten as 84 relations, their vectors, and 782 equations. A document is schema-valid exactly when every equation holds.
-
-Three lines give the flavour.
-
-Direct ownership becomes direct and indirect ownership, with circular ownership and treasury shares resolved:
+A formal model of how the OECD Pillar Two (GloBE) rules allocate taxing rights: who is charged how much Top-up Tax, under which rule, in which jurisdiction. It is written as vectors, matrices, and the equations they satisfy, so every result can be traced to its rule and checked.
 
 $$
 \mathbf{L}:=(\mathbf{I}-\mathbf{X}_0)^{-1},\qquad
 \mathbf{Y}:=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I})
 $$
 
-A JV candidate is an equity-method Entity in which the UPEs hold at least 50%:
+Direct ownership $\mathbf{X}_0$ becomes direct and indirect ownership $\mathbf{Y}$, with circular holdings and treasury shares resolved. The rest of the model is built the same way.
 
-$$
-\mathbf{jvc}:=\mathbf{eqt}\land(\mathbf{Y}^{T}\times\mathbf{group\text{-}upe}\ge0.5)\land\neg\mathbf{jv\text{-}excluded}
-$$
+## Contents
 
-The schema rule "a UPE is reported either as an Excluded UPE or as another UPE" is one equation over the UPE rows:
-
-$$
-\boldsymbol{\pi}_{\text{ExcludedUPE}}+\boldsymbol{\pi}_{\text{OtherUPE}}=\mathbf{1}
-$$
-
-## Start Here
-
-- **[Example](Taxing-Rights-Model/Example.md)**: one 25-Entity group under a US UPE that exercises every classification, with its matrices, groups, IIR payability, and the Top-up Tax allocated under the IIR and the UTPR worked out.
-- **[Workflow](Taxing-Rights-Model/Workflow.md)**: the Taxing Rights Model documents in the order they apply.
-- **[Output equations](GIR-Model/Output/Equations.md)**: the return schema, relation by relation.
-
-## Repository
-
-| Path | Content |
+| | |
 | --- | --- |
-| `Taxing-Rights-Model/` | The allocation of taxing rights as matrix algebra, one document per step |
-| `GIR-Model/Input/` | The normalized input atoms |
-| `GIR-Model/Link/` | The link from input and results to the return, with scripts that check it against the XSD |
-| `GIR-Model/Output/` | The return schema as vectors and equations, generated by `generate.py` |
-| `GIR-Model/globe-xsd/` | The OECD GIR XSD |
-| `GIR-Model/xml schema.pdf`, `.txt` | The OECD GIR XML Schema user guide |
+| [Taxing Rights Model](Taxing-Rights-Model/Workflow.md) | Ownership, JV Groups and Minority-Owned Subgroups, calculation groups, Top-up Tax, Parent Entities, and the allocation of Top-up Tax under the IIR and the UTPR. One document per step. |
+| [Example](Taxing-Rights-Model/Example.md) | One group of 25 Entities followed through every step. |
+| [GIR Model](GIR-Model/Link/Model.md) | The GloBE Information Return: the [schema as equations](GIR-Model/Output/Model.md), the [input](GIR-Model/Input/Model.md), and the link that carries the results into the return. |
 
-## Related
+## Scope
 
-- **[Pillar Two Portal](https://www.pillartwoportal.com)**: a wiki of the GloBE rules in the order they apply, with sources, [jurisdiction facts and filing deadlines](https://www.pillartwoportal.com/wiki/jurisdictions), the [GIR as a form](https://www.pillartwoportal.com/wiki/gir-form) with its [codes](https://www.pillartwoportal.com/wiki/gir-codes), and calculators that follow this model.
+- **Input:** Entities, direct ownership and control, jurisdictions, and the GloBE Income, Adjusted Covered Taxes and Substance-based Income Exclusion of each Entity. The adjustments of Chapters 3 and 4 of the Model Rules are not derived.
+- **Rules:** the OECD Model Rules and Commentary, not the legislation of any one jurisdiction.
+- **Not modelled:** the De Minimis Exclusion, the Simplified ETR Safe Harbour, and the Side-by-Side Safe Harbour. Each document ends with what it does not cover.
 
-## Status
+## Checked
+
+- **Published examples.** The model reproduces the 19 examples of the OECD that were compared: [Published Examples](<Taxing-Rights-Model/Published Examples.md>).
+- **Random groups.** [verify.py](Taxing-Rights-Model/verify.py) checks identities that must hold for every group; none has failed.
+- **Return.** On the example group every equation of the schema holds and the XML is accepted by two XSD validators.
 
 This is work in progress.
 
-- **Settled:** Ownership Interest, Controlling Interest, JV, MOSG, Group, Transitional CbCR Safe Harbour, Top-up Tax Calculation, Taxing Rights, IIR, UTPR, and the Output model of the whole schema.
-- **Return:** on the example group the model produces a complete return: every Output equation holds and the XML is accepted by two XSD validators. All 493 value fields are linked, and the [Link Map](GIR-Model/Link/Map.md) gives the source of each. Most elections and prior-year detail are reported from the input without their effect on the calculation ([Open](GIR-Model/Link/Model.md#open)).
-- **Compared:** the model reproduces the 19 examples the OECD has published for these rules that were compared, in the illustrative examples to Chapter 2 and in the Commentary; [Published Examples](<Taxing-Rights-Model/Published Examples.md>) lists them.
-- **Checked:** [verify.py](Taxing-Rights-Model/verify.py) builds random groups, with JV Groups, Excluded Entities, Investment Entities and circular holdings, and checks identities of ownership, IIR payability, the IIR offset and the UTPR that must hold for every group; none has failed. On random documents over the whole schema, "every Output equation holds" and "the XSD validators accept" have always coincided.
-- **Not modelled:** the De Minimis Exclusion, the Simplified ETR Safe Harbour, and the Side-by-Side Safe Harbour. Each document ends with what it does not cover.
+## Related
+
+[Pillar Two Portal](https://www.pillartwoportal.com): a wiki of the GloBE rules in the order they apply, with sources, jurisdiction facts, the GIR as a form, and calculators that follow this model.
 
 ## License
 
-Original documentation and model specifications in this repository are licensed
-under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE),
-unless otherwise noted. Attribution is required, and commercial use requires
-separate permission from the copyright holder.
+[CC BY-NC 4.0](LICENSE), unless otherwise noted. Attribution is required, and commercial use requires separate permission from the copyright holder.
