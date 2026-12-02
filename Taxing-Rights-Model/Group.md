@@ -1,6 +1,6 @@
 # Inputs
 
-All inputs are for the same $N$ Entities and the same [period](<Viewer Extension.md#periods>).
+All inputs are for the same $N$ Entities and the same Fiscal Year.
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |

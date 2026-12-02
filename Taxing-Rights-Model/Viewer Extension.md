@@ -217,59 +217,6 @@ $$
 
 $\mathbf{Payable}^{c\ast}(\mathbf{s})$ is $\mathbf{Payable}^{\ast}$ evaluated with $\mathbf{E}^{c}$ and with the mask $\mathbf{A}$ of $\mathbf{Tt\text{-}view}(\mathbf{s})$. The [fixed point](<Location.md#fixed-point>) is taken with $\mathbf{required}^{\ast}$ in place of $\mathbf{required}$, and gives the $\mathbf{Entt\text{-}jur}$ used above. Unlike $\mathbf{Payable}^{c}$, $\mathbf{Payable}^{c\ast}$ depends on the location state through the mask and is evaluated in each step.
 
-# Periods
-
-Everything above, and every other document of the Taxing Rights Model, is for one period: a part of the Fiscal Year during which no direct Ownership or Controlling Interest changes. Where one changes, the year is split at the change date, and one more index is written in front: $[\text{period},\text{viewer},\text{payer},\text{ltce}]$.
-
-| Input | By period |
-| --- | --- |
-| Ownership and control, and what follows from them ($\mathbf{X}$, $\mathbf{Y}$, $\boldsymbol{\alpha}$, $\mathbf{Candidate}$) | Yes |
-| $\mathbf{W}\in\mathbb{R}_{\ge0}^{P\times N}$, $\mathbf{1}_P^{T}\times\mathbf{W}=\mathbf{1}_N^{T}$ | The allocation key: $(\mathbf{W})_{\text{period},\text{ltce}}$ is the part of the Entity's Top-up Tax of the year that belongs to the period |
-| $\mathbf{Tt\text{-}view}$ | No: the Top-up Tax of the year, as the viewer computes it |
-| $\mathbf{Entt\text{-}jur}$ | No: an Entity that changes its location during the Fiscal Year is located where it was at the beginning of the year (Article 10.3.6) |
-| Legislation ($\mathbf{qiir}$) and the UTPR percentage | No |
-
-The Top-up Tax is calculated for the year and allocated to the periods on a reasonable basis. The basis is a parameter, $\mathbf{W}$, the same for every viewer:
-
-$$
-\boxed{
-\mathbf{Tt\text{-}view}_{\text{period}}:=\mathbf{Tt\text{-}view}\times\operatorname{diag}\bigl(\mathbf{W}_{\text{period},:}\bigr)
-}
-$$
-
-Each period is evaluated by itself, from the mask to the ratio: $\mathbf{A}_{\text{period}}$, $\mathbf{Payable}^{\ast}_{\text{period}}$, $\mathbf{Net\text{-}iir}^{\ast}_{\text{period}}$ and $\boldsymbol{\Delta}_{\text{period}}$ are the expressions above with that period's $\mathbf{Y}$ and $\mathbf{Tt\text{-}view}_{\text{period}}$. The year is the sum of the period's Top-up Tax times the period's allocation, and $\mathbf{W}$ makes it a ratio of the year's amount again:
-
-$$
-\boxed{
-\begin{aligned}
-\mathbf{Net\text{-}iir}^{\ast}_{\text{year}}&:=\sum_{\text{period}}\mathbf{Net\text{-}iir}^{\ast}_{\text{period}}\times\operatorname{diag}(\boldsymbol{\alpha}_{\text{period}})^{\dagger}\times\operatorname{diag}\bigl(\mathbf{W}_{\text{period},:}\bigr)\\
-\boldsymbol{\Delta}_{\text{year}}&:=\sum_{\text{period}}\boldsymbol{\Delta}_{\text{period}}\times\operatorname{diag}(\boldsymbol{\alpha}_{\text{period}})^{\dagger}\times\operatorname{diag}\bigl(\mathbf{W}_{\text{period},:}\bigr)\\
-\mathbf{Iir\text{-}topup\text{-}taxes}&:=\mathbf{Net\text{-}iir}^{\ast}_{\text{year}}\odot\mathbf{Tt\text{-}own}\\
-\mathbf{total\text{-}view}&:=\sum_{\text{period}}\mathbf{Utpr\text{-}topup\text{-}view}_{\text{period}}\times\mathbf{1}_N
-\end{aligned}
-}
-$$
-
-- The periods do not interact. Displacement, offset and the UTPR in a period read only that period's ownership and amounts.
-- $\boldsymbol{\rho}$ has no period index. $\mathbf{W}$ multiplies its numerator and its denominator alike, so the offset ratio of the year holds in every period, and so does the mask wherever the period has a part of the Top-up Tax.
-- The two axes move different things. The period moves the structure, $\mathbf{Y}$ and the absorbing set $\mathcal{S}$; the viewer moves the amounts, $\boldsymbol{\rho}$. The layer $\widehat{\mathbf{G}}$ is the same expression at every point of $[\text{period},t]$.
-- The result is two-dimensional again, payer by low-taxed Entity, and stays a ratio. $\boldsymbol{\Delta}_{\text{year}}$ corrects the base ratio of the year, $\sum_{\text{period}}\mathbf{Net\text{-}iir}_{\text{period}}\times\operatorname{diag}(\boldsymbol{\alpha}_{\text{period}})^{\dagger}\times\operatorname{diag}(\mathbf{W}_{\text{period},:})$.
-- [Location](#location) is evaluated once, with the first period: it gives the location at the beginning of the year.
-
-## Period Changes
-
-Between two periods usually only a few direct interests change. Let $\mathcal{K}$ be the Entities whose column of $\mathbf{X}_0$ changes, and $\mathbf{D}:=(\mathbf{X}_0'-\mathbf{X}_0)_{:,\mathcal{K}}$ the change. By the Sherman–Morrison–Woodbury identity, the next period's $\mathbf{L}'=(\mathbf{I}_N-\mathbf{X}_0')^{-1}$ is a rank-$|\mathcal{K}|$ update of $\mathbf{L}$:
-
-$$
-\boxed{
-\mathbf{L}'=\mathbf{L}+\mathbf{L}\mathbf{D}\left(\mathbf{I}_{|\mathcal{K}|}-\mathbf{L}_{\mathcal{K},:}\mathbf{D}\right)^{-1}\mathbf{L}_{\mathcal{K},:}
-}
-$$
-
-The $|\mathcal{K}|\times|\mathcal{K}|$ matrix is invertible exactly when $\mathbf{X}_0'$ passes the [validation](<Ownership Interest.md#validation>). The [Direct Method](<Ownership Interest.md#direct-method>) then gives $\mathbf{Y}'$ from $\mathbf{L}'$.
-
-The step between periods and the cut at the absorbing Parent Entities are both small corrections of one solved graph.
-
 # Examples
 
 **QDMTT.** A jurisdiction outside the QDMTT Safe Harbour charges a QDMTT of 80 on an Entity. Korea computes a Top-up Tax of 100 before the QDMTT and Germany 80, so $\mathbf{Tt\text{-}view}$ is 20 for Korea and 0 for Germany.
