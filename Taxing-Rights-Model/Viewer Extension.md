@@ -45,13 +45,7 @@ $$
 
 $\mathbf{gross}$ is the viewer's judgment and $\mathbf{qdmtt}$ is another jurisdiction's fact. Without the Safe Harbour the two are computed under different laws, and what is left differs by viewer even where every viewer treats the tax as Qualified.
 
-Nothing below uses more than $\mathbf{Tt\text{-}view}$, so it may also be given directly, as amounts or as the ratio of each viewer's amount to the base amount for each jurisdiction, $\boldsymbol{\Phi}\in\mathbb{R}_{\ge0}^{M\times M}$:
-
-$$
-\mathbf{Tt\text{-}view}=\left(\boldsymbol{\Phi}\times\mathbf{Entt\text{-}jur}^{T}\right)\times\operatorname{diag}(\mathbf{tt\text{-}entt})
-$$
-
-The amounts hold the same information as $\boldsymbol{\Phi}$ with $\mathbf{tt\text{-}entt}$, and also cover a viewer that sees Top-up Tax where the base amount is zero and viewers that differ between the Entities of one jurisdiction.
+Nothing below uses more than $\mathbf{Tt\text{-}view}$, so it may also be given directly.
 
 Each Parent Entity is taxed under its own law only, so the viewer of every row is the jurisdiction of its Entity:
 
@@ -138,7 +132,8 @@ $$
 
 $\dagger$ is taken entry by entry, $(x)^{+}:=\max(x,0)$, and the weight is 0 where $\mathbf{Tt\text{-}own}$ is 0.
 
-- $\mathbf{Net\text{-}iir}^{\ast}$ is applied to the Parent Entity's own amount. Applied to the base amount instead, the ratio is $\mathbf{Net\text{-}iir}^{\ast}\odot\mathbf{Tt\text{-}own}\times\operatorname{diag}(\mathbf{tt\text{-}entt})^{\dagger}$.
+- $\mathbf{Net\text{-}iir}^{\ast}$ is a ratio of the Parent Entity's own amount, and $\mathbf{0}\le\mathbf{Net\text{-}iir}^{\ast}\le g(\mathbf{Y})\odot\mathbf{Payable}^{\ast}$: a Parent Entity never pays more than its share of what its own jurisdiction computes. There is no amount common to all viewers to measure against.
+- The amounts enter only as ratios. The weight is $1-\min(1,\ s_\ell/\mathbf{Tt\text{-}own})$, one less the lower amount as a share of the Parent Entity's own, and a lower amount at or above its own leaves it nothing.
 - $\boldsymbol{\Delta}^{\mathrm{disp}}$ is the change in who is payable. It is negative on the rows of the Parent Entities that drop out by $\mathbf{A}$ and positive on the rows of those they no longer displace or offset.
 - $\boldsymbol{\Delta}^{\mathrm{off}}$ is what lower Parent Entities release by charging less. $\mathbf{G}(s_{\ell+1})-\mathbf{G}(s_\ell)$ is the ratio opened when the Parent Entities charging exactly $s_\ell$ stop absorbing, and the weight is the part of the Parent Entity's own amount above $s_\ell$. Every term is non-negative.
 - A Parent Entity below which no one charges less than it does has $\boldsymbol{\Delta}^{\mathrm{off}}=0$: an offset does not exceed the share it reduces (Article 2.3.2).
