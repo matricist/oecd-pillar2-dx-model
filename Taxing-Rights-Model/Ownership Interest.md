@@ -58,25 +58,6 @@ where $k\ne i$ excludes self-ownership arising from treasury shares or circular 
 
 ## Direct Method
 
-$$
-\boxed{
-\begin{aligned}
-\mathbf{L}&:=(\mathbf{I}_N-\mathbf{X}_0)^{-1}\\
-\mathbf{Y}&=f(\mathbf{X}_0):=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
-\end{aligned}
-}
-$$
-
-Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
-
-With the diagonal set to one, the result is $\mathbf{L}$ with each row divided by its diagonal entry:
-
-$$
-\boxed{g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}}
-$$
-
-### Derivation
-
 The limit of the recurrence is the fixed point
 
 $$
@@ -86,12 +67,27 @@ $$
 Write $\mathbf{G}:=g(\mathbf{Y})$ and $\mathbf{D}:=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})$, so that $\mathbf{Y}=\mathbf{G}-\mathbf{D}$. The fixed point reads $\mathbf{G}-\mathbf{D}=\mathbf{G}\mathbf{X}_0$, that is,
 
 $$
-\mathbf{G}(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{D}\quad\Longrightarrow\quad\mathbf{G}=\mathbf{D}\mathbf{L}
+\mathbf{G}(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{D}
 $$
 
-$\mathbf{G}$ has a unit diagonal and $\mathbf{D}$ is diagonal, so $\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}$. Hence $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ and $\mathbf{Y}=\mathbf{G}-\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)$, the Direct Method.
+$\mathbf{I}_N-\mathbf{X}_0$ is invertible by the [validation](#validation). With
 
-$\operatorname{diag}(\mathbf{L})$ is invertible because $\mathbf{L}=\sum_{t\ge0}\mathbf{X}_0^t\ge\mathbf{I}_N$ entrywise, so every $(\mathbf{L})_{ii}\ge1$.
+$$
+\mathbf{L}:=(\mathbf{I}_N-\mathbf{X}_0)^{-1}=\sum_{t\ge0}\mathbf{X}_0^t,
+$$
+
+this gives $\mathbf{G}=\mathbf{D}\mathbf{L}$. Since $\mathbf{L}\ge\mathbf{I}_N$ entrywise, every $(\mathbf{L})_{ii}\ge1$ and $\operatorname{diag}(\mathbf{L})$ is invertible. $\mathbf{G}$ has a unit diagonal and $\mathbf{D}$ is diagonal, so comparing diagonals gives $1=(\mathbf{D})_{ii}(\mathbf{L})_{ii}$, that is, $\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}$. Hence
+
+$$
+\boxed{
+\begin{aligned}
+g(\mathbf{Y})&=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}\\
+\mathbf{Y}=f(\mathbf{X}_0)&:=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
+\end{aligned}
+}
+$$
+
+$g(\mathbf{Y})$ is $\mathbf{L}$ with each row divided by its diagonal entry. Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
 
 ### Interpretation
 
