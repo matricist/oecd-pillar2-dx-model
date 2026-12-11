@@ -64,7 +64,7 @@ $$
 \mathbf{Y}=g(\mathbf{Y})\,\mathbf{X}_0
 $$
 
-Write $\mathbf{G}:=g(\mathbf{Y})$ and $\mathbf{D}:=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})$, so that $\mathbf{Y}=\mathbf{G}-\mathbf{D}$. The fixed point reads $\mathbf{G}-\mathbf{D}=\mathbf{G}\mathbf{X}_0$, that is,
+Write $\mathbf{G}:=g(\mathbf{Y})$ and $\mathbf{D}:=\mathbf{G}-\mathbf{Y}$. $\mathbf{G}$ and $\mathbf{Y}$ differ only on the diagonal, so $\mathbf{D}=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})$ is diagonal: $(\mathbf{D})_{ii}=1-(\mathbf{Y})_{ii}$ is the share of Entity $i$ held outside $i$ itself. Substituting $\mathbf{Y}=\mathbf{G}-\mathbf{D}$ leaves $\mathbf{G}$ as the only full unknown. The fixed point reads $\mathbf{G}-\mathbf{D}=\mathbf{G}\mathbf{X}_0$, that is,
 
 $$
 \mathbf{G}(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{D}
