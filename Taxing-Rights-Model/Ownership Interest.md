@@ -64,10 +64,18 @@ $$
 \mathbf{Y}=g(\mathbf{Y})\,\mathbf{X}_0
 $$
 
-Write $\mathbf{G}:=g(\mathbf{Y})$ and $\mathbf{D}:=\mathbf{G}-\mathbf{Y}$. $\mathbf{G}$ and $\mathbf{Y}$ differ only on the diagonal, so $\mathbf{D}=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})$ is diagonal: $(\mathbf{D})_{ii}=1-(\mathbf{Y})_{ii}$ is the share of Entity $i$ held outside $i$ itself. Substituting $\mathbf{Y}=\mathbf{G}-\mathbf{D}$ leaves $\mathbf{G}$ as the only full unknown. The fixed point reads $\mathbf{G}-\mathbf{D}=\mathbf{G}\mathbf{X}_0$, that is,
+By the definition of $g$, $\mathbf{Y}$ differs from $g(\mathbf{Y})$ only on the diagonal:
 
 $$
-\mathbf{G}(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{D}
+\mathbf{Y}=g(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)
+$$
+
+The diagonal entry $1-(\mathbf{Y})_{ii}$ is the share of Entity $i$ held outside $i$ itself. Substituting into the fixed point,
+
+$$
+g(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)=g(\mathbf{Y})\,\mathbf{X}_0
+\quad\Longrightarrow\quad
+g(\mathbf{Y})(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})
 $$
 
 $\mathbf{I}_N-\mathbf{X}_0$ is invertible by the [validation](#validation). With
@@ -76,7 +84,11 @@ $$
 \mathbf{L}:=(\mathbf{I}_N-\mathbf{X}_0)^{-1}=\sum_{t\ge0}\mathbf{X}_0^t,
 $$
 
-this gives $\mathbf{G}=\mathbf{D}\mathbf{L}$. Since $\mathbf{L}\ge\mathbf{I}_N$ entrywise, every $(\mathbf{L})_{ii}\ge1$ and $\operatorname{diag}(\mathbf{L})$ is invertible. $\mathbf{G}$ has a unit diagonal and $\mathbf{D}$ is diagonal, so comparing diagonals gives $1=(\mathbf{D})_{ii}(\mathbf{L})_{ii}$, that is, $\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}$. Hence
+$$
+g(\mathbf{Y})=\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)\mathbf{L}
+$$
+
+Since $\mathbf{L}\ge\mathbf{I}_N$ entrywise, every $(\mathbf{L})_{ii}\ge1$ and $\operatorname{diag}(\mathbf{L})$ is invertible. $g(\mathbf{Y})$ has a unit diagonal, so comparing diagonals gives $1=\bigl(1-(\mathbf{Y})_{ii}\bigr)(\mathbf{L})_{ii}$, that is, $\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}$. Hence
 
 $$
 \boxed{
