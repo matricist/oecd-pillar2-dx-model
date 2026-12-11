@@ -1,4 +1,4 @@
-The Effective Tax Rate and Top-up Tax of each Full Calculation Group (Articles 5.1 and 5.2), with Article 4.1.5, the Excess Negative Tax Expense and the QDMTT, and the allocation of the Top-up Tax to the Entities of the group. An Entity under an applied [Transitional CbCR Safe Harbour](<Transitional CbCR Safe Harbours Test.md#effect>) is in no group and has no Top-up Tax. Notation is that of [Workflow](<Workflow.md#notation>).
+The Effective Tax Rate and Top-up Tax of each Full Calculation Group (Articles 5.1 and 5.2), with Article 4.1.5, the Excess Negative Tax Expense and the QDMTT, and the allocation of the Top-up Tax to the Entities of the group. An Entity under an applied [Transitional CbCR Safe Harbour](<Transitional CbCR Safe Harbours Test.md#effect>) is in no group and has no Top-up Tax. Notation is that of [Notation](Notation.md).
 
 # Inputs
 

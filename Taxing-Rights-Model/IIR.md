@@ -1,4 +1,4 @@
-The share of the Top-up Tax of each low-taxed Entity that each payable Parent Entity pays (Articles 2.2 and 2.3): the Inclusion Ratio, read from ownership, and its reduction by what Parent Entities below bring into charge under a Qualified IIR. Notation is that of [Workflow](<Workflow.md#notation>).
+The share of the Top-up Tax of each low-taxed Entity that each payable Parent Entity pays (Articles 2.2 and 2.3): the Inclusion Ratio, read from ownership, and its reduction by what Parent Entities below bring into charge under a Qualified IIR. Notation is that of [Notation](Notation.md).
 
 # Inputs
 

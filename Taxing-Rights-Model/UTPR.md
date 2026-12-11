@@ -1,4 +1,4 @@
-The Top-up Tax that no Qualified IIR charges is left to the UTPR (Article 2.5) and allocated to the UTPR jurisdictions by Employees and Tangible Assets (Article 2.6). Notation is that of [Workflow](<Workflow.md#notation>).
+The Top-up Tax that no Qualified IIR charges is left to the UTPR (Article 2.5) and allocated to the UTPR jurisdictions by Employees and Tangible Assets (Article 2.6). Notation is that of [Notation](Notation.md).
 
 # Inputs
 

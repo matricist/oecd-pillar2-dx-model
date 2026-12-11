@@ -1,4 +1,4 @@
-Which Entities are Parent Entities, and which Parent Entity is payable under the IIR for which Entity (Article 2.1): the candidates, the top-down rule and the split-ownership rule. The result is the matrix $\mathbf{Payable}$. Notation is that of [Workflow](<Workflow.md#notation>).
+Which Entities are Parent Entities, and which Parent Entity is payable under the IIR for which Entity (Article 2.1): the candidates, the top-down rule and the split-ownership rule. The result is the matrix $\mathbf{Payable}$. Notation is that of [Notation](Notation.md).
 
 # Inputs
 

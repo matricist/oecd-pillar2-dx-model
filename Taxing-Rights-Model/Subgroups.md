@@ -1,4 +1,4 @@
-JV Groups (Article 6.4) and Minority-Owned Subgroups (Article 5.6) are both sets of Entities headed by a top Entity and held together by control. Both are built by one rule from a set of candidates. Notation is that of [Workflow](<Workflow.md#notation>).
+JV Groups (Article 6.4) and Minority-Owned Subgroups (Article 5.6) are both sets of Entities headed by a top Entity and held together by control. Both are built by one rule from a set of candidates. Notation is that of [Notation](Notation.md).
 
 # Inputs
 

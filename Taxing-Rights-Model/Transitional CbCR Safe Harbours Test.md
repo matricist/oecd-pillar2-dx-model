@@ -1,4 +1,4 @@
-The Transitional CbCR Safe Harbour applies to a Tested Jurisdiction that passes one of three tests on its Country-by-Country Report figures: the de minimis test, the Simplified ETR test or the routine profits test. A Tested Jurisdiction that once fails to apply it is out for good. Notation is that of [Workflow](<Workflow.md#notation>).
+The Transitional CbCR Safe Harbour applies to a Tested Jurisdiction that passes one of three tests on its Country-by-Country Report figures: the de minimis test, the Simplified ETR test or the routine profits test. A Tested Jurisdiction that once fails to apply it is out for good. Notation is that of [Notation](Notation.md).
 
 # Inputs
 

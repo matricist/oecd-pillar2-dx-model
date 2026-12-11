@@ -1,4 +1,4 @@
-This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the ownership graphs of the group and the MNE Group's Allocable Share read from them. Every other document imports its interest matrices from here. Notation is that of [Workflow](<Workflow.md#notation>).
+This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the ownership graphs of the group and the MNE Group's Allocable Share read from them. Every other document imports its interest matrices from here. Notation is that of [Notation](Notation.md).
 
 # Direct Ownership Matrix
 
