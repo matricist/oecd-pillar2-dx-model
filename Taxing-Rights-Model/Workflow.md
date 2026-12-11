@@ -49,3 +49,5 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 ## 5. Applying UTPR
 
 1. [UTPR](UTPR.md), with its [exclusions](<UTPR.md#exclusions>): Article 9.3, the Transitional UTPR Safe Harbour and the UPE Safe Harbour
+
+Ways of computing these documents efficiently are collected in [Implementation](Implementation.md).

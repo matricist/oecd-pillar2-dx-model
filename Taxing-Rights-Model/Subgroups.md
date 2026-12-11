@@ -123,7 +123,3 @@ $$
 $\mathbf{Mosg}$ has top-level MOPEs on rows and member MOCEs on columns.
 
 A Single MOCE that is an Investment Entity keeps $\mathbf{smoce}$ but is not computed on its own: Article 5.6.2 does not apply to it, and the [ETR Calculation Group](<Group.md#etr-calculation-group>) puts it with the Investment Entities of its jurisdiction. An Investment Entity in a Minority-Owned Subgroup stays in the subgroup, which Article 5.6.1 treats as a separate MNE Group, and is grouped with the subgroup's other Investment Entities.
-
-# Implementation
-
-$\mathbf{upe\text{-}ownership}$ uses only the group UPE rows of $\mathbf{Y}$, and $\mathbf{ref\text{-}ownership}$ only those and the top-level JV rows. Where $\mathbf{Y}$ is not otherwise needed in full, these rows can be computed by [Row Calculation](<Ownership Interest.md#row-calculation>).

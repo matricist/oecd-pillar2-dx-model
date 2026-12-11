@@ -118,10 +118,6 @@ $$
 - $\mathbf{Where}$ places the Employees and Tangible Assets of a Stateless Flow-through Entity in the jurisdiction where it was created, provided a CE is located there; otherwise they are left out (Article 2.6.2(b)).
 - $\mathbf{utpr\text{-}amount}$ is the UTPR Top-up Tax Amount of each jurisdiction.
 
-# Implementation
-
-$\mathbf{Residual}$ is read from the UPE rows of $\mathbf{H}$, which follow from $\mathbf{Y}$ by the [correction form](<Ownership Interest.md#correction-form>).
-
 # Not Covered
 
 - **Article 9.3.5.** The optional provision under which the Reference Jurisdiction keeps its UTPR during the initial phase is not modelled.
