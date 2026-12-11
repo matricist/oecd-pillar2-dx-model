@@ -67,7 +67,7 @@ $$
 }
 $$
 
-Element by element, $y_{ij}=\dfrac{l_{ij}-\delta_{ij}}{l_{ii}}$. In particular, the self-ownership is $y_{ii}=1-1/l_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
+Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
 
 With the diagonal set to one, the result is $\mathbf{L}$ with each row divided by its diagonal entry:
 
@@ -91,11 +91,11 @@ $$
 
 $\mathbf{G}$ has a unit diagonal and $\mathbf{D}$ is diagonal, so $\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}$. Hence $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ and $\mathbf{Y}=\mathbf{G}-\mathbf{D}=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)$, the Direct Method.
 
-$\operatorname{diag}(\mathbf{L})$ is invertible because $\mathbf{L}=\sum_{t\ge0}\mathbf{X}_0^t\ge\mathbf{I}_N$ entrywise, so every $l_{ii}\ge1$.
+$\operatorname{diag}(\mathbf{L})$ is invertible because $\mathbf{L}=\sum_{t\ge0}\mathbf{X}_0^t\ge\mathbf{I}_N$ entrywise, so every $(\mathbf{L})_{ii}\ge1$.
 
 ### Interpretation
 
-$l_{ij}$ sums every ownership path from $i$ to $j$. Each such path splits uniquely into a loop that returns to $i$ and a path that never returns to $i$, so $l_{ij}=l_{ii}\cdot y_{ij}$ for $i\ne j$. Dividing by $l_{ii}$ removes paths that use $i$ as an intermediate holder ($k\ne i$ in the recurrence). Loops at $j$ stay in. Those are $j$'s treasury shares and circular holdings, which raise the interests of $j$'s other holders.
+$(\mathbf{L})_{ij}$ sums every ownership path from $i$ to $j$. Each such path splits uniquely into a loop that returns to $i$ and a path that never returns to $i$, so $(\mathbf{L})_{ij}=(\mathbf{L})_{ii}\cdot (\mathbf{Y})_{ij}$ for $i\ne j$. Dividing by $(\mathbf{L})_{ii}$ removes paths that use $i$ as an intermediate holder ($k\ne i$ in the recurrence). Loops at $j$ stay in. Those are $j$'s treasury shares and circular holdings, which raise the interests of $j$'s other holders.
 
 ### Example
 
@@ -128,7 +128,7 @@ whose column $j$ reads $\mathbf{L}_{:,j}=\mathbf{e}_j+\sum_k\mathbf{L}_{:,k}(\ma
    $$
 
    - Single Entity, no self-loop: the column formula above. No solve.
-   - Single Entity with treasury shares $x_{jj}$: as above, divided by $1-x_{jj}$.
+   - Single Entity with treasury shares $(\mathbf{X}_0)_{jj}$: as above, divided by $1-(\mathbf{X}_0)_{jj}$.
    - Cyclic component: one LU factorisation of the $|C|\times|C|$ matrix $\mathbf{I}-(\mathbf{X}_0)_{CC}$, reused for every row.
 4. **Normalize:** apply the [Direct Method](#direct-method) to $\mathbf{L}$.
 
@@ -170,8 +170,8 @@ $$
 
 Removing column $k$ removes every interest held in $k$, so no path to $j$ passes through $k$. A path may still start at $k$.
 
-- For an absorbing Parent Entity $k$ of $j$, $h_{kj}$ is $k$'s interest in $j$ through Entities that are not absorbing.
-- For any other Entity $i$, $h_{ij}$ is $i$'s interest in $j$ that reaches $i$ without passing through an absorbing Parent Entity.
+- For an absorbing Parent Entity $k$ of $j$, $h(\mathbf{X};\mathbf{S})_{kj}$ is $k$'s interest in $j$ through Entities that are not absorbing.
+- For any other Entity $i$, $h(\mathbf{X};\mathbf{S})_{ij}$ is $i$'s interest in $j$ that reaches $i$ without passing through an absorbing Parent Entity.
 - Where $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, its own column is removed, no path leads into it, and column $j$ of $h$ is zero.
 - With no absorbing Parent Entities, $h(\mathbf{X};\mathbf{0})=f(\mathbf{X})$.
 
@@ -179,7 +179,7 @@ Treasury shares and circular ownership are handled inside $f$, so $\mathbf{X}$ k
 
 ## Iterative Reading
 
-Column $j$ of $h$ is the limit of the recurrence of the iterative method run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})$. Equivalently, start one unit of unpaid interest at $j$ and pass it up one ownership level per step: an absorbing Parent Entity keeps what reaches it, every other Entity passes it on. For the absorbing Parent Entities, what they keep in the limit is $h_{kj}$.
+Column $j$ of $h$ is the limit of the recurrence of the iterative method run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})$. Equivalently, start one unit of unpaid interest at $j$ and pass it up one ownership level per step: an absorbing Parent Entity keeps what reaches it, every other Entity passes it on. For the absorbing Parent Entities, what they keep in the limit is $h(\mathbf{X};\mathbf{S})_{kj}$.
 
 ## Correction Form
 
@@ -196,7 +196,7 @@ $$
 h(\mathbf{X};\mathbf{S})_{ij}=
 \begin{cases}
 (\mathbf{N}_{\mathcal{S}})_{ij}, & i\in\mathcal{S},\\[6pt]
-\dfrac{y_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}}, & i\notin\mathcal{S},\ i\ne j.
+\dfrac{(\mathbf{Y})_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}}, & i\notin\mathcal{S},\ i\ne j.
 \end{cases}
 }
 $$
@@ -210,7 +210,7 @@ $g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies 
 **Circular holding with an absorbing Parent Entity.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. $k$ holds 50% of $j$ through $i$, and $i$'s share of it through $k$ is $0.6\times0.5=30\%$. Every such path runs $i\to k\to i\to j$: it is $i$'s 30% interest in itself, not an interest in $j$ that $k$ holds apart from $i$. So
 
 $$
-h_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
+h(\mathbf{X};\mathbf{S})_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
 $$
 
 Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
