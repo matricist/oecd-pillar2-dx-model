@@ -8,10 +8,6 @@ $\mathbf{X}_0^{\mathrm{profit}}$ is the corresponding direct Profit Ownership In
 
 **Note:** Masking the direct ownership matrix before calculating indirect ownership generally differs from masking the result afterwards. Apply the mask at the stage required by the calculation.
 
-## Arithmetic
-
-Ownership Interest Ratios and amounts are given as finite decimals, so they are rational numbers, and every result of the Taxing Rights Model is a rational number as well: $\mathbf{Y}$ solves a linear system with rational coefficients. Every document of the Taxing Rights Model calculates exactly, without rounding, and compares exactly with its thresholds, such as $\mathbf{Y}=1$, more than 20%, at least 50% and at most 30%. Rounding applies only when a value is reported, such as a percentage to four decimal places of the ratio in the GloBE Information Return.
-
 # Validation
 
 $$
