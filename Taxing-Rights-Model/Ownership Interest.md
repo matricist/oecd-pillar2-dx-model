@@ -210,6 +210,14 @@ $$
 
 No chain of control returns to its start, so $\mathbf{L}=(\mathbf{I}_N-\mathbf{C}_0)^{-1}$ has a unit diagonal and the normalization of the [Direct Method](#direct-method) is the identity. Every entry is 0 or 1, and the sum is finite because $\mathbf{C}_0$ has no cycle.
 
+## Several UPEs
+
+A Multi-Parented MNE Group (Article 6.5) is entered as one list of $N$ Entities with one $\mathbf{X}_0$ and one $\mathbf{C}_0$, and $\mathbf{group\text{-}upe}$ marks every UPE. Every formula takes $\mathbf{group\text{-}upe}$ as a vector, so nothing else changes.
+
+An Entity whose Controlling Interests the UPEs hold only together has no single controller, but [Control Validation](#control-validation) requires one. It is entered in $\mathbf{C}_0$ under any one of the UPEs that hold an interest in it, and the choice changes no result: in 3,000 random groups with an Entity held by two UPEs, entering it under one UPE or the other gave the same $\mathbf{Payable}$, Inclusion Ratios and UTPR ratios. A quarter of the random groups of [verify.py](verify.py) have two UPEs.
+
+Filing by several UPEs (Article 6.5.1(g)) is not covered.
+
 # Model Matrices
 
 The model evaluates $f$ once on each of the group's direct matrices:

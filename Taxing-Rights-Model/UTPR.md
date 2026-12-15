@@ -121,6 +121,6 @@ $$
 # Not Covered
 
 - **Article 9.3.5.** The optional provision under which the Reference Jurisdiction keeps its UTPR during the initial phase is not modelled.
-- **UPEs in different jurisdictions.** In a [Multi-Parented MNE Group](<Multi-Parented MNE Groups.md>), $\mathit{utpr\text{-}sh}$ applies to the jurisdiction of every UPE alike.
+- **UPEs in different jurisdictions.** With [several UPEs](<Ownership Interest.md#several-upes>), $\mathit{utpr\text{-}sh}$ applies to the jurisdiction of every UPE alike.
 - **Side-by-Side Safe Harbour.** It deems the Top-up Tax to be zero for the IIR as well as the UTPR, and is not modelled.
 - **Several Fiscal Years.** Ownership, Parent Entity status, and Qualified IIR status change from year to year, so $\mathbf{Net\text{-}iir}$ is a result of one Fiscal Year. Carry-forwards move between Fiscal Years as in [Continuity Across Fiscal Years](<Group.md#continuity-across-fiscal-years>).
