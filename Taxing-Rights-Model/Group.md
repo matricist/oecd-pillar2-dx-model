@@ -33,12 +33,12 @@ $$
 
 Each Entity has at most one jurisdiction, and only a PE of paragraph (d) may have none.
 
-**Required to apply an IIR.** Article 2.1 makes a Parent Entity apply the IIR for each Entity it is payable for, itself included where a jurisdiction extends its IIR to the Parent Entity's own Top-up Tax (Commentary on Article 2.1.6 ¶24–26); whether that Entity is low-taxed is decided in [IIR](IIR.md). A Flow-through Entity is therefore required to apply an IIR iff it would be payable for some Entity if it were located where it was created. This is tested once, with every Flow-through Entity at its jurisdiction of creation:
+**Required to apply an IIR.** Article 2.1 makes a Parent Entity apply the IIR for each Entity it is payable for, itself included where a jurisdiction extends its IIR to the Parent Entity's own Top-up Tax (Commentary on Article 2.1.6 ¶24–26); whether that Entity is low-taxed is decided in [IIR](IIR.md). A Flow-through Entity is therefore required to apply an IIR iff it would be payable for some Entity if it were located where it was created. This is tested once, with every Flow-through Entity at its jurisdiction of creation: $\mathbf{Payable}^{c}$ is the $\mathbf{Payable}$ of [Taxing Rights](<Taxing Rights.md#iir-payability>) evaluated with $\mathbf{Entt\text{-}jur}^{c}$ in place of $\mathbf{Entt\text{-}jur}$.
 
 $$
 \begin{aligned}
 \mathbf{fte}&:=\mathbf{fte\text{-}tt}\lor\mathbf{reverse\text{-}hybrid}\\
-\mathbf{Payable}^{c}&:=\mathbf{Payable}\ \text{of [Taxing Rights](<Taxing Rights.md#iir-payability>) with}\ \mathbf{Entt\text{-}jur}=\operatorname{diag}(\neg\mathbf{pe\text{-}d})\times\mathbf{Entt\text{-}cjur}\\
+\mathbf{Entt\text{-}jur}^{c}&:=\operatorname{diag}(\neg\mathbf{pe\text{-}d})\times\mathbf{Entt\text{-}cjur}\\
 \mathbf{required}&:=\left(\mathbf{Payable}^{c}\times\mathbf{1}_N\right)>0
 \end{aligned}
 $$
