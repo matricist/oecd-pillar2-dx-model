@@ -91,15 +91,24 @@ $$
 Since $\mathbf{L}\ge\mathbf{I}_N$ entrywise, every $(\mathbf{L})_{ii}\ge1$ and $\operatorname{diag}(\mathbf{L})$ is invertible. $u(\mathbf{Y})$ has a unit diagonal, so comparing diagonals gives $1=\bigl(1-(\mathbf{Y})_{ii}\bigr)(\mathbf{L})_{ii}$, that is, $\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}$. Hence
 
 $$
+u(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}
+$$
+
+$u(\mathbf{Y})$ is $\mathbf{L}$ with each row divided by its diagonal entry. $\mathbf{Y}$ itself is recovered from the diagonal relation above, $\mathbf{Y}=u(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)$, by substituting both terms:
+
+$$
+\mathbf{Y}=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}-\operatorname{diag}(\mathbf{L})^{-1}=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
+$$
+
+The right-hand side depends on $\mathbf{X}_0$ alone. This defines the ownership function $f$: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
+
+$$
 \boxed{
-\begin{aligned}
-u(\mathbf{Y})&=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}\\
-\mathbf{Y}=f(\mathbf{X}_0)&:=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
-\end{aligned}
+f(\mathbf{X}_0):=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N),\quad\mathbf{L}=(\mathbf{I}_N-\mathbf{X}_0)^{-1},\qquad\mathbf{Y}=f(\mathbf{X}_0)
 }
 $$
 
-$u(\mathbf{Y})$ is $\mathbf{L}$ with each row divided by its diagonal entry. Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
+Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$.
 
 ### Interpretation
 
