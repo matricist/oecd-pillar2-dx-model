@@ -1,4 +1,4 @@
-This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. The ownership graphs of the group and the MNE Group's Allocable Share are in [Group](<Group.md#group-ownership-graph>). Notation is that of [Notation](Notation.md).
+This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. The ownership graphs of the group and the MNE Group's Allocable Share are in [Group](<Group Structure.md#group-ownership-graph>). Notation is that of [Notation](Notation.md).
 
 # Direct Ownership Matrix
 
@@ -282,4 +282,4 @@ $$
 }
 $$
 
-These are the direct and indirect Ownership and Controlling Interest matrices imported by the other documents. Documents that need another graph evaluate $f$ on it themselves, such as the [Group Ownership Graph](<Group.md#group-ownership-graph>) and the [Profit Ownership Graph](<Group.md#profit-ownership-graph>).
+These are the direct and indirect Ownership and Controlling Interest matrices imported by the other documents. Documents that need another graph evaluate $f$ on it themselves, such as the [Group Ownership Graph](<Group Structure.md#group-ownership-graph>) and the [Profit Ownership Graph](<Group Structure.md#profit-ownership-graph>).

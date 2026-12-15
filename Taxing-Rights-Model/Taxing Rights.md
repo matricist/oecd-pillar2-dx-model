@@ -6,9 +6,9 @@ All inputs are for the same $N$ Entities, the same $M$ jurisdictions, and the sa
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
-| $\mathbf{Y}$ | $[0,1]^{N\times N}$ | Direct and indirect Ownership Interest within the group, $\mathbf{Y}^{\mathrm{group}}$ of [Ownership Interest](<Group.md#group-ownership-graph>) |
+| $\mathbf{Y}$ | $[0,1]^{N\times N}$ | Direct and indirect Ownership Interest within the group, $\mathbf{Y}^{\mathrm{group}}$ of [Ownership Interest](<Group Structure.md#group-ownership-graph>) |
 | $\mathbf{C}$ | $\{0,1\}^{N\times N}$ | Direct and indirect Controlling Interest matrix, from [Ownership Interest](<Ownership Interest.md#model-matrices>) |
-| $\mathbf{jv},\mathbf{jvsub}$ | $\{0,1\}^{N\times1}$ | Top-level JVs and JV Subsidiaries, from [Subgroups](<Group.md#jv-groups>) |
+| $\mathbf{jv},\mathbf{jvsub}$ | $\{0,1\}^{N\times1}$ | Top-level JVs and JV Subsidiaries, from [Subgroups](<Group Structure.md#jv-groups>) |
 | $\mathbf{X}_0^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | [Direct Profit Ownership Interest matrix](<Ownership Interest.md#direct-ownership-matrix>) |
 | $\mathbf{group\text{-}upe},\mathbf{ce},\mathbf{ee},\mathbf{pe},\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | The group's UPEs, CEs, Excluded Entities, PEs, and Investment Entities |
 | $\mathbf{Entt\text{-}jur}$ | $\{0,1\}^{N\times M}$ | Entity-to-jurisdiction matrix, from [Location](<Group.md#location>); the row of a Stateless Entity is all `False`. [Location](<Group.md#location>) also evaluates this document once with every Flow-through Entity at its jurisdiction of creation |
@@ -41,7 +41,7 @@ $$
 \end{aligned}
 $$
 
-- $\mathbf{Own}$ marks the Entities in which each Entity holds a direct or indirect Ownership Interest in the [Group Ownership Graph](<Group.md#group-ownership-graph>). A CE that reaches another CE only through a JV is not a Parent Entity.
+- $\mathbf{Own}$ marks the Entities in which each Entity holds a direct or indirect Ownership Interest in the [Group Ownership Graph](<Group Structure.md#group-ownership-graph>). A CE that reaches another CE only through a JV is not a Parent Entity.
 - $\mathbf{parent}$ identifies the CEs that own another CE and can therefore be a POPE or an IPE.
 - $\mathbf{external}$ is the share of each Entity's profits not held by the UPEs through CEs. A parent with more than 20% is a POPE; every other parent is an IPE. An Excluded Entity is not a Constituent Entity (Article 1.3.3), so what is held through one counts as held by persons that are not Constituent Entities (Article 10.1), and every parent below a UPE that is an Excluded Entity is a POPE. This follows the text of the Model Rules and departs from the Commentary on Article 2.1.3 ¶18, which has an Intermediate Parent Entity below such a UPE.
 

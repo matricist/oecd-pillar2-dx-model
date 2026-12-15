@@ -4,8 +4,8 @@ The share of the Top-up Tax of each low-taxed Entity that each payable Parent En
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
-| $\mathbf{X}^{\mathrm{profit}},\mathbf{Y}^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | The Profit Ownership Graph, from [Ownership Interest](<Group.md#profit-ownership-graph>) |
-| $\boldsymbol{\alpha}$ | $[0,1]^{N}$ | The MNE Group's Allocable Share, from [Ownership Interest](<Group.md#mne-groups-allocable-share>) |
+| $\mathbf{X}^{\mathrm{profit}},\mathbf{Y}^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | The Profit Ownership Graph, from [Ownership Interest](<Group Structure.md#profit-ownership-graph>) |
+| $\boldsymbol{\alpha}$ | $[0,1]^{N}$ | The MNE Group's Allocable Share, from [Ownership Interest](<Group Structure.md#mne-groups-allocable-share>) |
 | $a$, $u$ | | The absorbing ownership function and the unit-diagonal function, from [Ownership Interest](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) |
 | $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | $(\mathbf{Payable})_{ij}=1$: Parent Entity $i$ is payable for Entity $j$; on the diagonal, Entity $j$ pays its own Top-up Tax. From [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
@@ -17,7 +17,7 @@ The results are the Gross and Net Income Inclusion Ratio, the IIR Offset and the
 
 ## Ownership Graph
 
-The ratios below are read from the [Profit Ownership Graph](<Group.md#profit-ownership-graph>), abbreviated as
+The ratios below are read from the [Profit Ownership Graph](<Group Structure.md#profit-ownership-graph>), abbreviated as
 
 $$
 \boxed{
