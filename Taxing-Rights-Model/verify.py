@@ -349,6 +349,8 @@ while done < GROUPS:
     check("only Flow-through Entities and PEs of paragraph (d) are stateless", not stateless[~(fte | pe_d)].any())
     check("a Stateless Entity is payable for no one", not R.Payable[stateless].any())
     moved = fte & ~upe & ~stateless
+    if not fte.any():
+        check("without Flow-through Entities the two evaluations of Payable coincide", (Rc.Payable == R.Payable).all())
     done += 1
     count("Flow-through Entity required to apply an IIR", moved.any())
     count("Stateless Flow-through Entity", (fte & stateless).any())

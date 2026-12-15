@@ -168,6 +168,8 @@ $$
 - A Flow-through Entity that is the UPE or is required to apply an IIR is located where it was created; any other Flow-through Entity is stateless (Article 10.3.2). A PE of paragraph (d) is stateless (Article 10.3.3(d)); Article 10.3.2 does not apply to PEs (Commentary on Article 10.3 ¶185).
 - $\mathbf{required}$ depends on ownership and legislation only, not on the Top-up Tax, so the location is found in one step before any amount is calculated. A Flow-through Entity payable for an Entity that turns out not to be low-taxed is still located where it was created, and any GloBE Income or Loss and Covered Taxes it keeps after Article 3.5 are aggregated there.
 - Every other document uses $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ from here. The row of a Stateless Entity in $\mathbf{Entt\text{-}jur}$ is all `False`.
+- **Two evaluations of Taxing Rights.** $\mathbf{Payable}$ is evaluated twice: as $\mathbf{Payable}^{c}$ with $\mathbf{Entt\text{-}jur}^{c}$, which decides the location, and again with the final $\mathbf{Entt\text{-}jur}$, which is the $\mathbf{Payable}$ of every later document. The second evaluation does not change the location, so there is no iteration, however many Flow-through Entities there are. Without Flow-through Entities $\mathbf{Entt\text{-}jur}^{c}=\mathbf{Entt\text{-}jur}$ and the two coincide.
+- The two evaluations place a Stateless Flow-through Entity differently, so a Flow-through Entity required to apply an IIR can be payable for no one at the final location; see the second example.
 
 **Example.** The UPE, in jurisdiction A, wholly owns two Tax Transparent Entities: F, created in B, and G, created in D. F wholly owns S and G wholly owns T, both in C. S has a PE P of paragraph (d). Only B has an IIR, and it is qualified.
 
@@ -184,6 +186,17 @@ $$
 - G, placed in D, is under no IIR and is payable for no one, so it is stateless (Article 10.3.2(b)).
 - F is located in B even if C is not low-taxed and no Top-up Tax arises: whether F is required to apply an IIR does not depend on the Top-up Tax.
 - If A also had a Qualified IIR, the UPE, which controls F, would be a candidate for S and P under it and would displace F (Article 2.1.3); F would then be payable for no one and stateless, like G.
+
+**Example: a located Flow-through Entity that pays nothing.** The UPE 1, in jurisdiction a, wholly owns the Tax Transparent Entity 2, created in b, which wholly owns the Tax Transparent Entity 3, created in a. 3 owns nothing. a and b have Qualified IIRs; that of a does not apply domestically.
+
+| Entity | $\mathbf{Entt\text{-}cjur}$ | $\mathbf{Payable}^{c}$: payable for | $\mathbf{required}$ | $\mathbf{stateless}$ | $\mathbf{Payable}$: payable for |
+| --- | --- | --- | --- | --- | --- |
+| 1 | a | 2 | – | `False` | 2, 3 |
+| 2 | b | 3 | `True` | `False` | – |
+| 3 | a | – | `False` | `True` | – |
+
+- With every Flow-through Entity at its jurisdiction of creation, 3 is in a with 1, and the IIR of a does not apply domestically, so 1 is not a candidate for 3 and does not displace 2 for it. 2 is payable for 3, is required to apply an IIR, and is located in b. 3 is payable for no one and is stateless.
+- At the final location 3 is in no jurisdiction, so the IIR of a reaches it. 1 is charged for 3 and controls 2, so it displaces 2 (Article 2.1.3). 2 is payable for no one but stays located in b.
 
 # TCSH Group
 
