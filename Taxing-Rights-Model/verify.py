@@ -57,12 +57,17 @@ def check(key, ok):
         failed[key] = failed.get(key, 0) + 1
 
 
-def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ):
-    """The formulas of the documents for one group; checks the identities and returns every result."""
+def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=None):
+    """The formulas of the documents for one group; checks the identities and returns every result.
+
+    A Stateless Entity is located nowhere: its row of Entt-jur is all False, so it has no IIR status and
+    Diff-jur is True between it and every Entity."""
     n = len(X0)
     I, one = np.eye(n, dtype=bool), np.ones(n)
-    iir, qiir, dom, slf = iirJ[jur], qJ[jur], domJ[jur], selfJ[jur]
-    Diff = jur[:, None] != jur[None, :]
+    stateless = np.zeros(n, bool) if stateless is None else stateless
+    located = ~stateless
+    iir, qiir, dom, slf = iirJ[jur] & located, qJ[jur] & located, domJ[jur] & located, selfJ[jur] & located
+    Diff = (jur[:, None] != jur[None, :]) | stateless[:, None] | stateless[None, :]
 
     # ---- Ownership Interest
     Y, C = f(X0), f(C0) > .5
@@ -331,8 +336,23 @@ while done < GROUPS:
     iirJ = rng.random(M) < .7
     qJ, domJ = iirJ & (rng.random(M) < .7), iirJ & (rng.random(M) < .5)
     selfJ = domJ & (rng.random(M) < .5)
-    R = model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ)
+    # ---- Location (Group): Flow-through Entities and PEs of paragraph (d)
+    fte = ce & (rng.random(n) < .2)
+    leaf = ~(C0 > 0).any(1) & ~(X0 > 0).any(1)
+    pe_d = ce & ~upe & ~fte & leaf & (rng.random(n) < .1)           # a PE owns nothing, so it is never a Parent Entity
+    Rc = model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=pe_d)
+    required = Rc.Payable.any(1)
+    stateless = pe_d | (fte & ~upe & ~required)
+    R = model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=stateless)
+    check("a PE of paragraph (d) is stateless", stateless[pe_d].all())
+    check("a Flow-through UPE is located where it was created", not stateless[fte & upe].any())
+    check("only Flow-through Entities and PEs of paragraph (d) are stateless", not stateless[~(fte | pe_d)].any())
+    check("a Stateless Entity is payable for no one", not R.Payable[stateless].any())
+    moved = fte & ~upe & ~stateless
     done += 1
+    count("Flow-through Entity required to apply an IIR", moved.any())
+    count("Stateless Flow-through Entity", (fte & stateless).any())
+    count("located Flow-through Entity payable for no one at the final location", (moved & ~R.Payable.any(1)).any())
     for key, hit in (("circular holding or treasury shares", (np.diag(R.Y) > EPS).any()), ("JV Group", R.jv.any()),
                      ("JV Subsidiary", R.jvsub.any()), ("Excluded Entity", R.ee.any()), ("adjustable Investment Entity", R.ie_adj.any()),
                      ("POPE", R.pope.any()), ("two UPEs", R.upe.sum() > 1), ("displaced Parent Entity", (R.Cand & ~R.Payable).any()),
