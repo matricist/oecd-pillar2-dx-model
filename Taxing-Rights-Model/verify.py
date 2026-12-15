@@ -4,7 +4,7 @@ Usage: python verify.py [groups] [seed]     (needs numpy)
 
 Builds random groups (a UPE, CEs, Excluded Entities, Investment Entities, equity-method Entities with the Entities
 they control, circular holdings, and jurisdictions with random IIR legislation), evaluates the formulas of
-Ownership Interest, Subgroups, Taxing Rights, IIR and UTPR as the documents state them, and checks identities that
+Ownership Interest, Group, Taxing Rights, IIR and UTPR as the documents state them, and checks identities that
 must hold for every group. It prints how often each kind of structure occurred and every identity that failed.
 
 It then evaluates the same formulas on the examples the OECD has published for these rules (the illustrative

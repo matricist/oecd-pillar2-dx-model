@@ -5,9 +5,8 @@ Usage: python validate.py     (run from GIR-Model/Link; needs numpy, xmlschema, 
 check.py builds the whole return for the example group. This script
   1. takes those atoms unchanged,
   2. serialises them with Output/serialize.py,
-  3. validates the XML with two independent XSD validators (xmlschema, lxml/libxml2),
-  4. evaluates all 782 Output equations on the same atoms,
-and compares the two verdicts for the base case and a few negative cases.
+  3. validates the XML with two independent XSD validators (xmlschema, lxml/libxml2).
+The base case must be accepted by both, and each negative case rejected by both.
 """
 import copy
 import datetime
@@ -55,68 +54,9 @@ def fill_absent(a):
     return a
 
 
-# ================================================================ equations
-def tau_lexical(type_id, values):
-    """tau_t evaluated on the text that would be written for each value.
-
-    check.tau is only safe for values of the expected Python type (it raises on a
-    str where a number is expected) and accepts any str as a date or dateTime.
-    This version implements the predicates of Types.md on the lexical form, so
-    that it is defined for every value: enumeration membership, length bounds,
-    the percentage range and digits, and the XSD lexical forms of the built-ins.
-    """
-    t = g.type_rows[type_id]
-    tz = r"(Z|[+-]\d\d:\d\d)?"
-
-    def ok(v):
-        if v is None:
-            return False
-        s = serialize.lexical(v, type_id)
-        if type_id in serialize.ENUM:
-            return s in serialize.ENUM[type_id]
-        if t["primitive"] == "string":
-            return int(t.get("minLength", 0)) <= len(s) <= int(t.get("maxLength", 10 ** 9))
-        s = s.strip()
-        try:
-            if t["primitive"] == "decimal":
-                if not re.fullmatch(r"[+-]?(\d+(\.\d*)?|\.\d+)", s):
-                    return False
-                d = Decimal(s)
-                digits = max(0, -d.normalize().as_tuple().exponent)
-                return Decimal(t.get("minInclusive", "-Infinity")) <= d <= Decimal(t.get("maxInclusive", "Infinity")) \
-                    and digits <= int(t.get("fractionDigits", 10 ** 9))
-            if t["primitive"] == "boolean":
-                return s in ("true", "false", "1", "0")
-            if t["primitive"] == "integer":
-                return bool(re.fullmatch(r"[+-]?\d+", s))
-            if t["primitive"] == "date":
-                m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)" + tz, s)
-                datetime.date(*map(int, m.groups()[:3]))
-                return True
-            if t["primitive"] == "dateTime":
-                m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(\.\d+)?" + tz, s)
-                datetime.datetime(*map(int, m.groups()[:6]))
-                return True
-        except (AttributeError, ValueError):
-            return False
-        raise NotImplementedError(t["primitive"])
-
-    return np.array([ok(v) for v in values], int)
-
-
-def tau_check(type_id, values):
-    """check.tau, entry by entry; -1 where it raises."""
-    out = []
-    for v in values:
-        try:
-            out.append(int(c.tau(type_id, [v])[0]))
-        except TypeError:
-            out.append(-1)
-    return np.array(out, int)
-
-
+# ================================================================ atom shapes
 def shape_errors(a):
-    """Atom typing of Model.md (not counted among the 782 equations): shapes and 0/1 entries."""
+    """Atom shapes of the Output Model: matrix shapes, vector lengths and 0/1 entries."""
     out = []
     for r in g.relations:
         rid, q = r["relation_id"], r["parent_relation_id"]
@@ -131,23 +71,6 @@ def shape_errors(a):
         elif v["kind"] == "presence" and not np.isin(vec, (0, 1)).all():
             out.append("pi_%s is not 0/1" % v["vector_id"])
     return out
-
-
-def failed_equations(a, strict=True):
-    """Evaluate all Output equations; return the constraints that do not hold.
-
-    strict=True uses tau_lexical, strict=False the tau of check.py.
-    """
-    env = {"np": np, "tau": tau_lexical if strict else tau_check, "x": a["x"], "P": a["P"], "pi": a["pi"]}
-    failed = []
-    for k in g.constraints:
-        if k["kind"] == "root":
-            holds = a["n"][k["relation_id"]] == 1
-        else:
-            holds = bool(eval(c.python(k["formula"]), env))
-        if not holds:
-            failed.append(k)
-    return failed
 
 
 # ================================================================ XSD validation
@@ -255,7 +178,7 @@ def neg_bad_percentage():
 
 
 def neg_bad_date():
-    """A string that is not a date. check.tau accepts it; tau_lexical does not."""
+    """A string that is not a date."""
     a = base_atoms()
     a["x"][c.vec_id[(BODY + "/FilingInfo/Period/Start", "value")]] = ["2024-13-45"]
     return a
@@ -278,43 +201,33 @@ CASES = [("base: check.py atoms", base_atoms),
 
 
 def run(title, a):
-    """Print the verdict of the equations and of both validators for one atom set."""
+    """Print the verdict of both validators for one atom set."""
     text = serialize.to_string(serialize.serialize(a["n"], a["P"], a["x"], a["pi"]))
     shapes = shape_errors(a)
-    failed = failed_equations(a)
-    loose = failed_equations(a, strict=False)
     e1, e2 = xsd_errors(text)
-    eq_ok, xsd_ok = not failed and not shapes, not e1 and not e2
     print("=" * 100)
     print(title)
-    print("  equations: %d of %d hold%s" % (len(g.constraints) - len(failed), len(g.constraints),
-                                            "" if len(loose) == len(failed) else
-                                            "   (with check.py's own tau: %d fail)" % len(loose)))
-    for s in shapes:
-        print("    SHAPE", s)
-    for k in failed:
-        print("    FAILED %s %-10s %s | %s" % (k["constraint_id"], k["kind"], k["formula"], k["path"].replace(BODY + "/", "")))
+    for sh in shapes:
+        print("    SHAPE", sh)
     print("  xmlschema: %d error(s)" % len(e1))
     for e in e1:
         print("    " + e)
     print("  lxml:      %d error(s)" % len(e2))
     for e in e2:
         print("    " + e)
-    print("  -> equations %s, validators %s: %s" % ("hold" if eq_ok else "fail", "accept" if xsd_ok else "reject",
-                                                     "AGREE" if eq_ok == xsd_ok else "DISAGREE"))
-    return text, eq_ok, xsd_ok
+    return text, not shapes, not e1, not e2
 
 
 if __name__ == "__main__":
-    untouched = all(np.array_equal(c.P[k], base_atoms()["P"][k]) for k in c.P) and \
-        all(list(c.x[k]) == list(base_atoms()["x"][k]) for k in c.x)
-    print("check.py: equations passed %d, failed %d; its atoms are used unchanged: %s" % (c.passed, len(c.failed), untouched))
-    agree = True
+    ok = True
     for title, make in CASES:
-        text, eq_ok, xsd_ok = run(title, make())
-        agree &= eq_ok == xsd_ok
-        if make is base_atoms and xsd_ok:
+        text, shapes_ok, ok1, ok2 = run(title, make())
+        want = make is base_atoms
+        verdict = shapes_ok and ok1 == want and ok2 == want
+        print("  -> %s" % ("as expected" if verdict else "UNEXPECTED"))
+        ok &= verdict
+        if want and ok1 and ok2:
             with open(os.path.join(HERE, "sample.xml"), "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
     print("=" * 100)
-    print("equations and validators agree in every case:", agree)
+    print("every case as expected:", ok)

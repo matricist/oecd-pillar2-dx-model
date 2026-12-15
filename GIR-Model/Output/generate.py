@@ -1,7 +1,7 @@
-"""Convert the GloBE XSD into relations, atomic vectors and constraint equations.
+"""Convert the GloBE XSD into relations and atomic vectors.
 
 Usage: python generate.py            (run from GIR-Model/Output)
-Reads ../globe-xsd/*.xsd and writes Equations.md and Types.md next to this
+Reads ../globe-xsd/*.xsd and writes Atoms.md and Types.md next to this
 script. See Model.md.
 """
 import os
@@ -92,7 +92,7 @@ def is_simple(key):
 
 
 # ---------------------------------------------------------------- model building
-relations, vectors, constraints = [], [], []
+relations, vectors = [], []
 ONE = "1"
 
 # The node tree, for serialisation (see serialize.py). It adds no atom and no
@@ -131,23 +131,9 @@ def new_vector(rel, path, kind, node, type_id="", presence=""):
     return vid
 
 
-def constrain(kind, rel, formula, path):
-    constraints.append({"constraint_id": "k%04d" % (len(constraints) + 1), "kind": kind,
-                        "relation_id": rel, "formula": formula, "path": path})
-
-
-def scaled(k, ctx):
-    """k * ctx, written without redundant factors."""
-    if ctx == ONE:
-        return str(k)
-    return ctx if str(k) == "1" else "%s * %s" % (k, ctx)
-
-
 def presence(rel, path, node, ctx):
     """Create a presence vector nested in ctx and return its expression."""
     pi = "pi_" + new_vector(rel, path, "presence", node)
-    if ctx != ONE:
-        constrain("nesting", rel, "%s <= %s" % (pi, ctx), path)
     return pi
 
 
@@ -157,7 +143,6 @@ def value(rel, path, node, type_id, ctx):
         nodes[_open[-1]]["vector_id"] = x[2:]            # the element node is already open
     else:
         new_node(node, path.rsplit("/", 1)[-1].lstrip("@#"), path, rel, ctx, vector_id=x[2:])
-    constrain("type", rel, "tau[%s](%s) >= %s" % (type_id, x, ctx), path)
 
 
 def content(type_el, nsmap, rel, path, ctx, stack):
@@ -197,14 +182,6 @@ def particle(p, nsmap, rel, path, ctx, in_choice, stack, counter):
             child = new_relation(epath, rel, lo, hi)
             count = "P_%s 1" % child
             delta = "(%s > 0)" % count
-            constrain("parent", child, "P_%s^T 1 = 1" % child, epath)
-            bound = delta if in_choice else ctx
-            if lo > 0:
-                constrain("occurrence", rel, "%s >= %s" % (count, scaled(lo, bound)), epath)
-            if hi != "unbounded":
-                constrain("occurrence", rel, "%s <= %s" % (count, scaled(hi, bound)), epath)
-            elif bound != ONE and not in_choice:
-                constrain("occurrence", rel, "(1 - %s) . (%s) = 0" % (bound, count), epath)
             _open.append(new_node("element", p.attrib["name"], epath, rel, ctx, nsmap[TNS], child_rel=child))
             element_body(p, nsmap, child, epath, ONE, stack)
             _open.pop()
@@ -232,7 +209,6 @@ def particle(p, nsmap, rel, path, ctx, in_choice, stack, counter):
         if tag(child) in ("sequence", "choice", "element"):
             may_be_empty |= child.attrib.get("minOccurs", "1") == "0"
             alts.append(particle(child, nsmap, rel, gpath, gctx, True, stack, sub))
-    constrain("choice", rel, "%s %s %s" % (" + ".join(alts), "<=" if may_be_empty else "=", gctx), gpath)
     _open.pop()
     return gctx
 
@@ -257,7 +233,6 @@ def element_body(e, nsmap, rel, path, ctx, stack):
 root_key = next(k for k in elements if k[1] == ROOT)
 root_el, root_ns = elements[root_key]
 root_rel = new_relation(ROOT, None, 1, "1")
-constrain("root", root_rel, "n_%s = 1" % root_rel, ROOT)
 _open.append(new_node("element", ROOT, ROOT, root_rel, ONE, root_ns[TNS]))
 element_body(root_el, root_ns, root_rel, ROOT, ONE, [])
 _open.pop()
@@ -266,83 +241,47 @@ _open.pop()
 used = {v["type_id"] for v in vectors if v["type_id"]}
 
 
-# ---------------------------------------------------------------- Equations.md
+# ---------------------------------------------------------------- Atoms.md
 def num(ident):
     return str(int(ident[1:]))
-
-
-def latex(formula):
-    """Render a constraint formula as LaTeX."""
-    f = re.sub(r"tau\[[^\]]*\]\(", r"\\tau(", formula)
-    f = re.sub(r"P_(r\d+)\^T 1", lambda m: r"\mathbf{P}_{%s}^{T}\times\mathbf{1}" % num(m.group(1)), f)
-    f = re.sub(r"P_(r\d+) 1", lambda m: r"\mathbf{P}_{%s}\times\mathbf{1}" % num(m.group(1)), f)
-    f = re.sub(r"pi_(v\d+)", lambda m: r"\boldsymbol{\pi}_{%s}" % num(m.group(1)), f)
-    f = re.sub(r"x_(v\d+)", lambda m: r"\mathbf{x}_{%s}" % num(m.group(1)), f)
-    if f.startswith("n_r"):
-        return re.sub(r"n_(r\d+)", lambda m: "n_{%s}" % num(m.group(1)), f)
-    out = []
-    tokens = f.split(" ")
-    for i, t in enumerate(tokens):
-        nxt = tokens[i + 1] if i + 1 < len(tokens) else ""
-        if t == "(1":
-            t = r"(\mathbf{1}"
-        elif t.isdigit() and nxt != "*":
-            t = {"0": r"\mathbf{0}", "1": r"\mathbf{1}"}.get(t, t + r"\cdot\mathbf{1}")
-        out.append({">=": r"\ge", "<=": r"\le", ".": r"\odot", "*": r"\cdot"}.get(t, t))
-    return " ".join(out)
 
 
 def cell(text):
     return text.replace("|", r"\|").replace("_", r"\_")
 
 
-def write_equations():
-    by_rel_v, by_rel_c = {}, {}
+def write_atoms():
+    by_rel = {}
     for v in vectors:
-        by_rel_v.setdefault(v["relation_id"], []).append(v)
-    for c in constraints:
-        by_rel_c.setdefault(c["relation_id"], []).append(c)
-    type_eq = {c["path"]: c["formula"] for c in constraints if c["kind"] == "type"}
-    path_of = {r["relation_id"]: r["path"] for r in relations}
-    L = ["# Equations", "",
-         "Every equation of the [Output Model](Model.md), by relation. Generated by `generate.py`; do not edit.", "",
+        by_rel.setdefault(v["relation_id"], []).append(v)
+    L = ["# Atoms", "",
+         "Every relation and vector of the [Output Model](Model.md). Generated by `generate.py`; do not edit.", "",
          "Subscripts are relation and vector numbers: $\\mathbf{P}_{6}$ is the parent matrix of `r006`, and "
-         "$\\mathbf{x}_{41}$ and $\\boldsymbol{\\pi}_{40}$ are vectors 41 and 40. $\\tau$ is the predicate of the "
-         "[type](Types.md) shown in the same row. Nodes are given relative to the relation.", ""]
+         "$\\mathbf{x}_{41}$ and $\\boldsymbol{\\pi}_{40}$ are vectors 41 and 40. Nodes are given relative to the relation.", ""]
     for r in relations:
         rid, rpath = r["relation_id"], r["path"]
         L += ["# %s · %s" % (rid, rpath.rsplit("/", 1)[-1]), "", "`%s`" % rpath, ""]
         if r["parent_relation_id"]:
             hi = "∞" if r["max_occurs"] == "unbounded" else r["max_occurs"]
             L += ["Parent `%s`, occurs %s to %s." % (r["parent_relation_id"], r["min_occurs"], hi), ""]
-        vs = by_rel_v.get(rid, [])
+        vs = by_rel.get(rid, [])
         if vs:
-            L += ["| Vector | Node | Type | Equation |", "| --- | --- | --- | --- |"]
+            L += ["| Vector | Node | Type |", "| --- | --- | --- |"]
             for v in vs:
                 node = cell(v["path"][len(rpath):].lstrip("/") or ".")
                 if v["kind"] == "presence":
-                    L.append("| $\\boldsymbol{\\pi}_{%s}$ | %s | presence | |" % (num(v["vector_id"]), node))
+                    L.append("| $\\boldsymbol{\\pi}_{%s}$ | %s | presence |" % (num(v["vector_id"]), node))
                 else:
-                    L.append("| $\\mathbf{x}_{%s}$ | %s | %s | $%s$ |" % (
-                        num(v["vector_id"]), node, cell(v["type_id"]), latex(type_eq[v["path"]])))
+                    L.append("| $\\mathbf{x}_{%s}$ | %s | %s |" % (num(v["vector_id"]), node, cell(v["type_id"])))
             L.append("")
-        cs = [c for c in by_rel_c.get(rid, []) if c["kind"] != "type"]
-        if cs:
-            L += ["| Kind | Equation | Node |", "| --- | --- | --- |"]
-            for c in cs:
-                base = rpath if c["path"].startswith(rpath) else ""
-                node = cell(c["path"][len(base):].lstrip("/") or ".")
-                L.append("| %s | $%s$ | %s |" % (c["kind"].capitalize(), latex(c["formula"]), node))
-            L.append("")
-    with open(os.path.join(HERE, "Equations.md"), "w", newline="\n", encoding="utf-8") as fh:
+    with open(os.path.join(HERE, "Atoms.md"), "w", newline="\n", encoding="utf-8") as fh:
         fh.write("\n".join(L))
-
 
 
 def write_types():
     L = ["# Types", "",
-         "The value types of the [Output Model](Model.md) and their predicates $\\tau_t$. Generated by `generate.py`; do not edit.", "",
-         "| Type | Primitive | $\\tau_t(x)$ |", "| --- | --- | --- |"]
+         "The value types of the [Output Model](Model.md) and their value spaces. Generated by `generate.py`; do not edit.", "",
+         "| Type | Primitive | Values |", "| --- | --- | --- |"]
     enums = {}
     for e in enum_rows:
         enums.setdefault(e["type_id"], []).append(e)
@@ -367,7 +306,7 @@ def write_types():
         fh.write("\n".join(L))
 
 
-write_equations()
+write_atoms()
 write_types()
 
 if __name__ == "__main__":
@@ -376,5 +315,4 @@ if __name__ == "__main__":
     print("vectors", dict(Counter(v["kind"] for v in vectors)))
     print("value nodes", dict(Counter(v["node"] for v in vectors if v["kind"] == "value")))
     print("types", len(used), dict(Counter(type_rows[t]["primitive"] for t in used)))
-    print("constraints", dict(Counter(c["kind"] for c in constraints)))
     print("nodes", dict(Counter(nd["kind"] for nd in nodes)))

@@ -8,7 +8,7 @@ A formal model of how the OECD Pillar Two (GloBE) rules allocate taxing rights: 
 | --- | --- |
 | [Taxing Rights Model](Taxing-Rights-Model/Workflow.md) | Ownership, JV Groups and Minority-Owned Subgroups, calculation groups, Top-up Tax, Parent Entities, and the allocation of Top-up Tax under the IIR and the UTPR. One document per step. |
 | [Example](Taxing-Rights-Model/Example.md) | One group of 25 Entities followed through every step. |
-| [GIR Model](GIR-Model/Link/Model.md) | The GloBE Information Return: the [schema as equations](GIR-Model/Output/Model.md), the [input](GIR-Model/Input/Model.md), and the link that carries the results into the return. |
+| [GIR Model](GIR-Model/Link/Model.md) | The GloBE Information Return: the [schema as atoms](GIR-Model/Output/Model.md), the [input](GIR-Model/Input/Model.md), and the link that carries the results into the return. |
 
 ## Related
 

@@ -378,14 +378,14 @@ Present when $\mathit{total}>0$, with one `Attribution` row per jurisdiction in 
 
 Amounts are reported as integers and ratios to four decimal places; a ratio above 1 is reported as 1.
 
-# Output Equations
+# Schema Conditions
 
-Substituting the links, the Output equations of `CorporateStructure` follow from the Input constraints:
+Substituting the links, the schema conditions of `CorporateStructure` follow from the Input constraints:
 
-| Output equation | Follows from |
+| Schema condition | Follows from |
 | --- | --- |
-| Parent, $\mathbf{P}^{T}\times\mathbf{1}=\mathbf{1}$ | $\mathbf{R}$ of $\operatorname{cells}$ has exactly one 1 per column. |
-| Choice, $\boldsymbol{\pi}_{\text{ExcludedUPE}}+\boldsymbol{\pi}_{\text{OtherUPE}}=\mathbf{1}$ | $\mathbf{S}_{U}\times\mathbf{ee}+\mathbf{S}_{U}\times\neg\mathbf{ee}=\mathbf{1}$. |
+| Every row has one parent row, $\mathbf{P}^{T}\times\mathbf{1}=\mathbf{1}$ | $\mathbf{R}$ of $\operatorname{cells}$ has exactly one 1 per column. |
+| The UPE is exactly one of `ExcludedUPE` and `OtherUPE`, $\boldsymbol{\pi}_{\text{ExcludedUPE}}+\boldsymbol{\pi}_{\text{OtherUPE}}=\mathbf{1}$ | $\mathbf{S}_{U}\times\mathbf{ee}+\mathbf{S}_{U}\times\neg\mathbf{ee}=\mathbf{1}$. |
 | At least one `TIN` | $\mathbf{Entt\text{-}tin}\times\mathbf{1}_K\ge\mathbf{listed}$. |
 | At least one `Rules` | $\mathbf{r}_{205}$ is the complement of the other four. |
 | At least one `GlobeStatus` | Every reported Entity is a CE, a JV, a JV Subsidiary, or an Excluded Entity. |
@@ -393,9 +393,9 @@ Substituting the links, the Output equations of `CorporateStructure` follow from
 | `OwnershipPercentage` is a percentage | $\mathbf{W}$ is rounded to four decimal places. |
 | At least one `ResCountryCode` | $\mathbf{Entt\text{-}jur}\times\mathbf{1}_M=\neg\mathbf{stateless}$, and a Stateless Entity reports X5. |
 
-`check.py` applies the links to the structure of [Example](../../Taxing-Rights-Model/Example.md), with example amounts and detail, and evaluates every Output equation other than that of the root on the whole return; all 781 hold. [Map](Map.md) marks the value vectors in which the example has a value. The others are linked, but the example has nothing to report in them: it has no Excluded UPE, Flow-through UPE, Investment Entity election, correction, or Article 9.3 exclusion.
+`check.py` applies the links to the structure of [Example](../../Taxing-Rights-Model/Example.md), with example amounts and detail, and builds the atoms of the whole return. [Map](Map.md) marks the value vectors in which the example has a value. The others are linked, but the example has nothing to report in them: it has no Excluded UPE, Flow-through UPE, Investment Entity election, correction, or Article 9.3 exclusion.
 
-`validate.py` writes the same atoms as XML with `../Output/serialize.py` and validates the document against the XSD with two validators. The document, [sample.xml](sample.xml), is valid without any filler value, and in six deliberately broken variants the equations and the validators reject the same thing. `fuzz.py` repeats the comparison on random documents over the whole schema; no disagreement has been found.
+`validate.py` writes the same atoms as XML with `../Output/serialize.py` and validates the document against the XSD with two validators. The document, [sample.xml](sample.xml), is valid without any filler value, and both validators reject each of six deliberately broken variants.
 
 # Open
 

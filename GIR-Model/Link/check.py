@@ -1,5 +1,5 @@
 """Apply the Link Model to the structure of Taxing-Rights-Model/Example.md, with
-example amounts, and evaluate every Output equation on the result.
+example amounts, and build the atoms of the Output Model. validate.py checks them against the XSD.
 
 Usage: python check.py     (run from GIR-Model/Link; needs numpy)
 """
@@ -1347,73 +1347,10 @@ for nd in g.nodes:
     if vid and vid not in pi:
         pi[vid] = content[nd["node_id"]].astype(int)
 
-# ================================================================ Output equations
-enum = {}
-for e in g.enum_rows:
-    enum.setdefault(e["type_id"], set()).add(e["value"])
-
-
-def tau(type_id, values):
-    t = g.type_rows[type_id]
-
-    def ok(v):
-        number = isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_))
-        if v is None:
-            return False
-        if t.get("enumerations"):
-            return v in enum[type_id]
-        if "minLength" in t or "maxLength" in t:
-            return isinstance(v, str) and int(t.get("minLength", 0)) <= len(v) <= int(t.get("maxLength", 10 ** 9))
-        if "minInclusive" in t:
-            if not number:
-                return False
-            scaled = v * 10 ** int(t["fractionDigits"])
-            return float(t["minInclusive"]) <= v <= float(t["maxInclusive"]) and abs(scaled - round(scaled)) < 1e-6
-        if t["primitive"] == "boolean":
-            return isinstance(v, (bool, np.bool_))
-        if t["primitive"] == "integer":
-            return number and float(v).is_integer()
-        if t["primitive"] in ("date", "dateTime"):
-            parse = datetime.date.fromisoformat if t["primitive"] == "date" else datetime.datetime.fromisoformat
-            try:
-                return isinstance(v, str) and bool(parse(v))
-            except ValueError:
-                return False
-        return isinstance(v, str)
-
-    return np.array([ok(v) for v in values], int)
-
-
-def python(formula):
-    f = re.sub(r"tau\[([^\]]*)\]\(x_(v\d+)\)", r"tau('\1', x['\2'])", formula)
-    f = re.sub(r"P_(r\d+)\^T 1", r"P['\1'].sum(0)", f)
-    f = re.sub(r"P_(r\d+) 1", r"P['\1'].sum(1)", f)
-    f = re.sub(r"pi_(v\d+)", r"pi['\1']", f)
-    f = f.replace(" . ", " * ")
-    lhs, op, rhs = re.split(r" (>=|<=|=) ", f, maxsplit=1)
-    return "np.all(%s %s %s)" % (lhs, "==" if op == "=" else op, rhs)
-
-
-passed, failed, skipped = 0, [], 0
-for c in g.constraints:
-    if c["kind"] == "root":
-        continue
-    try:
-        result = eval(python(c["formula"]))
-    except KeyError:
-        skipped += 1
-        continue
-    if result:
-        passed += 1
-    else:
-        failed.append(c)
-
 if __name__ == "__main__":
     print("rows:", {r["path"].replace(CS, ""): n[r["relation_id"]] for r in g.relations if r["relation_id"] in n and r["path"].startswith(CS)})
     names_of = dict(zip(codes, jurs + ["stateless"]))
     Pm, jn = P[rel_id[JS + "/JurWithTaxingRights"]], x[vec_id[(JS + "/JurWithTaxingRights/JurisdictionName", "value")]]
     sections = [names_of[c] for c in x[vec_id[(JS + "/Jurisdiction", "value")]]]
     print("taxing rights:", {s: [names_of[jn[k]] for k in np.flatnonzero(Pm[i])] for i, s in enumerate(sections)})
-    print("equations passed: %d, failed: %d, not evaluated: %d" % (passed, len(failed), skipped))
-    for c in failed:
-        print("FAILED", c["kind"], c["formula"], "|", c["path"].replace(CS, ""))
+    print("atoms:", {"relations": len(n), "values": len(x), "presence": len(pi)})
