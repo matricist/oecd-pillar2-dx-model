@@ -132,38 +132,32 @@ The IIR and the UTPR follow an interest in a low-taxed Entity $j$ up the ownersh
 
 **Example.** $P$ holds 100% of $Q$ and 10% of $j$; $Q$ holds 80% of $j$. Without absorption $P$ holds $10\%+80\%=90\%$ of $j$. If $Q$ absorbs for $j$, $Q$ keeps its 80% and $P$ keeps only its direct 10%.
 
-## Paths That Stop
+## Definition
 
-$(\mathbf{L})_{ij}$ of the [Direct Method](#direct-method) is the sum, over every path from $i$ to $j$ in the ownership graph, of the product of its shares ([Interpretation](#interpretation)). Paths run from holder to held, and include the path of length 0 from $i$ to itself.
+Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark the absorbing Parent Entities: $(\mathbf{S})_{kj}=1$ iff $k$ absorbs for $j$. Fix a column $j$, and let $\mathcal{S}$ be the absorbing Parent Entities of $j$, with indicator $\mathbf{s}:=\mathbf{S}_{:,j}$.
 
-To make a set $\mathcal{S}$ of Entities absorbing, with indicator $\mathbf{s}$, remove their columns from $\mathbf{X}$:
+$(\mathbf{L})_{ij}$ of the [Direct Method](#direct-method) is the sum, over every path from $i$ to $j$ in the ownership graph, of the product of its shares ([Interpretation](#interpretation)). Paths run from holder to held and include the path of length 0 from $i$ to itself. To make $\mathcal{S}$ absorbing, remove its columns from $\mathbf{X}$:
 
 $$
 \mathbf{L}^{\mathcal{S}}:=\bigl(\mathbf{I}_N-\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)^{-1}
 $$
 
-With its column removed, no one holds an Entity of $\mathcal{S}$, so no path passes through it. $(\mathbf{L}^{\mathcal{S}})_{ij}$ is the sum over the paths from $i$ to $j$ that do not enter $\mathcal{S}$ after their start. A path may start in $\mathcal{S}$; it cannot come back, so $(\mathbf{L}^{\mathcal{S}})_{kk}=1$ for $k\in\mathcal{S}$.
+With its column removed, no one holds an Entity of $\mathcal{S}$, so no path passes through it. $(\mathbf{L}^{\mathcal{S}})_{ij}$ is the sum over the paths from $i$ to $j$ that do not enter $\mathcal{S}$ after their start. In particular $(\mathbf{L}^{\mathcal{S}})_{kk}=1$ for $k\in\mathcal{S}$: a path of length 1 or more back to $k$ ends with a share held in $k$, which is removed, so only the path of length 0 is left.
 
-## Definition
-
-Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark the absorbing Parent Entities: $(\mathbf{S})_{kj}=1$ iff $k$ absorbs for $j$. Column $j$ of the absorbing ownership matrix is the ownership function $f$ with the absorbing Parent Entities of $j$ made absorbing:
+Column $j$ of the absorbing ownership matrix is the ownership function of the Direct Method with $\mathbf{L}^{\mathcal{S}}$ in place of $\mathbf{L}$:
 
 $$
 \boxed{
-a(\mathbf{X};\mathbf{S})_{:,j}:=f\bigl(\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})\bigr)_{:,j}
+a(\mathbf{X};\mathbf{S})_{:,j}:=\Bigl(\operatorname{diag}(\mathbf{L}^{\mathcal{S}})^{-1}\bigl(\mathbf{L}^{\mathcal{S}}-\mathbf{I}_N\bigr)\Bigr)_{:,j}
 }
 $$
 
-It is also the limit of the [Iterative Method](#iterative-method) run on the same matrix.
+This is $f\bigl(\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{:,j}$, and the limit of the [Iterative Method](#iterative-method) run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})$. Read entry by entry, for $j\notin\mathcal{S}$:
 
-Let $\mathcal{S}$ be the absorbing Parent Entities of $j$, with $j\notin\mathcal{S}$. Since $f=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)$, here with $\mathbf{L}^{\mathcal{S}}$:
-
-- For $k\in\mathcal{S}$: $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{L}^{\mathcal{S}})_{kj}$, the share of $j$ that $k$ keeps.
+- For $k\in\mathcal{S}$: $(\mathbf{L}^{\mathcal{S}})_{kk}=1$, so $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{L}^{\mathcal{S}})_{kj}$, the share of $j$ that $k$ keeps.
 - For any other $i\ne j$: $a(\mathbf{X};\mathbf{S})_{ij}=(\mathbf{L}^{\mathcal{S}})_{ij}/(\mathbf{L}^{\mathcal{S}})_{ii}$, the interest that reaches $i$ without passing an absorbing Parent Entity, divided by $i$'s own loops as in the Direct Method.
-- If $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, no path leads into $j$, and column $j$ is zero.
-- With no absorbing Parent Entities, $a(\mathbf{X};\mathbf{0})=f(\mathbf{X})$.
 
-Treasury shares and circular ownership are handled inside $f$, so $\mathbf{X}$ keeps its diagonal.
+If $j$ absorbs for itself, $j\in\mathcal{S}$, column $j$ of $\mathbf{L}^{\mathcal{S}}$ is the unit vector of $j$, and column $j$ of $a$ is zero. With no absorbing Parent Entities, $\mathbf{L}^{\mathcal{S}}=\mathbf{L}$ and $a(\mathbf{X};\mathbf{0})=f(\mathbf{X})$. Treasury shares and circular ownership are handled as in $f$, so $\mathbf{X}$ keeps its diagonal.
 
 ## Correction Form
 
