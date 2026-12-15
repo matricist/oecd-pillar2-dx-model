@@ -58,6 +58,22 @@ $$
 - $\mathbf{required}$ depends on ownership and legislation only, not on the Top-up Tax, so the location is found in one step before any amount is calculated. A Flow-through Entity payable for an Entity that turns out not to be low-taxed is still located where it was created, and any GloBE Income or Loss and Covered Taxes it keeps after Article 3.5 are aggregated there.
 - Every other document uses $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ from here. The row of a Stateless Entity in $\mathbf{Entt\text{-}jur}$ is all `False`.
 
+**Example.** The UPE, in jurisdiction A, wholly owns two Tax Transparent Entities: F, created in B, and G, created in D. F wholly owns S and G wholly owns T, both in C. S has a PE P of paragraph (d). Only B has an IIR, and it is qualified.
+
+| Entity | $\mathbf{Entt\text{-}cjur}$ | Given | $\mathbf{Payable}^{c}$: payable for | $\mathbf{required}$ | $\mathbf{stateless}$ | Location |
+| --- | --- | --- | --- | --- | --- | --- |
+| UPE | A | CE, UPE | – | `False` | `False` | A |
+| F | B | CE, Tax Transparent Entity | S, P | `True` | `False` | B |
+| G | D | CE, Tax Transparent Entity | – | `False` | `True` | stateless |
+| S | C | CE | – | `False` | `False` | C |
+| T | C | CE | – | `False` | `False` | C |
+| P | – | CE, PE of paragraph (d) | – | `False` | `True` | stateless |
+
+- F, placed in B, is an Intermediate Parent Entity under a Qualified IIR, and the UPE above it applies no IIR, so F is payable for S and for P, which is stateless and so in another jurisdiction. F is required to apply an IIR and is located in B (Article 10.3.2(a)).
+- G, placed in D, is under no IIR and is payable for no one, so it is stateless (Article 10.3.2(b)).
+- F is located in B even if C is not low-taxed and no Top-up Tax arises: whether F is required to apply an IIR does not depend on the Top-up Tax.
+- If A also had a Qualified IIR, the UPE, which controls F, would be a candidate for S and P under it and would displace F (Article 2.1.3); F would then be payable for no one and stateless, like G.
+
 # TCSH Group
 
 Both groups use $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ of [Location](#location).
