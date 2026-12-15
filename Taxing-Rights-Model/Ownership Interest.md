@@ -152,7 +152,7 @@ a(\mathbf{X};\mathbf{S})_{:,j}:=\Bigl(\operatorname{diag}(\mathbf{L}^{\mathcal{S
 }
 $$
 
-This is the limit of the [Iterative Method](#iterative-method) run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})$: an interest moves up one level per step and stops when it reaches an absorbing Parent Entity. Read entry by entry, for $j\notin\mathcal{S}$:
+This is the limit of the [Iterative Method](#iterative-method) run with the columns of $\mathcal{S}$ removed. Read entry by entry, for $j\notin\mathcal{S}$:
 
 - For $k\in\mathcal{S}$: $(\mathbf{L}^{\mathcal{S}})_{kk}=1$, so $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{L}^{\mathcal{S}})_{kj}$, the share of $j$ that $k$ keeps.
 - For any other $i\ne j$: $a(\mathbf{X};\mathbf{S})_{ij}=(\mathbf{L}^{\mathcal{S}})_{ij}/(\mathbf{L}^{\mathcal{S}})_{ii}$, the interest that reaches $i$ without passing an absorbing Parent Entity, divided by $i$'s own loops as in the Direct Method.
