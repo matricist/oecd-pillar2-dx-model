@@ -17,8 +17,6 @@ The examples the OECD has published for the rules of this model, each evaluated 
 | Commentary | 9 | 9 | 0 |
 | **Total** | **19** | **19** | **0** |
 
-One example did not agree when first compared, see [below](#what-the-comparison-changed).
-
 # Illustrative Examples
 
 | Example | Structure | Stated result | Model |
@@ -51,12 +49,6 @@ Examples 2.2.4-1 (income of a Reverse Hybrid Entity allocated to an owner outsid
 | Article 7.4.5 ¶86 | An Investment Entity held 90% | The Inclusion Ratio is adjusted to 90% / 90% = 1 | $\alpha=0.9$; $\mathbf{Charged}$ 1 |
 
 The example of the Commentary on Article 5.4.3 ¶70, on Top-up Tax without Net GloBE Income, is worked in [Example](<Example.md#top-up-tax-without-net-globe-income>) with the amounts of the Commentary, and agrees.
-
-# What the Comparison Changed
-
-The example of the Commentary on Article 6.5 ¶107 did not agree at first. The model let a UPE that controls an Intermediate Parent Entity and is charged under a Qualified IIR displace it, whatever another UPE of the group applies: the UPE with 60% paid 60%, and the 40% of the other UPE was left to the UTPR.
-
-The Commentary applies Article 2.1.3(a) only where every UPE that holds an interest in the Intermediate Parent Entity is required to apply a Qualified IIR. [Taxing Rights](<Taxing Rights.md#iir-payability>) now states this with $\mathbf{Gap}$. A group with one UPE is not affected: there the formula is the one it was, which [verify.py](verify.py) checks for every random group with one UPE.
 
 # Limits
 
