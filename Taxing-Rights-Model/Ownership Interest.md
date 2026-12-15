@@ -362,4 +362,4 @@ $$
 - If the UPE holds 100% of an Investment Entity and half of that interest is under an Article 7.5 election, $\alpha=50\%$.
 - The group UPE indicator is used because the UPE remains the reference owner even where it is an Excluded Entity and cannot itself apply the IIR.
 
-$\boldsymbol{\alpha}$ depends on ownership only. [Top-up Tax Calculation](<Top-up Tax Calculation.md>) scales the GloBE Income and the Substance-based Income Exclusion of each Entity by it, and [IIR](<IIR.md#allocation-of-top-up-tax>) and [UTPR](UTPR.md) divide by it. Only the rows of the group UPEs and of the top-level JVs are used.
+$\boldsymbol{\alpha}$ depends on ownership only. [Top-up Tax Calculation](<Top-up Tax Calculation.md>) scales the GloBE Income and the Substance-based Income Exclusion of each Entity by it, and [IIR](<IIR.md#allocation-of-top-up-tax>) and [UTPR](UTPR.md) divide by it.

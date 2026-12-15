@@ -45,7 +45,7 @@ $\mathbf{H}$ already leaves out every path through a Parent Entity that pays und
 
 - A UPE that itself pays for $j$ under a Qualified IIR has no residual in $j$: the factor $\mathbf{1}_{N\times N}-\mathbf{Q}$.
 - An Entity that pays its own Top-up Tax under a Qualified IIR leaves no residual to anyone: its column of $\mathbf{H}$ is zero, and its own cell has $\mathbf{Q}$.
-- Paths through another UPE count, as do paths through an Excluded Entity.
+- Paths through another UPE count, as do paths through an Excluded Entity, which stays in the [Group Ownership Graph](<Ownership Interest.md#group-ownership-graph>).
 
 ## Exclusions
 
