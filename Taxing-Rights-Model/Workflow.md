@@ -27,18 +27,20 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 
 1. [Ownership and Controlling Interest](<Ownership Interest.md>)
 2. [JV Groups](<Group.md#jv-groups>)
-3. [Taxing Rights](<Taxing Rights.md>) with every Flow-through Entity at its jurisdiction of creation, giving $\mathbf{Payable}^{c}$
-4. [Location](<Group.md#location>)
-5. [TCSH Group](<Group.md#tcsh-group>)
-6. [Transitional CbCR Safe Harbours Test](<Transitional CbCR Safe Harbours Test.md>)
+3. [Group Ownership Graph](<Group.md#group-ownership-graph>)
+4. [Taxing Rights](<Taxing Rights.md>) with every Flow-through Entity at its jurisdiction of creation, giving $\mathbf{Payable}^{c}$
+5. [Location](<Group.md#location>)
+6. [TCSH Group](<Group.md#tcsh-group>)
+7. [Transitional CbCR Safe Harbours Test](<Transitional CbCR Safe Harbours Test.md>)
 
 ## 3. Top-up Tax Calculation
 
 1. [Minority-Owned Subgroups](<Group.md#minority-owned-subgroups>)
-2. [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>)
-3. [ETR Calculation Group](<Group.md#etr-calculation-group>)
-4. De Minimis Exclusion (Article 5.5): not modelled
-5. [Top-up Tax Calculation](<Top-up Tax Calculation.md>)
+2. [Profit Ownership Graph](<Group.md#profit-ownership-graph>)
+3. [MNE Group's Allocable Share](<Group.md#mne-groups-allocable-share>)
+4. [ETR Calculation Group](<Group.md#etr-calculation-group>)
+5. De Minimis Exclusion (Article 5.5): not modelled
+6. [Top-up Tax Calculation](<Top-up Tax Calculation.md>)
 
 ## 4. Applying IIR
 

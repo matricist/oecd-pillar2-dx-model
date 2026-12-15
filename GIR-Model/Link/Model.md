@@ -329,7 +329,7 @@ $$
 
 # Jurisdiction Section: Low-Tax Jurisdiction
 
-Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Taxing-Rights-Model/UTPR.md>), $\mathbf{Gross\text{-}iir}$ of [IIR](<../../Taxing-Rights-Model/IIR.md#net-income-inclusion-ratio>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Taxing-Rights-Model/Ownership Interest.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
+Present for a section whose units have Top-up Tax. Parent Entities are those payable under a Qualified IIR, with $\mathbf{Q}$, $\mathbf{Net\text{-}iir}^{Q}$ and $\mathbf{utpr\text{-}ratio}$ of [UTPR](<../../Taxing-Rights-Model/UTPR.md>), $\mathbf{Gross\text{-}iir}$ of [IIR](<../../Taxing-Rights-Model/IIR.md#net-income-inclusion-ratio>), and $\boldsymbol{\alpha}$ of [Ownership Interest](<../../Taxing-Rights-Model/Group.md#mne-groups-allocable-share>). The amounts of a Parent Entity are divided by $\alpha_j$, which is 1 except for an Investment Entity under Article 7.4.
 
 | Output | Link |
 | --- | --- |

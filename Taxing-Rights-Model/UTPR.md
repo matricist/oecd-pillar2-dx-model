@@ -8,7 +8,7 @@ All inputs are for the same $N$ Entities and $M$ jurisdictions.
 | --- | --- | --- |
 | $\mathbf{H}$ | $[0,1]^{N\times N}$ | Ownership with the Parent Entities payable under a Qualified IIR absorbing, from [IIR](<IIR.md#net-income-inclusion-ratio>) |
 | $\mathbf{Charged}$ | $\mathbb{R}_{\ge0}^{N\times N}$ | Share of each Entity's Top-up Tax that each Parent Entity pays under a Qualified IIR, from [IIR](<IIR.md#allocation-of-top-up-tax>) |
-| $\mathbf{Y},\boldsymbol{\alpha}$ | $[0,1]^{N\times N}$, $[0,1]^{N}$ | Direct and indirect Profit Ownership Interests and the MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
+| $\mathbf{Y},\boldsymbol{\alpha}$ | $[0,1]^{N\times N}$, $[0,1]^{N}$ | Direct and indirect Profit Ownership Interests and the MNE Group's Allocable Share, from [Ownership Interest](<Group.md#profit-ownership-graph>) |
 | $\mathbf{jvmember}$ | $\{0,1\}^{N\times1}$ | JV Group members, from [Subgroups](<Group.md#jv-groups>) |
 | $u$ | | Unit-diagonal function, $u(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N$, from [Ownership Interest](<Ownership Interest.md#unit-diagonal-function>) |
 | $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | Payability, with a Parent Entity that pays its own Top-up Tax on the diagonal, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
@@ -45,7 +45,7 @@ $\mathbf{H}$ already leaves out every path through a Parent Entity that pays und
 
 - A UPE that itself pays for $j$ under a Qualified IIR has no residual in $j$: the factor $\mathbf{1}_{N\times N}-\mathbf{Q}$.
 - An Entity that pays its own Top-up Tax under a Qualified IIR leaves no residual to anyone: its column of $\mathbf{H}$ is zero, and its own cell has $\mathbf{Q}$.
-- Paths through another UPE count, as do paths through an Excluded Entity, which stays in the [Group Ownership Graph](<Ownership Interest.md#group-ownership-graph>).
+- Paths through another UPE count, as do paths through an Excluded Entity, which stays in the [Group Ownership Graph](<Group.md#group-ownership-graph>).
 
 ## Exclusions
 

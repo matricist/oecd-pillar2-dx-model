@@ -77,7 +77,7 @@ def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=No
 
     # ---- Subgroups
     top = lambda c, S: c & ~bp((C & S).T, c[:, None])[:, 0]
-    sub = lambda c, m, S: (np.diag(top(c, S)) @ (I | C) @ np.diag(m)).astype(bool) & S
+    sub = lambda c, e, S: (np.diag(top(c, S)) @ (I | C) @ np.diag(e)).astype(bool) & S
     ALL = np.ones((n, n), bool)
     jvc = eqt & (Y.T @ upe >= .5 - EPS)
     J, jv = sub(jvc, one.astype(bool), ALL), top(jvc, ALL)

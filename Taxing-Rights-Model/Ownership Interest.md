@@ -1,4 +1,4 @@
-This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. It ends with the ownership graphs of the group and the MNE Group's Allocable Share read from them. Every other document imports its interest matrices from here. Notation is that of [Notation](Notation.md).
+This document defines how direct interests become direct and indirect interests: Ownership Interests over the real numbers, the same with some Parent Entities absorbing what reaches them, and Controlling Interests over the Booleans. The ownership graphs of the group and the MNE Group's Allocable Share are in [Group](<Group.md#group-ownership-graph>). Notation is that of [Notation](Notation.md).
 
 # Direct Ownership Matrix
 
@@ -282,84 +282,4 @@ $$
 }
 $$
 
-These are the direct and indirect Ownership and Controlling Interest matrices imported by the other documents. Documents that need another graph, such as the Profit Ownership Interests of the members, evaluate $f$ on it themselves.
-
-# Group Ownership Graph
-
-Parent Entities, the IIR, the UTPR and Article 7.4 follow interests through the group only. Besides the direct matrices this needs the Entity indicator vectors $\mathbf{ce}$, $\mathbf{ee}$, $\mathbf{ie}$ and $\mathbf{group\text{-}upe}$, and the JV vectors $\mathbf{jv}$, $\mathbf{jvsub}$, $\mathbf{jvmember}$ and the JV Group matrix $\mathbf{J}$ of [Subgroups](<Group.md#jv-groups>).
-
-**Members**
-
-$$
-\mathbf{member}:=\mathbf{ce}\lor\mathbf{ee}\lor\mathbf{jv}\lor\mathbf{jvsub}
-$$
-
-Excluded Entities stay in the graph. They are not Parent Entities and are never payable, but they are Group Entities consolidated in the UPE's financial statements, so an interest a Parent Entity or a UPE holds through one is still its interest. Removing them would cut every chain that runs through them: a UPE that is itself an Excluded Entity would hold nothing, and the Entities below an Excluded Entity would escape the UTPR (Article 2.5.2; Commentary on Article 2.1.3 ¶18). Entities outside the group are left out.
-
-**JV Groups**
-
-A JV Group is calculated as a separate MNE Group (Article 6.4.1(a)) and is not consolidated, so what its members hold outside it belongs to other owners (Article 2.2.3). An interest held by a JV Group member counts only within its own JV Group:
-
-$$
-\mathbf{Keep}:=\left(\neg\mathbf{jvmember}\times\mathbf{1}_N^{T}\right)\lor\left(\mathbf{J}^{T}\times\mathbf{J}\right)
-$$
-
-$(\mathbf{J}^{T}\times\mathbf{J})_{ij}$ is `True` iff Entities $i$ and $j$ are in the same JV Group. A JV or a JV Subsidiary is therefore the end of a path or a step within its own JV Group, never a step on the way to a CE or to another JV Group. If the UPE holds 50% of a JV that holds 80% of a JV Subsidiary, the UPE holds 40% of the JV Subsidiary (Commentary on Article 6.4.1 ¶91). If the JV also holds 20% of a CE, the UPE holds none of the CE through it.
-
-**Graph**
-
-$$
-\boxed{
-\begin{aligned}
-m(\mathbf{A})&:=\operatorname{diag}(\mathbf{member})\left(\mathbf{A}\odot\mathbf{Keep}\right)\operatorname{diag}(\mathbf{member})\\
-\mathbf{Y}^{\mathrm{group}}&:=f\bigl(m(\mathbf{X}_0)\bigr)
-\end{aligned}
-}
-$$
-
-$\mathbf{Y}$ of the [Model Matrices](#model-matrices) is needed first, since the JV Groups are identified from it.
-
-# Profit Ownership Graph
-
-The IIR, the UTPR and Article 7.4 read Profit Ownership Interests from the same graph, with the Article 7.4 applicability matrix $\mathbf{R}^{7.4}\in[0,1]^{N\times N}$, an input.
-
-**Investment Entities under Article 7.4**
-
-Article 7.4 applies to an Investment Entity that is a CE other than a UPE, or a JV Subsidiary. An Investment Entity that is a UPE or a JV is not adjusted.
-
-$$
-\mathbf{ie\text{-}adjustable}:=\mathbf{ie}\land\left((\mathbf{ce}\land\neg\mathbf{group\text{-}upe})\lor\mathbf{jvsub}\right)
-$$
-
-For such an Entity $j$, $(\mathbf{R}^{7.4})_{ij}$ is the proportion of Entity $i$'s direct Profit Ownership Interest in $j$ that is not subject to an election under Article 7.5 or 7.6: 1 means the whole interest stays under Article 7.4 and 0 means none of it does. Every other entry must be 1.
-
-**Graph**
-
-$$
-\boxed{
-\begin{aligned}
-\mathbf{X}^{\mathrm{profit}}&:=m\bigl(\mathbf{X}_0^{\mathrm{profit}}\odot u(\mathbf{R}^{7.4})\bigr)\\
-\mathbf{Y}^{\mathrm{profit}}&:=f\bigl(\mathbf{X}^{\mathrm{profit}}\bigr)
-\end{aligned}
-}
-$$
-
-$u$ keeps the treasury shares on the diagonal at their full ratio. In a column that is not $\mathbf{ie\text{-}adjustable}$, $\mathbf{R}^{7.4}$ changes nothing.
-
-# MNE Group's Allocable Share
-
-It is measured from the reference owners of each Entity, $\mathbf{Ref}$ of [Subgroups](<Group.md#minority-owned-subgroups>): every group UPE for a CE, and the top-level JV for a JV Subsidiary.
-
-The MNE Group's Allocable Share (Article 7.4.4) is the interest of the reference owners in an adjustable Investment Entity, and 1 for every other Entity:
-
-$$
-\boxed{
-\boldsymbol{\alpha}:=\mathbf{1}_N-\mathbf{ie\text{-}adjustable}+\mathbf{ie\text{-}adjustable}\odot\left((\mathbf{Ref}\odot\mathbf{Y}^{\mathrm{profit}})^{T}\times\mathbf{1}_N\right)
-}
-$$
-
-- If the UPE holds 100% of a holding company that holds 60% of an Investment Entity, $\alpha=60\%$.
-- If the UPE holds 100% of an Investment Entity and half of that interest is under an Article 7.5 election, $\alpha=50\%$.
-- The group UPE indicator is used because the UPE remains the reference owner even where it is an Excluded Entity and cannot itself apply the IIR.
-
-$\boldsymbol{\alpha}$ depends on ownership only. [Top-up Tax Calculation](<Top-up Tax Calculation.md>) scales the GloBE Income and the Substance-based Income Exclusion of each Entity by it, and [IIR](<IIR.md#allocation-of-top-up-tax>) and [UTPR](UTPR.md) divide by it.
+These are the direct and indirect Ownership and Controlling Interest matrices imported by the other documents. Documents that need another graph evaluate $f$ on it themselves, such as the [Group Ownership Graph](<Group.md#group-ownership-graph>) and the [Profit Ownership Graph](<Group.md#profit-ownership-graph>).

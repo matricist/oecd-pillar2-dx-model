@@ -179,7 +179,7 @@ $$
 
 - C holds 10% of itself, so B's 90% is the whole of the outstanding interest: $(\mathbf{Y})_{4,5}=1$, and the treasury shares remain on the diagonal as $(\mathbf{Y})_{5,5}=0.1$.
 - F holds 10% of its parent E, so D's 90% is the whole of the outstanding interest in E: $(\mathbf{Y})_{20,21}=1$, and the circular holding appears on the diagonal as $(\mathbf{Y})_{21,21}=(\mathbf{Y})_{22,22}=0.1$. No separate rule is needed: $f$ treats it like treasury shares.
-- JS1 holds 6% of S, so the UPE holds $0.25+0.5\times0.06=0.28$ of S and B holds 0.03. $\mathbf{Y}$ follows every path. The [group ownership graph](<Ownership Interest.md#group-ownership-graph>) used for Parent Entities and the IIR leaves out what a JV Group member holds outside its JV Group, so there B holds nothing of S.
+- JS1 holds 6% of S, so the UPE holds $0.25+0.5\times0.06=0.28$ of S and B holds 0.03. $\mathbf{Y}$ follows every path. The [group ownership graph](<Group.md#group-ownership-graph>) used for Parent Entities and the IIR leaves out what a JV Group member holds outside its JV Group, so there B holds nothing of S.
 - IE1 has two shareholders: $(\mathbf{Y})_{4,7}=0.4+1\times0.6=1$ for B, and $(\mathbf{Y})_{5,7}=0.6$ for C.
 
 **Direct Controlling Interest matrix** $\mathbf{C}_0$
@@ -297,7 +297,7 @@ One row per Entity. *Given* is input; every other column is derived from the mat
 - P1 is tested with A, and P2 and P3 with C, for TCSH; for the ETR they are separated by $\mathbf{group\text{-}id}=12$.
 - IE2 shares $\mathbf{group\text{-}id}=12$ with its Minority-Owned Subgroup but forms its own ETR Calculation Group through $\operatorname{eq}(\mathbf{ie})$.
 - IE3 is a Single MOCE, yet joins IE1 in the Investment Entity group of XL.
-- The [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>) $\boldsymbol{\alpha}$ is the UPE's interest for the Investment Entities, 1 for IE1, 0.24 for IE2 and 0.1 for IE3, and 1 for every other Entity. The UPE holds 20% of IE3, and half of that interest is under an Article 7.5 election ($(\mathbf{R}^{7.4})_{1,17}=0.5$): the UPE takes that half of its share into its own income, and only the other half stays with IE3.
+- The [MNE Group's Allocable Share](<Group.md#mne-groups-allocable-share>) $\boldsymbol{\alpha}$ is the UPE's interest for the Investment Entities, 1 for IE1, 0.24 for IE2 and 0.1 for IE3, and 1 for every other Entity. The UPE holds 20% of IE3, and half of that interest is under an Article 7.5 election ($(\mathbf{R}^{7.4})_{1,17}=0.5$): the UPE takes that half of its share into its own income, and only the other half stays with IE3.
 
 # IIR Payability
 
