@@ -37,6 +37,8 @@ The rest of this document drops the rows and columns outside $\mathbf{s}$ and wr
 
 Three vectors place every Entity. Each is read from the matrices in one step.
 
+Selection is taken over the Boolean semiring; here $\mathbf{C}_0$ and $\mathbf{C}$ are read as 0/1 matrices over the integers, so that products count. Between two Entities there is at most one chain of control, so the integer closure of $\mathbf{C}_0$ is again $\mathbf{C}$, as in [Closure](<Ownership Interest.md#closure>).
+
 **Level:** the number of Entities that control $j$, directly or indirectly. Roots have level 0.
 
 $$
@@ -66,7 +68,7 @@ d_i:=1+\max_j\,(\mathbf{I}_M+\mathbf{C})_{ij}\,(\ell_j-\ell_i)
 }
 $$
 
-A leaf has depth 1. $\mathbf{d}$ is also the fixed point of $d_i\leftarrow1+\max_{j:(\mathbf{C})_{ij}}d_j$, with the maximum over an empty set read as 0. Depth is used only to order Entities.
+A leaf has depth 1. $\mathbf{d}$ is also the fixed point of $d_i\leftarrow1+\max_{j:(\mathbf{C}_0)_{ij}}d_j$, with the maximum over an empty set read as 0. Depth is used only to order Entities.
 
 # Order
 
