@@ -161,27 +161,16 @@ If $j$ absorbs for itself, $j\in\mathcal{S}$, column $j$ of $\mathbf{L}^{\mathca
 
 ## Correction Form
 
-$a$ follows from $\mathbf{Y}=f(\mathbf{X})$ without inverting the whole graph again. For a column $j\notin\mathcal{S}$, let
+By the Definition every column $j$ needs its own inverse $\mathbf{L}^{\mathcal{S}}$. The correction form gets $a$ from $\mathbf{L}$, or $\mathbf{Y}$, computed once: take every path into $j$ and subtract the paths that pass through $\mathcal{S}$.
 
-$$
-\mathbf{K}_{\mathcal{S}}:=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}
-$$
+**Notation.** A set as subscript restricts to its rows or columns: $\mathbf{L}_{i\mathcal{S}}$ is row $i$ of $\mathbf{L}$ on the columns of $\mathcal{S}$, $\mathbf{L}_{\mathcal{S}j}$ is column $j$ on the rows of $\mathcal{S}$, $\mathbf{L}_{\mathcal{S}\mathcal{S}}$ is the block on both, and $\mathbf{L}_{\mathcal{S},:}$ is the rows of $\mathcal{S}$. Fix a column $j\notin\mathcal{S}$.
 
-Then
+**Step 1, split at the last visit.** Cut every path from $i$ to $j$ at its last visit to $\mathcal{S}$, the start included.
 
-$$
-\boxed{
-a(\mathbf{X};\mathbf{S})_{ij}=
-\begin{cases}
-(\mathbf{K}_{\mathcal{S}})_{ij}, & i\in\mathcal{S},\\[6pt]
-\dfrac{(\mathbf{Y})_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,i}}, & i\notin\mathcal{S},\ i\ne j.
-\end{cases}
-}
-$$
+- If the path never visits $\mathcal{S}$, it is counted in $(\mathbf{L}^{\mathcal{S}})_{ij}$. This needs $i\notin\mathcal{S}$.
+- Otherwise its last visit is some $m\in\mathcal{S}$. The path is a path from $i$ to $m$, counted in $(\mathbf{L})_{im}$, followed by a path from $m$ to $j$ that does not enter $\mathcal{S}$ again, counted in $(\mathbf{L}^{\mathcal{S}})_{mj}$.
 
-**Proof.** Two facts from the Direct Method: $u(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$, and $(\mathbf{Y})_{ij}=(\mathbf{L})_{ij}/(\mathbf{L})_{ii}$ for $i\ne j$.
-
-*Step 1, split at the last visit.* Let $j\notin\mathcal{S}$. Cut every path from $i$ to $j$ at its last visit to $\mathcal{S}$, the start included. If the path never visits $\mathcal{S}$, it is counted in $(\mathbf{L}^{\mathcal{S}})_{ij}$; this needs $i\notin\mathcal{S}$. Otherwise its last visit is some $m\in\mathcal{S}$: a path from $i$ to $m$, counted in $(\mathbf{L})_{im}$, followed by a path from $m$ to $j$ that does not enter $\mathcal{S}$ again, counted in $(\mathbf{L}^{\mathcal{S}})_{mj}$. The cut is unique, so
+The cut is unique, so summing over all paths,
 
 $$
 (\mathbf{L})_{ij}=
@@ -191,31 +180,63 @@ $$
 \end{cases}
 $$
 
-*Step 2, $i\in\mathcal{S}$.* The first case, for all $i\in\mathcal{S}$ at once, is $\mathbf{L}_{\mathcal{S}j}=\mathbf{L}_{\mathcal{S}\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}$. $\mathbf{L}_{\mathcal{S}\mathcal{S}}$ is invertible: cut every path between two Entities of $\mathcal{S}$ at its first return to $\mathcal{S}$. With $\mathbf{F}$ the sums over the paths of length at least 1 between Entities of $\mathcal{S}$ that pass no Entity of $\mathcal{S}$ in between, $\mathbf{L}_{\mathcal{S}\mathcal{S}}=\mathbf{I}+\mathbf{F}\mathbf{L}_{\mathcal{S}\mathcal{S}}$, that is, $(\mathbf{I}-\mathbf{F})\mathbf{L}_{\mathcal{S}\mathcal{S}}=\mathbf{I}$. With $\mathbf{D}_{\mathcal{S}}$ the diagonal of $\mathbf{L}$ on $\mathcal{S}$,
+**Step 2, the absorbing Parent Entities.** The first case for every $i\in\mathcal{S}$ at once is $\mathbf{L}_{\mathcal{S}j}=\mathbf{L}_{\mathcal{S}\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}$. $\mathbf{L}_{\mathcal{S}\mathcal{S}}$ is invertible (shown below), so the shares of $j$ that the absorbing Parent Entities keep are
 
 $$
-\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}=\mathbf{L}_{\mathcal{S}\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}j}=\bigl(\mathbf{D}_{\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}\mathcal{S}}\bigr)^{-1}\bigl(\mathbf{D}_{\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}j}\bigr)=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S}j}=(\mathbf{K}_{\mathcal{S}})_{:,j}
+\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}=(\mathbf{K}_{\mathcal{S}})_{:,j},\qquad\mathbf{K}_{\mathcal{S}}:=\mathbf{L}_{\mathcal{S}\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S},:}
 $$
 
-This holds for every column outside $\mathcal{S}$. With the Definition, $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{K}_{\mathcal{S}})_{kj}$.
+This holds for every column outside $\mathcal{S}$, $j$ or any other. By the Definition, $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{K}_{\mathcal{S}})_{kj}$ for $k\in\mathcal{S}$.
 
-*Step 3, $i\notin\mathcal{S}$.* The second case, for $j$ and for $i$ itself in place of $j$, gives $(\mathbf{L}^{\mathcal{S}})_{ij}$ and $(\mathbf{L}^{\mathcal{S}})_{ii}$. Divide both by $(\mathbf{L})_{ii}$ and use Step 2 for columns $j$ and $i$:
-
-$$
-a(\mathbf{X};\mathbf{S})_{ij}=\frac{(\mathbf{L}^{\mathcal{S}})_{ij}}{(\mathbf{L}^{\mathcal{S}})_{ii}}=\frac{(\mathbf{L})_{ij}-\mathbf{L}_{i\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}}{(\mathbf{L})_{ii}-\mathbf{L}_{i\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}i}}=\frac{(\mathbf{Y})_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,i}}\qquad\blacksquare
-$$
-
-The denominator is $(\mathbf{L}^{\mathcal{S}})_{ii}/(\mathbf{L})_{ii}$, and $1\le(\mathbf{L}^{\mathcal{S}})_{ii}\le(\mathbf{L})_{ii}$, so it lies in $(0,1]$. It is below 1 only when $i$ holds itself through an absorbing Parent Entity: that loop is lost, so $i$'s other interests are grossed up, as treasury shares gross up the other holders.
-
-**Example, continued.** $\mathcal{S}=\{Q\}$. $u(\mathbf{Y})_{QQ}=1$, so $(\mathbf{K}_{\mathcal{S}})_{Qj}=(\mathbf{Y})_{Qj}=80\%$ and $(\mathbf{K}_{\mathcal{S}})_{QP}=0$. For $P$: $\dfrac{90\%-100\%\times80\%}{1-0}=10\%$.
-
-**Circular holding.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. $k$ holds 50% of $j$ through $i$, and $i$'s share of that through $k$ is $0.6\times0.5=30\%$. Every such path runs $i\to k\to i\to j$: it is $i$'s 30% interest in itself, not an interest in $j$ that $k$ holds apart from $i$. So
+**Step 3, the other Entities.** For $i\notin\mathcal{S}$, $i\ne j$, the second case of Step 1, for $j$ and for $i$ itself in place of $j$, with Step 2:
 
 $$
-a(\mathbf{X};\mathbf{S})_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
+(\mathbf{L}^{\mathcal{S}})_{ij}=(\mathbf{L})_{ij}-\mathbf{L}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,j},\qquad
+(\mathbf{L}^{\mathcal{S}})_{ii}=(\mathbf{L})_{ii}-\mathbf{L}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,i}
 $$
 
-**Removing Entities.** Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
+The first is the paths from $i$ to $j$ less those through $\mathcal{S}$; the second is $i$'s loops less those through $\mathcal{S}$. By the Definition,
+
+$$
+a(\mathbf{X};\mathbf{S})_{ij}=\frac{(\mathbf{L}^{\mathcal{S}})_{ij}}{(\mathbf{L}^{\mathcal{S}})_{ii}}=\frac{(\mathbf{L})_{ij}-\mathbf{L}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,j}}{(\mathbf{L})_{ii}-\mathbf{L}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,i}}
+$$
+
+**In terms of $\mathbf{Y}$.** By the Direct Method, $u(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$: each row of $\mathbf{L}$ divided by its diagonal entry. With $\mathbf{D}_{\mathcal{S}}$ the diagonal of $\mathbf{L}$ on $\mathcal{S}$,
+
+$$
+\mathbf{K}_{\mathcal{S}}=\mathbf{L}_{\mathcal{S}\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S},:}=\bigl(\mathbf{D}_{\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}\mathcal{S}}\bigr)^{-1}\bigl(\mathbf{D}_{\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S},:}\bigr)=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,u(\mathbf{Y})_{\mathcal{S},:}
+$$
+
+Only the columns of $\mathbf{K}_{\mathcal{S}}$ outside $\mathcal{S}$ are used, and there $u(\mathbf{Y})_{\mathcal{S},:}$ and $\mathbf{Y}_{\mathcal{S},:}$ agree. For $i\notin\mathcal{S}$, $i\ne j$, also $(\mathbf{L})_{ij}/(\mathbf{L})_{ii}=(\mathbf{Y})_{ij}$ and $\mathbf{L}_{i\mathcal{S}}/(\mathbf{L})_{ii}=\mathbf{Y}_{i\mathcal{S}}$. Dividing the fraction of Step 3 by $(\mathbf{L})_{ii}$ above and below:
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf{K}_{\mathcal{S}}&=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}\\[4pt]
+a(\mathbf{X};\mathbf{S})_{ij}&=
+\begin{cases}
+(\mathbf{K}_{\mathcal{S}})_{ij}, & i\in\mathcal{S},\\[6pt]
+\dfrac{(\mathbf{Y})_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{K}_{\mathcal{S}})_{:,i}}, & i\notin\mathcal{S},\ i\ne j.
+\end{cases}
+\end{aligned}
+}
+$$
+
+The denominator is $(\mathbf{L}^{\mathcal{S}})_{ii}/(\mathbf{L})_{ii}$. Both count the path of length 0, and $\mathbf{L}^{\mathcal{S}}$ counts fewer loops, so $1\le(\mathbf{L}^{\mathcal{S}})_{ii}\le(\mathbf{L})_{ii}$ and the denominator lies in $(0,1]$. It is below 1 only when $i$ holds itself through an absorbing Parent Entity: that loop is lost, so $i$'s other interests are grossed up, as treasury shares gross up the other holders.
+
+**Why $\mathbf{L}_{\mathcal{S}\mathcal{S}}$ is invertible.** Cut every path between two Entities of $\mathcal{S}$ at its first return to $\mathcal{S}$. Let $\mathbf{F}$ be the sums over the paths of length at least 1 between Entities of $\mathcal{S}$ that pass no Entity of $\mathcal{S}$ in between. A path is either of length 0, or a first piece counted in $\mathbf{F}$ followed by any path, so $\mathbf{L}_{\mathcal{S}\mathcal{S}}=\mathbf{I}+\mathbf{F}\mathbf{L}_{\mathcal{S}\mathcal{S}}$, that is, $(\mathbf{I}-\mathbf{F})\mathbf{L}_{\mathcal{S}\mathcal{S}}=\mathbf{I}$.
+
+**Example, continued.** $\mathcal{S}=\{Q\}$, and $\mathbf{Y}_{PQ}=100\%$, $\mathbf{Y}_{Pj}=90\%$, $\mathbf{Y}_{Qj}=80\%$, $\mathbf{Y}_{QP}=0$.
+
+- $u(\mathbf{Y})_{QQ}=1$, so $(\mathbf{K}_{\mathcal{S}})_{Qj}=80\%$ and $(\mathbf{K}_{\mathcal{S}})_{QP}=0$. $Q$ keeps 80%.
+- For $P$: $\dfrac{\mathbf{Y}_{Pj}-\mathbf{Y}_{PQ}(\mathbf{K}_{\mathcal{S}})_{Qj}}{1-\mathbf{Y}_{PQ}(\mathbf{K}_{\mathcal{S}})_{QP}}=\dfrac{90\%-100\%\times80\%}{1-100\%\times0}=10\%$.
+
+**Circular holding.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. Then $\mathbf{Y}_{ij}=100\%$, $\mathbf{Y}_{ik}=60\%$, $\mathbf{Y}_{kj}=\mathbf{Y}_{ki}=50\%$, and $u(\mathbf{Y})_{kk}=1$.
+
+- $(\mathbf{K}_{\mathcal{S}})_{kj}=(\mathbf{K}_{\mathcal{S}})_{ki}=50\%$. $k$ keeps 50% of $j$, which it holds through $i$.
+- For $i$: $\dfrac{100\%-60\%\times50\%}{1-60\%\times50\%}=\dfrac{70\%}{70\%}=100\%$.
+
+The 30% subtracted above is the path $i\to k\to i\to j$. The 30% subtracted below is the loop $i\to k\to i$. That path is $i$'s interest in itself, not an interest in $j$ that $k$ holds apart from $i$, so $i$ keeps all of $j$.
 
 # Controlling Interest
 
