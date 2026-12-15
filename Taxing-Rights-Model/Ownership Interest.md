@@ -152,13 +152,6 @@ a(\mathbf{X};\mathbf{S})_{:,j}:=\Bigl(\operatorname{diag}(\mathbf{L}^{\mathcal{S
 }
 $$
 
-This is the limit of the [Iterative Method](#iterative-method) run with the columns of $\mathcal{S}$ removed. Read entry by entry, for $j\notin\mathcal{S}$:
-
-- For $k\in\mathcal{S}$: $(\mathbf{L}^{\mathcal{S}})_{kk}=1$, so $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{L}^{\mathcal{S}})_{kj}$, the share of $j$ that $k$ keeps.
-- For any other $i\ne j$: $a(\mathbf{X};\mathbf{S})_{ij}=(\mathbf{L}^{\mathcal{S}})_{ij}/(\mathbf{L}^{\mathcal{S}})_{ii}$, the interest that reaches $i$ without passing an absorbing Parent Entity, divided by $i$'s own loops as in the Direct Method.
-
-If $j$ absorbs for itself, $j\in\mathcal{S}$, column $j$ of $\mathbf{L}^{\mathcal{S}}$ is the unit vector of $j$, and column $j$ of $a$ is zero. With no absorbing Parent Entities, $\mathbf{L}^{\mathcal{S}}=\mathbf{L}$ and $a(\mathbf{X};\mathbf{0})=f(\mathbf{X})$. Treasury shares and circular ownership are handled as in $f$, so $\mathbf{X}$ keeps its diagonal.
-
 ## Correction Form
 
 By the Definition every column $j$ needs its own inverse $\mathbf{L}^{\mathcal{S}}$. The correction form gets $a$ from $\mathbf{L}$, or $\mathbf{Y}$, computed once: take every path into $j$ and subtract the paths that pass through $\mathcal{S}$.
