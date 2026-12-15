@@ -27,10 +27,11 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 ## 2. Transitional CbCR Safe Harbours Test
 
 1. [Ownership and Controlling Interest](<Ownership Interest.md>)
-2. [Initial Location](<Location.md#location-state>)
-3. [JV Groups](<Subgroups.md#jv-groups>)
-4. [TCSH Group](<Group.md#tcsh-group>)
-5. [Transitional CbCR Safe Harbours Test](<Transitional CbCR Safe Harbours Test.md>)
+2. [JV Groups](<Subgroups.md#jv-groups>)
+3. [Taxing Rights](<Taxing Rights.md>) with every Flow-through Entity at its jurisdiction of creation, giving $\mathbf{Payable}^{c}$
+4. [Location](<Group.md#location>)
+5. [TCSH Group](<Group.md#tcsh-group>)
+6. [Transitional CbCR Safe Harbours Test](<Transitional CbCR Safe Harbours Test.md>)
 
 ## 3. Top-up Tax Calculation
 
@@ -43,9 +44,8 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 ## 4. Applying IIR
 
 1. Side-by-Side Safe Harbour: not modelled
-2. [Location of Flow-through Entities](<Location.md#fixed-point>): repeat 3.3 to 3.5 until the location state no longer changes
-3. [Taxing Rights](<Taxing Rights.md>)
-4. [IIR](IIR.md)
+2. [Taxing Rights](<Taxing Rights.md>) with the final location
+3. [IIR](IIR.md)
 
 ## 5. Applying UTPR
 

@@ -28,7 +28,7 @@ Article 6.5.1(d) reads every reference to the UPE as a reference to the UPEs. Ea
 | Top-down rule, Article 2.1.3(a) | $\mathbf{Gap}$ in [Taxing Rights](<Taxing Rights.md#iir-payability>) | Every UPE that holds an interest in the Intermediate Parent Entity must be charged under a Qualified IIR |
 | Allocable Share of each Parent Entity | $\mathbf{Net\text{-}iir}$ in [IIR](IIR.md) | Each UPE has its own row; an arrangement to share profits between the UPEs changes nothing (Commentary on Article 6.5 ¶108) |
 | UTPR, Article 2.5.2 | $\mathbf{Residual}$ in [UTPR](<UTPR.md#upe-residual>) | The UTPR applies to an Entity if any UPE holds an interest in it that no Qualified IIR charges |
-| A Flow-through Entity that is the UPE is located where it was created | $\mathbf{s}_0$ in [Location](<Location.md#location-state>) | Each UPE |
+| A Flow-through Entity that is the UPE is located where it was created | $\mathbf{stateless}$ in [Location](<Group.md#location>) | Each UPE |
 
 **Basis.** The Commentary states the combined reading for the POPE test (¶105–106) and gives the two cases behind $\mathbf{Gap}$ (¶107). For the JV test, the MOCE test, the Allocable Share and the UTPR it says only that references to the UPE are references to the UPEs (¶104). Adding the interests of the UPEs is the reading taken here, because the combined group is one MNE Group whose top is the UPEs together.
 

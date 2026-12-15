@@ -16,7 +16,7 @@ All inputs are for the same $N$ Entities and $M$ jurisdictions.
 | $\mathbf{tt\text{-}entt}$ | $\mathbb{R}_{\ge0}^{N}$ | Top-up Tax of each Entity, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>) |
 | $\mathbf{ce},\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | CEs and Investment Entities |
 | $\mathbf{Entt\text{-}jur}$ | $\{0,1\}^{N\times M}$ | Entity-to-jurisdiction matrix |
-| $\mathbf{Entt\text{-}cjur},\mathbf{fte},\mathbf{stateless}$ | | Jurisdiction of creation, Flow-through Entities and Stateless Entities, from [Location](Location.md) |
+| $\mathbf{Entt\text{-}cjur},\mathbf{fte},\mathbf{stateless}$ | | Jurisdiction of creation, Flow-through Entities and Stateless Entities, from [Location](<Group.md#location>) |
 | $\mathbf{emp},\mathbf{tan}$ | $\mathbb{R}_{\ge0}^{N}$ | Number of Employees and Net Book Value of Tangible Assets of each Entity; those of a Flow-through Entity after the allocation to its PEs |
 | $\mathbf{qutpr\text{-}impl}$ | $\{0,1\}^{M\times1}$ | The jurisdiction has a Qualified UTPR in force |
 | $\mathbf{utpr\text{-}zero}$ | $\{0,1\}^{M\times1}$ | An amount allocated to the jurisdiction in a prior Fiscal Year has not yet been collected (Article 2.6.3) |

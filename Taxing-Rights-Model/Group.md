@@ -1,4 +1,4 @@
-The Entities of a jurisdiction are divided into the groups in which amounts are aggregated: Tested Jurisdictions for the Transitional CbCR Safe Harbour, and Full Calculation Groups for the Effective Tax Rate and the Top-up Tax (Articles 5.1, 5.6, 6.4 and 7.4). Each group has a key that stays the same across Fiscal Years. Notation is that of [Notation](Notation.md).
+Each Entity is located in a jurisdiction or is stateless, and the Entities of a jurisdiction are divided into the groups in which amounts are aggregated: Tested Jurisdictions for the Transitional CbCR Safe Harbour, and Full Calculation Groups for the Effective Tax Rate and the Top-up Tax (Articles 5.1, 5.6, 6.4 and 7.4). Each group has a key that stays the same across Fiscal Years. Notation is that of [Notation](Notation.md).
 
 # Inputs
 
@@ -10,19 +10,57 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 | $\mathbf{smoce}$ | $\{0,1\}^{N\times1}$ | Single MOCEs, from [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
 | $\mathbf{jvmember}$ | $\{0,1\}^{N\times1}$ | JV Group members, from [Subgroups](<Subgroups.md#jv-groups>) |
 | $\mathbf{jv\text{-}id}$ | $\{0,\ldots,N\}^{N\times1}$ | Index of each Entity's top-level JV, 0 outside every JV Group, from [Subgroups](<Subgroups.md#jv-groups>) |
-| $\mathbf{Entt\text{-}jur}$ | $\{0,1\}^{N\times M}$ | Entity-to-jurisdiction matrix of a location state, from [Location](<Location.md#location-state>) |
+| $\mathbf{Entt\text{-}cjur}$ | $\{0,1\}^{N\times M}$ | The jurisdiction where each Entity is located, or for a Flow-through Entity, the jurisdiction where it was created; a PE described in paragraph (d) of its definition may have none |
+| $\mathbf{fte\text{-}tt},\mathbf{reverse\text{-}hybrid}$ | $\{0,1\}^{N\times1}$ | Tax Transparent Entities and Reverse Hybrid Entities |
+| $\mathbf{pe\text{-}d}$ | $\{0,1\}^{N\times1}$ | PEs described in paragraph (d) of the definition |
+| $\mathbf{group\text{-}upe}$ | $\{0,1\}^{N\times1}$ | The group's UPEs |
+| $\mathbf{Payable}^{c}$ | $\{0,1\}^{N\times N}$ | $\mathbf{Payable}$ of [Taxing Rights](<Taxing Rights.md#iir-payability>) with every Flow-through Entity at its jurisdiction of creation, as defined in [Location](#location) |
 | $\mathbf{ce}$ | $\{0,1\}^{N\times1}$ | CEs |
 | $\mathbf{entity\text{-}id}$ | $\text{String}^{N}$ | Identifier of each Entity that stays the same across Fiscal Years |
 | $\mathbf{code}$ | $\text{CountryCode}^{M}$ | ISO code of each jurisdiction |
 | $\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | Investment Entities |
 | $\mathbf{tcsh\text{-}entt}$ | $\{0,1\}^{N\times1}$ | Entities under an applied Transitional CbCR Safe Harbour, from [TCSH](<Transitional CbCR Safe Harbours Test.md#effect>); used by the ETR Calculation Group only |
-| $\mathbf{stateless}$ | $\{0,1\}^{N\times1}$ | Stateless Entities of the same location state, from [Location](<Location.md#location-state>); their rows of $\mathbf{Entt\text{-}jur}$ are all `False` |
 
 $\mathbf{idx}:=(1,\ldots,N)^{T}$, and $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\times(1,\ldots,M)^{T}$ is the index of each Entity's jurisdiction, 0 for a Stateless Entity. Keys use identifiers that stay the same across Fiscal Years: $\mathbf{jur\text{-}code}_i$ is $\mathbf{code}_{\mathbf{jur}_i}$, or `none` for a Stateless Entity, and for a vector $\mathbf{v}$ of Entity indices, $\operatorname{id}(\mathbf{v})_i$ is $\mathbf{entity\text{-}id}_{\mathbf{v}_i}$, or `main` where $\mathbf{v}_i=0$. For a key $\mathbf{k}$, a vector of tuples, and an indicator $\mathbf{u}$, $\operatorname{part}(\mathbf{k};\mathbf{u})\in\{0,1\}^{N\times M'}$ has one column for each of the $M'$ distinct keys among the Entities with $\mathbf{u}=1$, and its $(i,g)$ entry is 1 iff $u_i=1$ and $\mathbf{k}_i$ is the $g$-th key. It is built by sorting or hashing the keys.
 
+# Location
+
+Every Entity is located in its jurisdiction of $\mathbf{Entt\text{-}cjur}$ unless it is stateless (Article 10.3).
+
+$$
+\boxed{\mathbf{Entt\text{-}cjur}\times\mathbf{1}_M\le\mathbf{1}_N,\qquad\mathbf{Entt\text{-}cjur}\times\mathbf{1}_M\ge\neg\mathbf{pe\text{-}d}}
+$$
+
+Each Entity has at most one jurisdiction, and only a PE of paragraph (d) may have none.
+
+**Required to apply an IIR.** Article 2.1 makes a Parent Entity apply the IIR for each Entity it is payable for, itself included where a jurisdiction extends its IIR to the Parent Entity's own Top-up Tax (Commentary on Article 2.1.6 ¶24–26); whether that Entity is low-taxed is decided in [IIR](IIR.md). A Flow-through Entity is therefore required to apply an IIR iff it would be payable for some Entity if it were located where it was created. This is tested once, with every Flow-through Entity at its jurisdiction of creation:
+
+$$
+\begin{aligned}
+\mathbf{fte}&:=\mathbf{fte\text{-}tt}\lor\mathbf{reverse\text{-}hybrid}\\
+\mathbf{Payable}^{c}&:=\mathbf{Payable}\ \text{of [Taxing Rights](<Taxing Rights.md#iir-payability>) with}\ \mathbf{Entt\text{-}jur}=\operatorname{diag}(\neg\mathbf{pe\text{-}d})\times\mathbf{Entt\text{-}cjur}\\
+\mathbf{required}&:=\left(\mathbf{Payable}^{c}\times\mathbf{1}_N\right)>0
+\end{aligned}
+$$
+
+**Final location**
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf{stateless}&:=\mathbf{pe\text{-}d}\lor\left(\mathbf{fte}\land\neg\mathbf{group\text{-}upe}\land\neg\mathbf{required}\right)\\
+\mathbf{Entt\text{-}jur}&:=\operatorname{diag}(\neg\mathbf{stateless})\times\mathbf{Entt\text{-}cjur}
+\end{aligned}
+}
+$$
+
+- A Flow-through Entity that is the UPE or is required to apply an IIR is located where it was created; any other Flow-through Entity is stateless (Article 10.3.2). A PE of paragraph (d) is stateless (Article 10.3.3(d)); Article 10.3.2 does not apply to PEs (Commentary on Article 10.3 ¶185).
+- $\mathbf{required}$ depends on ownership and legislation only, not on the Top-up Tax, so the location is found in one step before any amount is calculated. A Flow-through Entity payable for an Entity that turns out not to be low-taxed is still located where it was created, and any GloBE Income or Loss and Covered Taxes it keeps after Article 3.5 are aggregated there.
+- Every other document uses $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ from here. The row of a Stateless Entity in $\mathbf{Entt\text{-}jur}$ is all `False`.
+
 # TCSH Group
 
-The TCSH Group uses the initial location state $\mathbf{s}_0$ of [Location](<Location.md#location-state>). The ETR Calculation Group is built for each location state that Location evaluates, and finally for $\mathbf{stateless}$.
+Both groups use $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ of [Location](#location).
 
 Investment Entities and Stateless Entities are out of scope. Only JV Groups are distinguished within a jurisdiction.
 

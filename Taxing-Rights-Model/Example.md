@@ -11,7 +11,7 @@ Each section applies one document and links to it; the symbols are defined there
 | Excluded Entity | An Entity outside the rules, such as a pension fund | Input |
 | PE | Permanent Establishment: a branch treated as a separate Entity | Input |
 | Investment Entity | A fund or similar Entity, calculated separately | Input |
-| Stateless Entity | A Flow-through Entity that is not the UPE and is not required to apply an IIR, or a PE described in paragraph (d) | [Location](Location.md) |
+| Stateless Entity | A Flow-through Entity that is not the UPE and is not required to apply an IIR, or a PE described in paragraph (d) | [Location](<Group.md#location>) |
 | JV, JV Subsidiary | An equity-method Entity held at least 50% by the UPE, and the Entities it controls | [Subgroups](<Subgroups.md#jv-groups>) |
 | MOCE | Minority-Owned Constituent Entity: held 30% or less by the UPE | [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
 | MOPE, MOS | The top MOCE of a Minority-Owned Subgroup, and the MOCEs it controls | [Subgroups](<Subgroups.md#minority-owned-subgroups>) |

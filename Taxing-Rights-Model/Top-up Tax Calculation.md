@@ -2,7 +2,7 @@ The Effective Tax Rate and Top-up Tax of each Full Calculation Group (Articles 5
 
 # Inputs
 
-Entity vectors are indexed by the $N$ Entities and group vectors by the $M_{Calc}$ Full Calculation Groups of [ETR Calculation Group](<Group.md#etr-calculation-group>). A group input belongs to the group's $\mathbf{group\text{-}key}$, so it follows an Entity that [moves](<Location.md#fixed-point>).
+Entity vectors are indexed by the $N$ Entities and group vectors by the $M_{Calc}$ Full Calculation Groups of [ETR Calculation Group](<Group.md#etr-calculation-group>). A group input belongs to the group's $\mathbf{group\text{-}key}$.
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ $$
 
 provided that a group with $\mathbf{actt\text{-}4.1.5}>0$ has at least one Entity with $\mathbf{key\text{-}4.1.5}>0$. A group with $\mathbf{regular}>0$ always has an Entity with GloBE Income.
 
-$\mathbf{tt\text{-}entt}$ is the Top-up Tax of each Entity. It decides which Flow-through Entities are [required to apply an IIR](<Location.md#required-to-apply-an-iir>), and with the final location it is the Top-up Tax used in [IIR](IIR.md).
+$\mathbf{tt\text{-}entt}$ is the Top-up Tax of each Entity, used in [IIR](IIR.md).
 
 **GloBE Income for the IIR** (Articles 5.4.2, 5.4.3)
 

@@ -14,7 +14,7 @@ $N$ Entities, indexed $1,\ldots,N$.
 | $\mathbf{entity\text{-}id}$ | $\text{String}^{N}$ | [Identifier](<../../Taxing-Rights-Model/Group.md#inputs>) of each Entity that stays the same across Fiscal Years |
 | $\mathbf{X}_0$ | $[0,1]^{N\times N}$ | [Direct Ownership Interest matrix](<../../Taxing-Rights-Model/Ownership Interest.md#direct-ownership-matrix>) |
 | $\mathbf{C}_0$ | $\{0,1\}^{N\times N}$ | [Direct Controlling Interest matrix](<../../Taxing-Rights-Model/Ownership Interest.md#direct-controlling-matrix>) |
-| $\mathbf{Entt\text{-}cjur}$ | $\{0,1\}^{N\times M}$ | [Jurisdiction of location, or of creation](<../../Taxing-Rights-Model/Location.md#inputs>) for a Flow-through Entity or a PE of paragraph (d); $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ are derived from it by [Location](<../../Taxing-Rights-Model/Location.md#fixed-point>) |
+| $\mathbf{Entt\text{-}cjur}$ | $\{0,1\}^{N\times M}$ | [Jurisdiction of location, or of creation](<../../Taxing-Rights-Model/Group.md#inputs>) for a Flow-through Entity or a PE of paragraph (d); $\mathbf{Entt\text{-}jur}$ and $\mathbf{stateless}$ are derived from it by [Location](<../../Taxing-Rights-Model/Group.md#location>) |
 | $\mathbf{Entt\text{-}tin}$ | $\{0,1\}^{N\times K}$ | Entity-to-TIN matrix |
 | $\mathbf{group\text{-}upe},\mathbf{ce},\mathbf{ee},\mathbf{pe},\mathbf{pe\text{-}d},\mathbf{ie},\mathbf{eqt},\mathbf{fte\text{-}tt},\mathbf{reverse\text{-}hybrid}$ | $\{0,1\}^{N}$ | Classifications used by the Taxing Rights Model |
 | $\mathbf{hybrid},\mathbf{insurance\text{-}ie},\mathbf{securitisation},\mathbf{nmce},\mathbf{non\text{-}group}$ | $\{0,1\}^{N}$ | Classifications reported only in the return |
