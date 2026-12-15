@@ -83,7 +83,7 @@ def f(X):
 
 
 Y, C = f(X0), f(C0.astype(float)).round().astype(bool)                         # control is acyclic, so f needs no normalization
-# Subgroups
+# Group: Subgroups
 ALL = np.ones((N, N), bool)
 idx = np.arange(1, N + 1)
 eq = lambda v: np.equal.outer(v, v)
@@ -116,7 +116,7 @@ smoce = size == 1
 upe = group_upe & ~ee
 Yp = f(np.diag(ce) @ X0 @ np.diag(ce))
 # Ownership Interest: Group Ownership Graph
-g_unit = lambda A: A - np.diag(np.diag(A)) + I
+u_diag = lambda A: A - np.diag(np.diag(A)) + I   # Ownership Interest: u
 group_member = ce | ee | jvt | jvsub
 Keep = np.outer(~jvmember, np.ones(N, bool)) | ((J.T.astype(int) @ J.astype(int)) > 0)
 m_group = lambda A: np.diag(group_member) @ (A * Keep) @ np.diag(group_member)
@@ -146,12 +146,12 @@ Payable = Candidate & ~bp(bp(np.diag(~upe), Cover).T, Charge) & ~(bp(bp(np.diag(
 R74 = np.ones((N, N))
 R74[ix["UPE"], ix["IE3"]] = .5                           # half of the UPE's interest in IE3 is under an Article 7.5 election
 ie_adj = ie & ((ce & ~group_upe) | jvsub)
-X_iir = m_group(X0 * g_unit(R74))
+X_iir = m_group(X0 * u_diag(R74))
 Y_iir = f(X_iir)
 alpha = 1 - ie_adj + ie_adj * ((Ref * Y_iir).T @ one)
 
 
-def h(X, S):
+def absorb(X, S):
     """Ownership with the Parent Entities of S absorbing, column by column."""
     return np.stack([f(X @ np.diag(1 - S[:, j]))[:, j] for j in range(N)], axis=1)
 
@@ -598,16 +598,16 @@ iir_income = ~deemed * globe_income + deemed * tt_entt / r_min
 
 # IIR under Qualified IIRs: Net Income Inclusion Ratio
 Qpay = (np.diag(qiir) @ Payable).astype(float)                         # Q: payable under a Qualified IIR, itself included
-H = h(X_iir, Qpay)
-net = g_unit(H) * Qpay                                                 # Net-iir^Q
-net_all = g_unit(H) * Payable                                          # Net-iir
-gross_iir = g_unit(Y_iir) * Payable
+H = absorb(X_iir, Qpay)
+net = u_diag(H) * Qpay                                                 # Net-iir^Q
+net_all = u_diag(H) * Payable                                          # Net-iir
+gross_iir = u_diag(Y_iir) * Payable
 adj = np.diag(dag(alpha))                                              # division by the MNE Group's Allocable Share
 charged = net @ adj
 iir_topup = net_all @ adj @ np.diag(tt_entt)
 
 # UTPR
-residual = np.diag(group_upe) @ (g_unit(H) * (1 - Qpay))
+residual = np.diag(group_upe) @ (u_diag(H) * (1 - Qpay))
 base = ~jvmember + jvmember * (adj @ Y_iir.T @ group_upe)
 upe_jur = (EJ.T @ group_upe) > 0
 ref_jur = np.array([j == initial["ref"] for j in jurs])
