@@ -6,7 +6,7 @@ The share of the Top-up Tax of each low-taxed Entity that each payable Parent En
 | --- | --- | --- |
 | $\mathbf{X}^{\mathrm{profit}},\mathbf{Y}^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | The Profit Ownership Graph, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
 | $\boldsymbol{\alpha}$ | $[0,1]^{N}$ | The MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#mne-groups-allocable-share>) |
-| $a$, $u$ | | The cut ownership function and the unit-diagonal function, from [Ownership Interest](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) |
+| $a$, $u$ | | The absorbing ownership function and the unit-diagonal function, from [Ownership Interest](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) |
 | $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | $(\mathbf{Payable})_{ij}=1$: Parent Entity $i$ is payable for Entity $j$; on the diagonal, Entity $j$ pays its own Top-up Tax. From [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{tt\text{-}entt}$ | $\mathbb{R}_{\ge0}^{N}$ | Top-up Tax of each Entity, calculated on the share $\boldsymbol{\alpha}$ of its income, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>) |

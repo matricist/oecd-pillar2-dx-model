@@ -128,11 +128,11 @@ $P$ holds 100% of $S$, which is 90% of the shares held outside $S$ itself. $S$ h
 
 # Ownership with Absorbing Parent Entities
 
-The IIR and the UTPR follow an interest in a low-taxed Entity $j$ up the ownership chain until it reaches a Parent Entity that brings it into charge. Such a Parent Entity absorbs the interest: nothing above it reaches $j$ through it. This is the ownership calculation above with the absorbing Parent Entities' incoming edges cut.
+The IIR and the UTPR follow an interest in a low-taxed Entity $j$ up the ownership chain until it reaches a Parent Entity that brings it into charge. Such a Parent Entity absorbs the interest: nothing above it reaches $j$ through it. This is the ownership calculation above, except that nothing passes through an absorbing Parent Entity: the interests held in it are left out. It is the absorption of an absorbing Markov chain, with the absorbing Parent Entities as absorbing states.
 
 ## Definition
 
-Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark absorbing Parent Entities on rows and the Entities they absorb for on columns. Column $j$ of the cut ownership matrix $a(\mathbf{X};\mathbf{S})$ is column $j$ of $f$ applied to $\mathbf{X}$ with the columns of the absorbing Parent Entities of $j$ removed:
+Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark absorbing Parent Entities on rows and the Entities they absorb for on columns. Column $j$ of the absorbing ownership matrix $a(\mathbf{X};\mathbf{S})$ is column $j$ of $f$ applied to $\mathbf{X}$ with the columns of the absorbing Parent Entities of $j$ removed:
 
 $$
 \boxed{
