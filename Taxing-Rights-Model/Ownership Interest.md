@@ -233,7 +233,7 @@ These are the direct and indirect Ownership and Controlling Interest matrices im
 
 # Group Ownership Graph
 
-Parent Entities, the IIR, the UTPR and Article 7.4 follow interests through the group only. Besides the direct matrices this needs the Entity indicator vectors $\mathbf{ce}$, $\mathbf{ee}$, $\mathbf{ie}$ and $\mathbf{group\text{-}upe}$, and the JV vectors $\mathbf{jv}$, $\mathbf{jvsub}$, $\mathbf{jvmember}$ and the JV Group matrix $\mathbf{J}$ of [Subgroups](<Subgroups.md#jv-groups>).
+Parent Entities, the IIR, the UTPR and Article 7.4 follow interests through the group only. Besides the direct matrices this needs the Entity indicator vectors $\mathbf{ce}$, $\mathbf{ee}$, $\mathbf{ie}$ and $\mathbf{group\text{-}upe}$, and the JV vectors $\mathbf{jv}$, $\mathbf{jvsub}$, $\mathbf{jvmember}$ and the JV Group matrix $\mathbf{J}$ of [Subgroups](<Group.md#jv-groups>).
 
 **Members**
 
@@ -295,7 +295,7 @@ $g$ keeps the treasury shares on the diagonal at their full ratio. In a column t
 
 # MNE Group's Allocable Share
 
-It is measured from the reference owners of each Entity, $\mathbf{Ref}$ of [Subgroups](<Subgroups.md#minority-owned-subgroups>): every group UPE for a CE, and the top-level JV for a JV Subsidiary.
+It is measured from the reference owners of each Entity, $\mathbf{Ref}$ of [Subgroups](<Group.md#minority-owned-subgroups>): every group UPE for a CE, and the top-level JV for a JV Subsidiary.
 
 The MNE Group's Allocable Share (Article 7.4.4) is the interest of the reference owners in an adjustable Investment Entity, and 1 for every other Entity:
 

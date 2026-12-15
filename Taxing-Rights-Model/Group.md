@@ -1,4 +1,4 @@
-Each Entity is located in a jurisdiction or is stateless, and the Entities of a jurisdiction are divided into the groups in which amounts are aggregated: Tested Jurisdictions for the Transitional CbCR Safe Harbour, and Full Calculation Groups for the Effective Tax Rate and the Top-up Tax (Articles 5.1, 5.6, 6.4 and 7.4). Each group has a key that stays the same across Fiscal Years. Notation is that of [Notation](Notation.md).
+JV Groups and Minority-Owned Subgroups are identified, each Entity is located in a jurisdiction or is stateless, and the Entities of a jurisdiction are divided into the groups in which amounts are aggregated: Tested Jurisdictions for the Transitional CbCR Safe Harbour, and Full Calculation Groups for the Effective Tax Rate and the Top-up Tax (Articles 5.1, 5.6, 6.4 and 7.4). Each group has a key that stays the same across Fiscal Years. Notation is that of [Notation](Notation.md).
 
 # Inputs
 
@@ -6,10 +6,10 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
-| $\mathbf{Mosg}$ | $\{0,1\}^{N\times N}$ | Minority-Owned Subgroups, from [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
-| $\mathbf{smoce}$ | $\{0,1\}^{N\times1}$ | Single MOCEs, from [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
-| $\mathbf{jvmember}$ | $\{0,1\}^{N\times1}$ | JV Group members, from [Subgroups](<Subgroups.md#jv-groups>) |
-| $\mathbf{jv\text{-}id}$ | $\{0,\ldots,N\}^{N\times1}$ | Index of each Entity's top-level JV, 0 outside every JV Group, from [Subgroups](<Subgroups.md#jv-groups>) |
+| $\mathbf{Y}$ | $[0,1]^{N\times N}$ | Direct and indirect Ownership Interest matrix, from [Ownership Interest](<Ownership Interest.md#model-matrices>) |
+| $\mathbf{C}$ | $\{0,1\}^{N\times N}$ | Direct and indirect Controlling Interest matrix, from [Ownership Interest](<Ownership Interest.md#model-matrices>) |
+| $\mathbf{eqt}$ | $\{0,1\}^{N\times1}$ | Entities reported under the equity method |
+| $\mathbf{jv\text{-}excluded}$ | $\{0,1\}^{N\times1}$ | Entities excluded from the Joint Venture definition by Article 10.1.1(a)–(d) |
 | $\mathbf{Entt\text{-}cjur}$ | $\{0,1\}^{N\times M}$ | The jurisdiction where each Entity is located, or for a Flow-through Entity, the jurisdiction where it was created; a PE described in paragraph (d) of its definition may have none |
 | $\mathbf{fte\text{-}tt},\mathbf{reverse\text{-}hybrid}$ | $\{0,1\}^{N\times1}$ | Tax Transparent Entities and Reverse Hybrid Entities |
 | $\mathbf{pe\text{-}d}$ | $\{0,1\}^{N\times1}$ | PEs described in paragraph (d) of the definition |
@@ -21,7 +21,118 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 | $\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | Investment Entities |
 | $\mathbf{tcsh\text{-}entt}$ | $\{0,1\}^{N\times1}$ | Entities under an applied Transitional CbCR Safe Harbour, from [TCSH](<Transitional CbCR Safe Harbours Test.md#effect>); used by the ETR Calculation Group only |
 
-$\mathbf{idx}:=(1,\ldots,N)^{T}$, and $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\times(1,\ldots,M)^{T}$ is the index of each Entity's jurisdiction, 0 for a Stateless Entity. Keys use identifiers that stay the same across Fiscal Years: $\mathbf{jur\text{-}code}_i$ is $\mathbf{code}_{\mathbf{jur}_i}$, or `none` for a Stateless Entity, and for a vector $\mathbf{v}$ of Entity indices, $\operatorname{id}(\mathbf{v})_i$ is $\mathbf{entity\text{-}id}_{\mathbf{v}_i}$, or `main` where $\mathbf{v}_i=0$. For a key $\mathbf{k}$, a vector of tuples, and an indicator $\mathbf{u}$, $\operatorname{part}(\mathbf{k};\mathbf{u})\in\{0,1\}^{N\times M'}$ has one column for each of the $M'$ distinct keys among the Entities with $\mathbf{u}=1$, and its $(i,g)$ entry is 1 iff $u_i=1$ and $\mathbf{k}_i$ is the $g$-th key. It is built by sorting or hashing the keys.
+$\mathbf{idx}:=(1,\ldots,N)^{T}$. For a vector $\mathbf{v}$, $\operatorname{eq}(\mathbf{v})$ is the $N\times N$ Boolean matrix whose $(i,j)$ entry is `True` iff $v_i=v_j$. Further, $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\times(1,\ldots,M)^{T}$ is the index of each Entity's jurisdiction, 0 for a Stateless Entity. Keys use identifiers that stay the same across Fiscal Years: $\mathbf{jur\text{-}code}_i$ is $\mathbf{code}_{\mathbf{jur}_i}$, or `none` for a Stateless Entity, and for a vector $\mathbf{v}$ of Entity indices, $\operatorname{id}(\mathbf{v})_i$ is $\mathbf{entity\text{-}id}_{\mathbf{v}_i}$, or `main` where $\mathbf{v}_i=0$. For a key $\mathbf{k}$, a vector of tuples, and an indicator $\mathbf{u}$, $\operatorname{part}(\mathbf{k};\mathbf{u})\in\{0,1\}^{N\times M'}$ has one column for each of the $M'$ distinct keys among the Entities with $\mathbf{u}=1$, and its $(i,g)$ entry is 1 iff $u_i=1$ and $\mathbf{k}_i$ is the $g$-th key. It is built by sorting or hashing the keys.
+
+# Subgroups
+
+JV Groups (Article 6.4) and Minority-Owned Subgroups (Article 5.6) are both sets of Entities headed by a top Entity and held together by control. Both are built by one rule from a set of candidates. They depend on ownership and control only; the JV Groups are also used by [Taxing Rights](<Taxing Rights.md>).
+
+$$
+\boxed{\mathbf{eqt}\land\mathbf{ce}=\mathbf{0}_N}
+$$
+
+## Subgroup Rule
+
+Let $\mathbf{c}$ mark the candidates, $\mathbf{u}$ the Entities that may be members, and $\mathbf{S}$ the pairs of Entities that may belong to the same subgroup. $\mathbf{S}$ is an equivalence relation on the Entities it covers.
+
+$$
+\boxed{
+\begin{aligned}
+\operatorname{top}(\mathbf{c};\mathbf{S})&:=\mathbf{c}\land\neg\left[\left((\mathbf{C}\land\mathbf{S})^{T}\times\mathbf{c}\right)>0\right]\\
+\operatorname{sub}(\mathbf{c},\mathbf{u};\mathbf{S})&:=\left(\operatorname{diag}\bigl(\operatorname{top}(\mathbf{c};\mathbf{S})\bigr)\times(\mathbf{I}_N\lor\mathbf{C})\times\operatorname{diag}(\mathbf{u})\right)\land\mathbf{S}
+\end{aligned}
+}
+$$
+
+A top Entity is a candidate that no other candidate controls within the scope. Row $t$ of $\operatorname{sub}$ lists the top Entity $t$ and the members it controls directly or indirectly. Each Entity has at most one controller and control is acyclic, so the chain of controllers above an Entity is unique and each Entity appears in at most one row:
+
+$$
+\operatorname{sub}(\mathbf{c},\mathbf{u};\mathbf{S})^{T}\times\mathbf{1}_N\le\mathbf{1}_N.
+$$
+
+## JV Groups
+
+**Candidates**
+
+$$
+\begin{aligned}
+\mathbf{upe\text{-}ownership}&:=\mathbf{Y}^{T}\times\mathbf{group\text{-}upe}\\
+\mathbf{jvc}&:=\mathbf{eqt}\land(\mathbf{upe\text{-}ownership}\ge0.5)\land\neg\mathbf{jv\text{-}excluded}
+\end{aligned}
+$$
+
+**JV Groups**
+
+Every Entity a JV controls belongs to its JV Group, and the scope is unrestricted:
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf{J}&:=\operatorname{sub}(\mathbf{jvc},\mathbf{1}_N;\mathbf{1}_{N\times N})\\
+\mathbf{jv}&:=\operatorname{top}(\mathbf{jvc};\mathbf{1}_{N\times N})\\
+\mathbf{jvsub}&:=\left[(\mathbf{J}^{T}\times\mathbf{1}_N)>0\right]\land\neg\mathbf{jv}\\
+\mathbf{jvmember}&:=\mathbf{jv}\lor\mathbf{jvsub}\\
+\mathbf{jv\text{-}id}&:=\mathbf{J}^{T}\times\mathbf{idx}
+\end{aligned}
+}
+$$
+
+$\mathbf{J}$ has top-level JVs on rows and member Entities on columns. $\mathbf{jv\text{-}id}$ is the index of each Entity's top-level JV, and 0 for an Entity outside every JV Group.
+
+## Minority-Owned Subgroups
+
+**Scope**
+
+Members of a Minority-Owned Subgroup are all in the main MNE Group or all in the same JV Group:
+
+$$
+\begin{aligned}
+\mathbf{in\text{-}group}&:=\mathbf{ce}\lor\mathbf{jvmember}\\
+\mathbf{S}&:=\operatorname{eq}(\mathbf{jv\text{-}id})\land(\mathbf{in\text{-}group}\times\mathbf{in\text{-}group}^{T})
+\end{aligned}
+$$
+
+**Reference owner**
+
+The reference owner of a CE is every group UPE, and that of a JV Subsidiary is its top-level JV, since a JV Group is calculated as if the JV were its UPE (Article 6.4.1(a)):
+
+$$
+\boxed{\mathbf{Ref}:=\mathbf{group\text{-}upe}\times(\mathbf{ce}\land\neg\mathbf{group\text{-}upe})^{T}+\mathbf{J}\times\operatorname{diag}(\mathbf{jvsub})}
+$$
+
+$(\mathbf{Ref})_{ki}$ is 1 iff Entity $k$ is a reference owner of Entity $i$. A UPE, a JV and an Entity outside the group have none. The [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>) is measured from the same owners.
+
+**Candidates**
+
+A MOCE is an Entity whose reference owners hold 30% or less of it:
+
+$$
+\begin{aligned}
+\mathbf{ref\text{-}ownership}&:=(\mathbf{Ref}\odot\mathbf{Y})^{T}\times\mathbf{1}_N\\
+\mathbf{mocec}&:=\left[(\mathbf{Ref}^{T}\times\mathbf{1}_N)>0\right]\land(\mathbf{ref\text{-}ownership}\le0.3)
+\end{aligned}
+$$
+
+**Subgroups**
+
+Only MOCEs are members. A row with more than one member is a Minority-Owned Subgroup headed by its MOPE; a row with one member is a Single MOCE:
+
+$$
+\boxed{
+\begin{aligned}
+\mathbf{Sub}&:=\operatorname{sub}(\mathbf{mocec},\mathbf{mocec};\mathbf{S}),\qquad
+\mathbf{size}:=\mathbf{Sub}\times\mathbf{1}_N\\
+\mathbf{mope}&:=(\mathbf{size}\ge2)\\
+\mathbf{Mosg}&:=\operatorname{diag}(\mathbf{mope})\times\mathbf{Sub}\\
+\mathbf{mos}&:=\left[(\mathbf{Mosg}^{T}\times\mathbf{1}_N)>0\right]\land\neg\mathbf{mope}\\
+\mathbf{smoce}&:=(\mathbf{size}=1)
+\end{aligned}
+}
+$$
+
+$\mathbf{Mosg}$ has top-level MOPEs on rows and member MOCEs on columns.
+
+A Single MOCE that is an Investment Entity keeps $\mathbf{smoce}$ but is not computed on its own: Article 5.6.2 does not apply to it, and the [ETR Calculation Group](#etr-calculation-group) puts it with the Investment Entities of its jurisdiction. An Investment Entity in a Minority-Owned Subgroup stays in the subgroup, which Article 5.6.1 treats as a separate MNE Group, and is grouped with the subgroup's other Investment Entities.
 
 # Location
 

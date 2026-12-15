@@ -26,7 +26,7 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 ## 2. Transitional CbCR Safe Harbours Test
 
 1. [Ownership and Controlling Interest](<Ownership Interest.md>)
-2. [JV Groups](<Subgroups.md#jv-groups>)
+2. [JV Groups](<Group.md#jv-groups>)
 3. [Taxing Rights](<Taxing Rights.md>) with every Flow-through Entity at its jurisdiction of creation, giving $\mathbf{Payable}^{c}$
 4. [Location](<Group.md#location>)
 5. [TCSH Group](<Group.md#tcsh-group>)
@@ -34,7 +34,7 @@ Group balances are kept for their keys as in [Continuity Across Fiscal Years](<G
 
 ## 3. Top-up Tax Calculation
 
-1. [Minority-Owned Subgroups](<Subgroups.md#minority-owned-subgroups>)
+1. [Minority-Owned Subgroups](<Group.md#minority-owned-subgroups>)
 2. [MNE Group's Allocable Share](<Ownership Interest.md#mne-groups-allocable-share>)
 3. [ETR Calculation Group](<Group.md#etr-calculation-group>)
 4. De Minimis Exclusion (Article 5.5): not modelled

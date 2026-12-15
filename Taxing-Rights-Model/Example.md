@@ -12,10 +12,10 @@ Each section applies one document and links to it; the symbols are defined there
 | PE | Permanent Establishment: a branch treated as a separate Entity | Input |
 | Investment Entity | A fund or similar Entity, calculated separately | Input |
 | Stateless Entity | A Flow-through Entity that is not the UPE and is not required to apply an IIR, or a PE described in paragraph (d) | [Location](<Group.md#location>) |
-| JV, JV Subsidiary | An equity-method Entity held at least 50% by the UPE, and the Entities it controls | [Subgroups](<Subgroups.md#jv-groups>) |
-| MOCE | Minority-Owned Constituent Entity: held 30% or less by the UPE | [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
-| MOPE, MOS | The top MOCE of a Minority-Owned Subgroup, and the MOCEs it controls | [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
-| Single MOCE | A MOCE outside every Minority-Owned Subgroup | [Subgroups](<Subgroups.md#minority-owned-subgroups>) |
+| JV, JV Subsidiary | An equity-method Entity held at least 50% by the UPE, and the Entities it controls | [Subgroups](<Group.md#jv-groups>) |
+| MOCE | Minority-Owned Constituent Entity: held 30% or less by the UPE | [Subgroups](<Group.md#minority-owned-subgroups>) |
+| MOPE, MOS | The top MOCE of a Minority-Owned Subgroup, and the MOCEs it controls | [Subgroups](<Group.md#minority-owned-subgroups>) |
+| Single MOCE | A MOCE outside every Minority-Owned Subgroup | [Subgroups](<Group.md#minority-owned-subgroups>) |
 | IPE | Intermediate Parent Entity: a CE that owns another CE | [Taxing Rights](<Taxing Rights.md#identification-of-parent-entities>) |
 | POPE | Partially-Owned Parent Entity: a parent more than 20% owned outside the group | [Taxing Rights](<Taxing Rights.md#identification-of-parent-entities>) |
 | IIR | Income Inclusion Rule: a Parent Entity pays the Top-up Tax of the Entities it owns | [Taxing Rights](<Taxing Rights.md#iir-payability>) |
@@ -258,8 +258,8 @@ $$
 
 One row per Entity. *Given* is input; every other column is derived from the matrices above.
 
-- **$\mathbf{upe\text{-}ownership}$** is the share held by the UPE, directly and indirectly: row 1 of $\mathbf{Y}$. See [Subgroups](<Subgroups.md#jv-groups>).
-- **JV / MOCE** is the result of [Subgroups](<Subgroups.md>).
+- **$\mathbf{upe\text{-}ownership}$** is the share held by the UPE, directly and indirectly: row 1 of $\mathbf{Y}$. See [Subgroups](<Group.md#jv-groups>).
+- **JV / MOCE** is the result of [Subgroups](<Group.md#subgroups>).
 - **Parent** is the kind of Parent Entity, from [Taxing Rights](<Taxing Rights.md#identification-of-parent-entities>).
 - **$\mathbf{group\text{-}id}$**, **TCSH Group**, and **ETR Calculation Group** come from [Group](Group.md). Entities with the same group number are aggregated together: once for the safe harbour test and once for the effective tax rate.
 
