@@ -128,11 +128,49 @@ $P$ holds 100% of $S$, which is 90% of the shares held outside $S$ itself. $S$ h
 
 # Ownership with Absorbing Parent Entities
 
-The IIR and the UTPR follow an interest in a low-taxed Entity $j$ up the ownership chain until it reaches a Parent Entity that brings it into charge. Such a Parent Entity absorbs the interest: nothing above it reaches $j$ through it. This is the ownership calculation above, except that nothing passes through an absorbing Parent Entity: the interests held in it are left out. It is the absorption of an absorbing Markov chain, with the absorbing Parent Entities as absorbing states.
+The IIR and the UTPR follow an interest in a low-taxed Entity $j$ up the ownership chain until it reaches a Parent Entity that brings it into charge. That Parent Entity **absorbs** the interest: it keeps what reaches it, and nothing passes through it to the Entities above.
+
+**Example.** $P$ holds 100% of $Q$ and 10% of $j$; $Q$ holds 80% of $j$. Without absorption $P$ holds $10\%+80\%=90\%$ of $j$. If $Q$ absorbs for $j$, $Q$ keeps its 80% and $P$ keeps only its direct 10%.
+
+This is the calculation of an absorbing Markov chain. The standard results are summarized first; the ownership formulas are then derived from them.
+
+## Absorbing Markov Chains
+
+A Markov chain with **absorbing states**, which are never left, and **transient states** has a transition matrix of the canonical form
+
+$$
+\begin{pmatrix}\mathbf{Q}&\mathbf{R}\\\mathbf{0}&\mathbf{I}\end{pmatrix}
+$$
+
+where $\mathbf{Q}$ holds the steps between transient states and $\mathbf{R}$ the steps from a transient state into an absorbing one.
+
+- **Fundamental matrix.** $\mathbf{N}:=(\mathbf{I}-\mathbf{Q})^{-1}=\sum_{t\ge0}\mathbf{Q}^t$. $(\mathbf{N})_{ik}$ is the sum, over every path from $i$ to $k$ through transient states, of the product of its steps.
+- **Absorption.** $\mathbf{B}:=\mathbf{N}\mathbf{R}$. $(\mathbf{B})_{ia}$ is the total weight of the paths that start at $i$ and end in the absorbing state $a$, the first absorbing state they reach.
+- **Last-visit split.** A path that visits a set of states can be cut uniquely at its last visit to that set: a path up to that state, followed by a path that never returns to the set. Sums over paths split into products the same way.
+
+None of this uses that the weights are probabilities. It holds for any nonnegative weights whose path sums converge, which for ownership is the [validation](#validation).
+
+**The ownership chain.** An interest moves from an Entity to its holders: from $k$ to $i$ with weight $(\mathbf{X})_{ik}$. A path from $i$ to $j$ in the ownership graph, written from holder to held, is the route by which $i$ holds $j$; the interest travels it backwards. Without absorbing states, $\mathbf{L}=(\mathbf{I}_N-\mathbf{X})^{-1}$ of the [Direct Method](#direct-method) is the fundamental matrix, transposed by this way of writing: $(\mathbf{L})_{ij}$ sums every path from $i$ to $j$.
+
+**Making Entities absorbing.** For a set $\mathcal{S}$ of Entities with indicator $\mathbf{s}$, let
+
+$$
+\mathbf{X}^{\mathcal{S}}:=\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s}),\qquad\mathbf{L}^{\mathcal{S}}:=(\mathbf{I}_N-\mathbf{X}^{\mathcal{S}})^{-1}
+$$
+
+$\mathbf{X}^{\mathcal{S}}$ removes the columns of $\mathcal{S}$, so no one holds an Entity of $\mathcal{S}$: an interest that reaches it stops there. $(\mathbf{L}^{\mathcal{S}})_{ij}$ sums the paths from $i$ to $j$ that do not enter $\mathcal{S}$ after their start. In particular $(\mathbf{L}^{\mathcal{S}})_{kk}=1$ for $k\in\mathcal{S}$.
+
+With $\mathcal{T}$ the Entities outside $\mathcal{S}$, a path from $k\in\mathcal{S}$ to $j\in\mathcal{T}$ that does not enter $\mathcal{S}$ again is one step from $k$ into $\mathcal{T}$, then a path within $\mathcal{T}$:
+
+$$
+\mathbf{L}^{\mathcal{S}}_{\mathcal{S}\mathcal{T}}=\mathbf{X}_{\mathcal{S}\mathcal{T}}\,(\mathbf{I}-\mathbf{X}_{\mathcal{T}\mathcal{T}})^{-1}
+$$
+
+This is $\mathbf{B}=\mathbf{N}\mathbf{R}$, transposed: $\mathbf{N}=(\mathbf{I}-\mathbf{X}_{\mathcal{T}\mathcal{T}})^{-1}$ and $\mathbf{R}=\mathbf{X}_{\mathcal{S}\mathcal{T}}$. $(\mathbf{L}^{\mathcal{S}})_{kj}$ is the share of $j$ absorbed at $k$.
 
 ## Definition
 
-Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark absorbing Parent Entities on rows and the Entities they absorb for on columns. Column $j$ of the absorbing ownership matrix $a(\mathbf{X};\mathbf{S})$ is column $j$ of $f$ applied to $\mathbf{X}$ with the columns of the absorbing Parent Entities of $j$ removed:
+Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark the absorbing Parent Entities of each Entity: $(\mathbf{S})_{kj}=1$ iff $k$ absorbs for $j$. Column $j$ of the absorbing ownership matrix is the ownership function $f$ of the [Direct Method](#direct-method) applied with the absorbing Parent Entities of $j$ made absorbing:
 
 $$
 \boxed{
@@ -140,22 +178,20 @@ a(\mathbf{X};\mathbf{S})_{:,j}:=f\bigl(\mathbf{X}\operatorname{diag}(\mathbf{1}_
 }
 $$
 
-Removing column $k$ removes every interest held in $k$, so no path to $j$ passes through $k$. A path may still start at $k$.
+Equivalently, it is the limit of the [Iterative Method](#iterative-method) run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})$: one unit of interest starts at $j$ and moves up one level per step, an absorbing Parent Entity keeps what reaches it, and every other Entity passes it on.
 
-- For an absorbing Parent Entity $k$ of $j$, $a(\mathbf{X};\mathbf{S})_{kj}$ is $k$'s interest in $j$ through Entities that are not absorbing.
-- For any other Entity $i$, $a(\mathbf{X};\mathbf{S})_{ij}$ is $i$'s interest in $j$ that reaches $i$ without passing through an absorbing Parent Entity.
-- Where $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, its own column is removed, no path leads into it, and column $j$ of $a$ is zero.
+Write $\mathcal{S}$ for the absorbing Parent Entities of $j$, with $j\notin\mathcal{S}$. By $f=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)$ with $\mathbf{L}^{\mathcal{S}}$ in place of $\mathbf{L}$:
+
+- **Absorbing Parent Entity** $k\in\mathcal{S}$: $(\mathbf{L}^{\mathcal{S}})_{kk}=1$, so $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{L}^{\mathcal{S}})_{kj}$, the share of $j$ absorbed at $k$.
+- **Any other Entity** $i\ne j$: $a(\mathbf{X};\mathbf{S})_{ij}=(\mathbf{L}^{\mathcal{S}})_{ij}/(\mathbf{L}^{\mathcal{S}})_{ii}$, $i$'s interest in $j$ that reaches $i$ without passing through $\mathcal{S}$, divided by $i$'s loops as in the Direct Method.
+- If $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, no path leads into $j$, and column $j$ is zero.
 - With no absorbing Parent Entities, $a(\mathbf{X};\mathbf{0})=f(\mathbf{X})$.
 
 Treasury shares and circular ownership are handled inside $f$, so $\mathbf{X}$ keeps its diagonal.
 
-## Iterative Reading
-
-Column $j$ of $a$ is the limit of the recurrence of the iterative method run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})$. Equivalently, start one unit of unpaid interest at $j$ and pass it up one ownership level per step: an absorbing Parent Entity keeps what reaches it, every other Entity passes it on. For the absorbing Parent Entities, what they keep in the limit is $a(\mathbf{X};\mathbf{S})_{kj}$.
-
 ## Correction Form
 
-$a$ needs no second solve of the ownership graph. For one column $j$ that does not absorb for itself, let $\mathcal{S}$ be its absorbing Parent Entities, $\mathbf{Y}:=f(\mathbf{X})$, and
+$a$ follows from $\mathbf{Y}=f(\mathbf{X})$ without a second inverse of the whole graph. For a column $j\notin\mathcal{S}$, let
 
 $$
 \mathbf{N}_{\mathcal{S}}:=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}
@@ -173,19 +209,48 @@ a(\mathbf{X};\mathbf{S})_{ij}=
 }
 $$
 
-- $(\mathbf{N}_{\mathcal{S}})_{kj}$ is $k$'s interest in $j$ that does not pass through another absorbing Parent Entity: the absorption probabilities of an absorbing Markov chain.
-- The numerator is $i$'s interest in $j$ less the part that passes through an absorbing Parent Entity. Each such path is split at the last absorbing Parent Entity on it.
-- $\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}$ in the denominator is $i$'s interest in itself that passes through an absorbing Parent Entity. Cutting removes it, so it grosses up $i$'s remaining interests the same way treasury shares gross up the other holders. Without such a circular holding the denominator is 1.
+**Proof.** Write $\mathbf{D}:=\operatorname{diag}(\mathbf{L})$, so $u(\mathbf{Y})=\mathbf{D}^{-1}\mathbf{L}$ and, off the diagonal, $(\mathbf{Y})_{ij}=(\mathbf{L})_{ij}/(\mathbf{L})_{ii}$.
 
-$u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies in $(0,1]$, because $u(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ by the [Direct Method](#direct-method) and every principal submatrix of $\mathbf{L}$ is invertible.
+*Step 1, last-visit split.* Take any $i$ and any $j\notin\mathcal{S}$, and cut each path from $i$ to $j$ at its last visit to $\mathcal{S}$, its start included. If there is none, which needs $i\notin\mathcal{S}$, the path never enters $\mathcal{S}$. Otherwise it is a path from $i$ to some $m\in\mathcal{S}$, followed by a path from $m$ to $j$ that does not enter $\mathcal{S}$ again. Summing, with $[\cdot]$ equal to 1 if the condition holds and 0 otherwise,
 
-**Circular holding with an absorbing Parent Entity.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. $k$ holds 50% of $j$ through $i$, and $i$'s share of it through $k$ is $0.6\times0.5=30\%$. Every such path runs $i\to k\to i\to j$: it is $i$'s 30% interest in itself, not an interest in $j$ that $k$ holds apart from $i$. So
+$$
+(\mathbf{L})_{ij}=[i\notin\mathcal{S}]\,(\mathbf{L}^{\mathcal{S}})_{ij}+\mathbf{L}_{i\mathcal{S}}\,\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}
+$$
+
+*Step 2, $\mathbf{L}_{\mathcal{S}\mathcal{S}}$ is invertible.* Cut each path between two Entities of $\mathcal{S}$ at its first visit to $\mathcal{S}$ after the start. With $\mathbf{F}$ the sums of paths of length at least 1 between Entities of $\mathcal{S}$ with no Entity of $\mathcal{S}$ in between, $\mathbf{L}_{\mathcal{S}\mathcal{S}}=\mathbf{I}+\mathbf{F}\mathbf{L}_{\mathcal{S}\mathcal{S}}$, so $(\mathbf{I}-\mathbf{F})\mathbf{L}_{\mathcal{S}\mathcal{S}}=\mathbf{I}$.
+
+*Step 3, $i\in\mathcal{S}$.* Step 1 for the rows of $\mathcal{S}$ gives $\mathbf{L}_{\mathcal{S}j}=\mathbf{L}_{\mathcal{S}\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}$, so by Step 2
+
+$$
+\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j}=\mathbf{L}_{\mathcal{S}\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}j}=\bigl(\mathbf{D}_{\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}\mathcal{S}}\bigr)^{-1}\mathbf{D}_{\mathcal{S}}^{-1}\mathbf{L}_{\mathcal{S}j}=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\mathbf{Y}_{\mathcal{S}j}=(\mathbf{N}_{\mathcal{S}})_{:,j}
+$$
+
+This holds for every column outside $\mathcal{S}$, and $a(\mathbf{X};\mathbf{S})_{kj}=(\mathbf{L}^{\mathcal{S}})_{kj}$ by the Definition.
+
+*Step 4, $i\notin\mathcal{S}$, $i\ne j$.* Step 1 for $j$, and for $i$ itself in place of $j$, gives
+
+$$
+(\mathbf{L}^{\mathcal{S}})_{ij}=(\mathbf{L})_{ij}-\mathbf{L}_{i\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}j},\qquad
+(\mathbf{L}^{\mathcal{S}})_{ii}=(\mathbf{L})_{ii}-\mathbf{L}_{i\mathcal{S}}\mathbf{L}^{\mathcal{S}}_{\mathcal{S}i}
+$$
+
+Divide both by $(\mathbf{L})_{ii}$, and use $\mathbf{L}_{i\mathcal{S}}/(\mathbf{L})_{ii}=\mathbf{Y}_{i\mathcal{S}}$ and Step 3 for columns $j$ and $i$:
+
+$$
+a(\mathbf{X};\mathbf{S})_{ij}=\frac{(\mathbf{L}^{\mathcal{S}})_{ij}}{(\mathbf{L}^{\mathcal{S}})_{ii}}=\frac{(\mathbf{Y})_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}}\qquad\blacksquare
+$$
+
+The denominator is $(\mathbf{L}^{\mathcal{S}})_{ii}/(\mathbf{L})_{ii}$. Since $1\le(\mathbf{L}^{\mathcal{S}})_{ii}\le(\mathbf{L})_{ii}$, it lies in $(0,1]$. It is below 1 only when $i$ holds itself through an absorbing Parent Entity; that loop is lost, so $i$'s other interests are grossed up, as treasury shares gross up the other holders.
+
+**Example, continued.** $\mathcal{S}=\{Q\}$ for $j$. $u(\mathbf{Y})_{QQ}=1$, so $(\mathbf{N}_{\mathcal{S}})_{Qj}=(\mathbf{Y})_{Qj}=80\%$ and $(\mathbf{N}_{\mathcal{S}})_{QP}=0$. For $P$: $\dfrac{90\%-100\%\times80\%}{1-0}=10\%$.
+
+**Circular holding.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. $k$ holds 50% of $j$ through $i$, and $i$'s share of that through $k$ is $0.6\times0.5=30\%$. Every such path runs $i\to k\to i\to j$: it is $i$'s 30% interest in itself, not an interest in $j$ that $k$ holds apart from $i$. So
 
 $$
 a(\mathbf{X};\mathbf{S})_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
 $$
 
-Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
+**Removing Entities.** Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
 
 # Controlling Interest
 
