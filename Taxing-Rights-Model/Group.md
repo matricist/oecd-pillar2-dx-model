@@ -21,7 +21,7 @@ All inputs are for the same $N$ Entities and the same Fiscal Year.
 | $\mathbf{ie}$ | $\{0,1\}^{N\times1}$ | Investment Entities |
 | $\mathbf{tcsh\text{-}entt}$ | $\{0,1\}^{N\times1}$ | Entities under an applied Transitional CbCR Safe Harbour, from [TCSH](<Transitional CbCR Safe Harbours Test.md#effect>); used by the ETR Calculation Group only |
 
-$\mathbf{idx}:=(1,\ldots,N)^{T}$. For a vector $\mathbf{v}$, $\operatorname{eq}(\mathbf{v})$ is the $N\times N$ Boolean matrix whose $(i,j)$ entry is `True` iff $v_i=v_j$. Further, $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\times(1,\ldots,M)^{T}$ is the index of each Entity's jurisdiction, 0 for a Stateless Entity. Keys use identifiers that stay the same across Fiscal Years: $\mathbf{jur\text{-}code}_i$ is $\mathbf{code}_{\mathbf{jur}_i}$, or `none` for a Stateless Entity, and for a vector $\mathbf{v}$ of Entity indices, $\operatorname{id}(\mathbf{v})_i$ is $\mathbf{entity\text{-}id}_{\mathbf{v}_i}$, or `main` where $\mathbf{v}_i=0$. For a key $\mathbf{k}$, a vector of tuples, and an indicator $\mathbf{u}$, $\operatorname{part}(\mathbf{k};\mathbf{u})\in\{0,1\}^{N\times M'}$ has one column for each of the $M'$ distinct keys among the Entities with $\mathbf{u}=1$, and its $(i,g)$ entry is 1 iff $u_i=1$ and $\mathbf{k}_i$ is the $g$-th key. It is built by sorting or hashing the keys.
+$\mathbf{idx}:=(1,\ldots,N)^{T}$. For a vector $\mathbf{v}$, $\operatorname{eq}(\mathbf{v})$ is the $N\times N$ Boolean matrix whose $(i,j)$ entry is `True` iff $v_i=v_j$. Further, $\mathbf{jur}:=\mathbf{Entt\text{-}jur}\times(1,\ldots,M)^{T}$ is the index of each Entity's jurisdiction, 0 for a Stateless Entity. Keys use identifiers that stay the same across Fiscal Years: $\mathbf{jur\text{-}code}_i$ is $\mathbf{code}_{\mathbf{jur}_i}$, or `none` for a Stateless Entity, and for a vector $\mathbf{v}$ of Entity indices, $\operatorname{id}(\mathbf{v})_i$ is $\mathbf{entity\text{-}id}_{\mathbf{v}_i}$, or `main` where $\mathbf{v}_i=0$. For a key $\mathbf{k}$, a vector of tuples, and an indicator $\mathbf{w}$, $\operatorname{part}(\mathbf{k};\mathbf{w})\in\{0,1\}^{N\times M'}$ has one column for each of the $M'$ distinct keys among the Entities with $\mathbf{w}=1$, and its $(i,g)$ entry is 1 iff $w_i=1$ and $\mathbf{k}_i$ is the $g$-th key. It is built by sorting or hashing the keys.
 
 # Subgroups
 
@@ -33,13 +33,13 @@ $$
 
 ## Subgroup Rule
 
-Let $\mathbf{c}$ mark the candidates, $\mathbf{u}$ the Entities that may be members, and $\mathbf{S}$ the pairs of Entities that may belong to the same subgroup. $\mathbf{S}$ is an equivalence relation on the Entities it covers.
+Let $\mathbf{c}$ mark the candidates, $\mathbf{m}$ the Entities that may be members, and $\mathbf{S}$ the pairs of Entities that may belong to the same subgroup. $\mathbf{S}$ is an equivalence relation on the Entities it covers.
 
 $$
 \boxed{
 \begin{aligned}
 \operatorname{top}(\mathbf{c};\mathbf{S})&:=\mathbf{c}\land\neg\left[\left((\mathbf{C}\land\mathbf{S})^{T}\times\mathbf{c}\right)>0\right]\\
-\operatorname{sub}(\mathbf{c},\mathbf{u};\mathbf{S})&:=\left(\operatorname{diag}\bigl(\operatorname{top}(\mathbf{c};\mathbf{S})\bigr)\times(\mathbf{I}_N\lor\mathbf{C})\times\operatorname{diag}(\mathbf{u})\right)\land\mathbf{S}
+\operatorname{sub}(\mathbf{c},\mathbf{m};\mathbf{S})&:=\left(\operatorname{diag}\bigl(\operatorname{top}(\mathbf{c};\mathbf{S})\bigr)\times(\mathbf{I}_N\lor\mathbf{C})\times\operatorname{diag}(\mathbf{m})\right)\land\mathbf{S}
 \end{aligned}
 }
 $$
@@ -47,7 +47,7 @@ $$
 A top Entity is a candidate that no other candidate controls within the scope. Row $t$ of $\operatorname{sub}$ lists the top Entity $t$ and the members it controls directly or indirectly. Each Entity has at most one controller and control is acyclic, so the chain of controllers above an Entity is unique and each Entity appears in at most one row:
 
 $$
-\operatorname{sub}(\mathbf{c},\mathbf{u};\mathbf{S})^{T}\times\mathbf{1}_N\le\mathbf{1}_N.
+\operatorname{sub}(\mathbf{c},\mathbf{m};\mathbf{S})^{T}\times\mathbf{1}_N\le\mathbf{1}_N.
 $$
 
 ## JV Groups

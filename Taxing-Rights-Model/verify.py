@@ -21,7 +21,7 @@ rng = np.random.default_rng(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
 EPS = 1e-9
 
 
-def g(A):                                    # Ownership Interest: unit-diagonal function
+def u(A):                                    # Ownership Interest: unit-diagonal function
     return A - np.diag(np.diag(A)) + np.eye(len(A))
 
 
@@ -30,7 +30,7 @@ def f(X):                                    # Ownership Interest: direct method
     return (L - np.eye(len(X))) / np.diag(L)[:, None]
 
 
-def h(X, S):                                 # Ownership Interest: absorbing Parent Entities, column by column
+def a(X, S):                                 # Ownership Interest: absorbing Parent Entities, column by column
     return np.stack([f(X * (1 - S[:, j])[None, :])[:, j] for j in range(len(X))], axis=1)
 
 
@@ -71,13 +71,13 @@ def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=No
 
     # ---- Ownership Interest
     Y, C = f(X0), f(C0) > .5
-    Z = limit(lambda s: (g(s[0]) @ X0,), (X0,))[0]
+    Z = limit(lambda s: (u(s[0]) @ X0,), (X0,))[0]
     check("direct method = iterative method", np.allclose(Z, Y, atol=1e-7))
     check("0 <= Y <= 1", (Y > -EPS).all() and (Y < 1 + EPS).all())
 
     # ---- Subgroups
     top = lambda c, S: c & ~bp((C & S).T, c[:, None])[:, 0]
-    sub = lambda c, u, S: (np.diag(top(c, S)) @ (I | C) @ np.diag(u)).astype(bool) & S
+    sub = lambda c, m, S: (np.diag(top(c, S)) @ (I | C) @ np.diag(m)).astype(bool) & S
     ALL = np.ones((n, n), bool)
     jvc = eqt & (Y.T @ upe >= .5 - EPS)
     J, jv = sub(jvc, one.astype(bool), ALL), top(jvc, ALL)
@@ -138,8 +138,8 @@ def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=No
 
     # ---- IIR
     Q = qiir[:, None] & Payable
-    H = h(X, Q.astype(float))
-    NetQ, Net, Gross = g(H) * Q, g(H) * Payable, g(Yg) * Payable
+    H = a(X, Q.astype(float))
+    NetQ, Net, Gross = u(H) * Q, u(H) * Payable, u(Yg) * Payable
     check("0 <= Net <= Gross", (NetQ > -EPS).all() and (Net <= Gross + EPS).all())
     col = NetQ.sum(0)
     check("Qualified IIRs charge at most 100% of an Entity", (col <= 1 + EPS).all())
@@ -149,7 +149,7 @@ def model(X0, C0, upe, ce, ee, ie, eqt, jur, iirJ, qJ, domJ, selfJ, stateless=No
     Charged = NetQ * dag(alpha)[None, :]
 
     # ---- UTPR
-    r = (upe[:, None] * (g(H) * (1 - Q))).sum(0)
+    r = (upe[:, None] * (u(H) * (1 - Q))).sum(0)
     base = (~jvmember) + jvmember * (dag(alpha) * (Yg.T @ upe))
     ratio = (r > EPS) * np.maximum(base - Charged.sum(0), 0)
     plain = (alpha > 1 - EPS) & ~jvmember
@@ -323,9 +323,9 @@ while done < GROUPS:
         if below_eqt[k]:
             ie[k] = rng.random() < .1
     for _ in range(int(rng.integers(0, 4))):                     # extra holdings, cycles included
-        a, b = rng.integers(0, n, 2)
-        if b != 0 and not (second and b == 1):
-            X0[a, b] += rng.choice([.05, .1, .2])
+        i0, j0 = rng.integers(0, n, 2)
+        if j0 != 0 and not (second and j0 == 1):
+            X0[i0, j0] += rng.choice([.05, .1, .2])
     X0 = X0 / np.maximum(1, X0.sum(0) / .999)[None, :]
     if abs(np.linalg.det(np.eye(n) - X0)) < 1e-9:
         continue

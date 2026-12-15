@@ -31,18 +31,18 @@ $\mathbf{Y}$ is the $N\times N$ direct and indirect Ownership Interest matrix: $
 
 $$
 \boxed{
-g(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N
+u(\mathbf{A}):=\mathbf{A}-\operatorname{diag}(\mathbf{A})+\mathbf{I}_N
 }
 $$
 
-$g$ replaces the diagonal of a square matrix with ones and leaves every off-diagonal entry unchanged. $g(\mathbf{A})_{ik}$ is what Entity $i$ holds of Entity $k$ when $i$ counts as the whole of itself.
+$u$ replaces the diagonal of a square matrix with ones and leaves every off-diagonal entry unchanged. $u(\mathbf{A})_{ik}$ is what Entity $i$ holds of Entity $k$ when $i$ counts as the whole of itself.
 
 ## Iterative Method
 
 $$
 \boxed{
 \begin{aligned}
-\mathbf{X}_{t+1}&=g(\mathbf{X}_t)\,\mathbf{X}_0\\
+\mathbf{X}_{t+1}&=u(\mathbf{X}_t)\,\mathbf{X}_0\\
 \mathbf{Y}&=\lim_{t\to\infty}\mathbf{X}_t
 \end{aligned}
 }
@@ -54,28 +54,28 @@ $$
 (\mathbf{X}_{t+1})_{ij} = (\mathbf{X}_0)_{ij} + \sum_{k \neq i}(\mathbf{X}_t)_{ik}(\mathbf{X}_0)_{kj}
 $$
 
-where $k\ne i$ excludes self-ownership arising from treasury shares or circular ownership as an intermediate interest. That exclusion is the unit diagonal of $g$.
+where $k\ne i$ excludes self-ownership arising from treasury shares or circular ownership as an intermediate interest. That exclusion is the unit diagonal of $u$.
 
 ## Direct Method
 
 The limit of the recurrence is the fixed point
 
 $$
-\mathbf{Y}=g(\mathbf{Y})\,\mathbf{X}_0
+\mathbf{Y}=u(\mathbf{Y})\,\mathbf{X}_0
 $$
 
-By the definition of $g$, $\mathbf{Y}$ differs from $g(\mathbf{Y})$ only on the diagonal:
+By the definition of $u$, $\mathbf{Y}$ differs from $u(\mathbf{Y})$ only on the diagonal:
 
 $$
-\mathbf{Y}=g(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)
+\mathbf{Y}=u(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)
 $$
 
 The diagonal entry $1-(\mathbf{Y})_{ii}$ is the share of Entity $i$ held outside $i$ itself. Substituting into the fixed point,
 
 $$
-g(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)=g(\mathbf{Y})\,\mathbf{X}_0
+u(\mathbf{Y})-\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)=u(\mathbf{Y})\,\mathbf{X}_0
 \quad\Longrightarrow\quad
-g(\mathbf{Y})(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})
+u(\mathbf{Y})(\mathbf{I}_N-\mathbf{X}_0)=\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})
 $$
 
 $\mathbf{I}_N-\mathbf{X}_0$ is invertible by the [validation](#validation). With
@@ -85,21 +85,21 @@ $$
 $$
 
 $$
-g(\mathbf{Y})=\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)\mathbf{L}
+u(\mathbf{Y})=\bigl(\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})\bigr)\mathbf{L}
 $$
 
-Since $\mathbf{L}\ge\mathbf{I}_N$ entrywise, every $(\mathbf{L})_{ii}\ge1$ and $\operatorname{diag}(\mathbf{L})$ is invertible. $g(\mathbf{Y})$ has a unit diagonal, so comparing diagonals gives $1=\bigl(1-(\mathbf{Y})_{ii}\bigr)(\mathbf{L})_{ii}$, that is, $\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}$. Hence
+Since $\mathbf{L}\ge\mathbf{I}_N$ entrywise, every $(\mathbf{L})_{ii}\ge1$ and $\operatorname{diag}(\mathbf{L})$ is invertible. $u(\mathbf{Y})$ has a unit diagonal, so comparing diagonals gives $1=\bigl(1-(\mathbf{Y})_{ii}\bigr)(\mathbf{L})_{ii}$, that is, $\mathbf{I}_N-\operatorname{diag}(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}$. Hence
 
 $$
 \boxed{
 \begin{aligned}
-g(\mathbf{Y})&=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}\\
+u(\mathbf{Y})&=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}\\
 \mathbf{Y}=f(\mathbf{X}_0)&:=\operatorname{diag}(\mathbf{L})^{-1}(\mathbf{L}-\mathbf{I}_N)
 \end{aligned}
 }
 $$
 
-$g(\mathbf{Y})$ is $\mathbf{L}$ with each row divided by its diagonal entry. Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
+$u(\mathbf{Y})$ is $\mathbf{L}$ with each row divided by its diagonal entry. Element by element, $(\mathbf{Y})_{ij}=\dfrac{(\mathbf{L})_{ij}-\delta_{ij}}{(\mathbf{L})_{ii}}$. In particular, the self-ownership is $(\mathbf{Y})_{ii}=1-1/(\mathbf{L})_{ii}$. $f$ is the ownership function: applied to any direct matrix that passes the [validation](#validation), it returns the direct and indirect matrix.
 
 ### Interpretation
 
@@ -123,40 +123,40 @@ The IIR and the UTPR follow an interest in a low-taxed Entity $j$ up the ownersh
 
 ## Definition
 
-Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark absorbing Parent Entities on rows and the Entities they absorb for on columns. Column $j$ of the cut ownership matrix $h(\mathbf{X};\mathbf{S})$ is column $j$ of $f$ applied to $\mathbf{X}$ with the columns of the absorbing Parent Entities of $j$ removed:
+Let $\mathbf{S}\in\{0,1\}^{N\times N}$ mark absorbing Parent Entities on rows and the Entities they absorb for on columns. Column $j$ of the cut ownership matrix $a(\mathbf{X};\mathbf{S})$ is column $j$ of $f$ applied to $\mathbf{X}$ with the columns of the absorbing Parent Entities of $j$ removed:
 
 $$
 \boxed{
-h(\mathbf{X};\mathbf{S})_{:,j}:=f\bigl(\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})\bigr)_{:,j}
+a(\mathbf{X};\mathbf{S})_{:,j}:=f\bigl(\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})\bigr)_{:,j}
 }
 $$
 
 Removing column $k$ removes every interest held in $k$, so no path to $j$ passes through $k$. A path may still start at $k$.
 
-- For an absorbing Parent Entity $k$ of $j$, $h(\mathbf{X};\mathbf{S})_{kj}$ is $k$'s interest in $j$ through Entities that are not absorbing.
-- For any other Entity $i$, $h(\mathbf{X};\mathbf{S})_{ij}$ is $i$'s interest in $j$ that reaches $i$ without passing through an absorbing Parent Entity.
-- Where $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, its own column is removed, no path leads into it, and column $j$ of $h$ is zero.
-- With no absorbing Parent Entities, $h(\mathbf{X};\mathbf{0})=f(\mathbf{X})$.
+- For an absorbing Parent Entity $k$ of $j$, $a(\mathbf{X};\mathbf{S})_{kj}$ is $k$'s interest in $j$ through Entities that are not absorbing.
+- For any other Entity $i$, $a(\mathbf{X};\mathbf{S})_{ij}$ is $i$'s interest in $j$ that reaches $i$ without passing through an absorbing Parent Entity.
+- Where $j$ absorbs for itself, $(\mathbf{S})_{jj}=1$, its own column is removed, no path leads into it, and column $j$ of $a$ is zero.
+- With no absorbing Parent Entities, $a(\mathbf{X};\mathbf{0})=f(\mathbf{X})$.
 
 Treasury shares and circular ownership are handled inside $f$, so $\mathbf{X}$ keeps its diagonal.
 
 ## Iterative Reading
 
-Column $j$ of $h$ is the limit of the recurrence of the iterative method run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})$. Equivalently, start one unit of unpaid interest at $j$ and pass it up one ownership level per step: an absorbing Parent Entity keeps what reaches it, every other Entity passes it on. For the absorbing Parent Entities, what they keep in the limit is $h(\mathbf{X};\mathbf{S})_{kj}$.
+Column $j$ of $a$ is the limit of the recurrence of the iterative method run on $\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{S}_{:,j})$. Equivalently, start one unit of unpaid interest at $j$ and pass it up one ownership level per step: an absorbing Parent Entity keeps what reaches it, every other Entity passes it on. For the absorbing Parent Entities, what they keep in the limit is $a(\mathbf{X};\mathbf{S})_{kj}$.
 
 ## Correction Form
 
-$h$ needs no second solve of the ownership graph. For one column $j$ that does not absorb for itself, let $\mathcal{S}$ be its absorbing Parent Entities, $\mathbf{Y}:=f(\mathbf{X})$, and
+$a$ needs no second solve of the ownership graph. For one column $j$ that does not absorb for itself, let $\mathcal{S}$ be its absorbing Parent Entities, $\mathbf{Y}:=f(\mathbf{X})$, and
 
 $$
-\mathbf{N}_{\mathcal{S}}:=g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}
+\mathbf{N}_{\mathcal{S}}:=u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}^{-1}\,\mathbf{Y}_{\mathcal{S},:}
 $$
 
 Then
 
 $$
 \boxed{
-h(\mathbf{X};\mathbf{S})_{ij}=
+a(\mathbf{X};\mathbf{S})_{ij}=
 \begin{cases}
 (\mathbf{N}_{\mathcal{S}})_{ij}, & i\in\mathcal{S},\\[6pt]
 \dfrac{(\mathbf{Y})_{ij}-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,j}}{1-\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}}, & i\notin\mathcal{S},\ i\ne j.
@@ -168,12 +168,12 @@ $$
 - The numerator is $i$'s interest in $j$ less the part that passes through an absorbing Parent Entity. Each such path is split at the last absorbing Parent Entity on it.
 - $\mathbf{Y}_{i\mathcal{S}}(\mathbf{N}_{\mathcal{S}})_{:,i}$ in the denominator is $i$'s interest in itself that passes through an absorbing Parent Entity. Cutting removes it, so it grosses up $i$'s remaining interests the same way treasury shares gross up the other holders. Without such a circular holding the denominator is 1.
 
-$g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies in $(0,1]$, because $g(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ by the [Direct Method](#direct-method) and every principal submatrix of $\mathbf{L}$ is invertible.
+$u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ is invertible and the denominator lies in $(0,1]$, because $u(\mathbf{Y})=\operatorname{diag}(\mathbf{L})^{-1}\mathbf{L}$ by the [Direct Method](#direct-method) and every principal submatrix of $\mathbf{L}$ is invertible.
 
 **Circular holding with an absorbing Parent Entity.** $i$ holds 60% of $k$, $k$ holds 50% of $i$, $i$ holds 100% of $j$, and $k$ absorbs for $j$. $k$ holds 50% of $j$ through $i$, and $i$'s share of it through $k$ is $0.6\times0.5=30\%$. Every such path runs $i\to k\to i\to j$: it is $i$'s 30% interest in itself, not an interest in $j$ that $k$ holds apart from $i$. So
 
 $$
-h(\mathbf{X};\mathbf{S})_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
+a(\mathbf{X};\mathbf{S})_{ij}=\frac{1-0.6\times0.5}{1-0.6\times0.5}=100\%.
 $$
 
 Removing a set of Entities from the graph is the same correction with $\mathcal{S}$ fixed for every column: for $i\ne j$ outside $\mathcal{S}$, $f\bigl(\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\,\mathbf{X}\operatorname{diag}(\mathbf{1}_N-\mathbf{s})\bigr)_{ij}$ is given by the second case.
@@ -285,13 +285,13 @@ For such an Entity $j$, $(\mathbf{R}^{7.4})_{ij}$ is the proportion of Entity $i
 $$
 \boxed{
 \begin{aligned}
-\mathbf{X}^{\mathrm{profit}}&:=m\bigl(\mathbf{X}_0^{\mathrm{profit}}\odot g(\mathbf{R}^{7.4})\bigr)\\
+\mathbf{X}^{\mathrm{profit}}&:=m\bigl(\mathbf{X}_0^{\mathrm{profit}}\odot u(\mathbf{R}^{7.4})\bigr)\\
 \mathbf{Y}^{\mathrm{profit}}&:=f\bigl(\mathbf{X}^{\mathrm{profit}}\bigr)
 \end{aligned}
 }
 $$
 
-$g$ keeps the treasury shares on the diagonal at their full ratio. In a column that is not $\mathbf{ie\text{-}adjustable}$, $\mathbf{R}^{7.4}$ changes nothing.
+$u$ keeps the treasury shares on the diagonal at their full ratio. In a column that is not $\mathbf{ie\text{-}adjustable}$, $\mathbf{R}^{7.4}$ changes nothing.
 
 # MNE Group's Allocable Share
 

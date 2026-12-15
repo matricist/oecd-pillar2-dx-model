@@ -49,7 +49,7 @@ $(\mathbf{r}_i)_j$ depends only on the entries for $j$'s direct owners, so the r
 
 ## Absorbing Parent Entities
 
-Compute $\mathbf{Y}$ once. Group the columns by their absorbing set $\mathcal{S}$. For each group, factorize the $|\mathcal{S}|\times|\mathcal{S}|$ matrix $g(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ once and compute $\mathbf{N}_{\mathcal{S}}$ for the columns of the group and the rows that need a denominator. Each remaining cell then costs $|\mathcal{S}|$ multiplications.
+Compute $\mathbf{Y}$ once. Group the columns by their absorbing set $\mathcal{S}$. For each group, factorize the $|\mathcal{S}|\times|\mathcal{S}|$ matrix $u(\mathbf{Y})_{\mathcal{S}\mathcal{S}}$ once and compute $\mathbf{N}_{\mathcal{S}}$ for the columns of the group and the rows that need a denominator. Each remaining cell then costs $|\mathcal{S}|$ multiplications.
 
 ## Controlling Interest
 

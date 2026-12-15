@@ -6,7 +6,7 @@ The share of the Top-up Tax of each low-taxed Entity that each payable Parent En
 | --- | --- | --- |
 | $\mathbf{X}^{\mathrm{profit}},\mathbf{Y}^{\mathrm{profit}}$ | $[0,1]^{N\times N}$ | The Profit Ownership Graph, from [Ownership Interest](<Ownership Interest.md#profit-ownership-graph>) |
 | $\boldsymbol{\alpha}$ | $[0,1]^{N}$ | The MNE Group's Allocable Share, from [Ownership Interest](<Ownership Interest.md#mne-groups-allocable-share>) |
-| $h$, $g$ | | The cut ownership function and the unit-diagonal function, from [Ownership Interest](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) |
+| $a$, $u$ | | The cut ownership function and the unit-diagonal function, from [Ownership Interest](<Ownership Interest.md#ownership-with-absorbing-parent-entities>) |
 | $\mathbf{Payable}$ | $\{0,1\}^{N\times N}$ | $(\mathbf{Payable})_{ij}=1$: Parent Entity $i$ is payable for Entity $j$; on the diagonal, Entity $j$ pays its own Top-up Tax. From [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{qiir}$ | $\{0,1\}^{N\times1}$ | Entities located in a jurisdiction with a Qualified IIR in force, from [Taxing Rights](<Taxing Rights.md#iir-payability>) |
 | $\mathbf{tt\text{-}entt}$ | $\mathbb{R}_{\ge0}^{N}$ | Top-up Tax of each Entity, calculated on the share $\boldsymbol{\alpha}$ of its income, from [Top-up Tax Calculation](<Top-up Tax Calculation.md>) |
@@ -38,24 +38,24 @@ $$
 $$
 \boxed{
 \begin{aligned}
-\mathbf{H}&:=h(\mathbf{X};\mathbf{Q})\\
-\mathbf{Net\text{-}iir}^{Q}&:=g(\mathbf{H})\odot\mathbf{Q}\\
-\mathbf{Net\text{-}iir}&:=g(\mathbf{H})\odot\mathbf{Payable}
+\mathbf{H}&:=a(\mathbf{X};\mathbf{Q})\\
+\mathbf{Net\text{-}iir}^{Q}&:=u(\mathbf{H})\odot\mathbf{Q}\\
+\mathbf{Net\text{-}iir}&:=u(\mathbf{H})\odot\mathbf{Payable}
 \end{aligned}
 }
 $$
 
-$(\mathbf{H})_{ij}$ is Entity $i$'s interest in Entity $j$ that does not pass through a Parent Entity payable for $j$ under a Qualified IIR. $g$ sets its diagonal to 1: an Entity holds all of itself.
+$(\mathbf{H})_{ij}$ is Entity $i$'s interest in Entity $j$ that does not pass through a Parent Entity payable for $j$ under a Qualified IIR. $u$ sets its diagonal to 1: an Entity holds all of itself.
 
 - A Parent Entity under a Qualified IIR is offset only by Qualified IIRs below it, and offsets the Parent Entities above it: it absorbs.
 - A Parent Entity under an IIR that is not qualified is also offset only by Qualified IIRs below it, and never offsets anyone: it does not absorb.
-- A Parent Entity that pays its own Top-up Tax pays all of it: the diagonal. Under a Qualified IIR it is in its own absorbing set. $h$ then removes its column from the graph, no path leads into it, and its column of $\mathbf{H}$ is zero: nothing is left for the Parent Entities above it. Under an IIR that is not qualified it absorbs nothing and they keep their shares.
+- A Parent Entity that pays its own Top-up Tax pays all of it: the diagonal. Under a Qualified IIR it is in its own absorbing set. $a$ then removes its column from the graph, no path leads into it, and its column of $\mathbf{H}$ is zero: nothing is left for the Parent Entities above it. Under an IIR that is not qualified it absorbs nothing and they keep their shares.
 - Where every payable Parent Entity is qualified, $\mathbf{Net\text{-}iir}=\mathbf{Net\text{-}iir}^{Q}$.
 
 **Net Income Inclusion Ratio** is a modelling term for the portion of the Inclusion Ratio remaining after the IIR Offset Mechanism. The ratio before the offset mechanism, and the offset, are:
 
 $$
-\mathbf{Gross\text{-}iir}:=g(\mathbf{Y})\odot\mathbf{Payable},
+\mathbf{Gross\text{-}iir}:=u(\mathbf{Y})\odot\mathbf{Payable},
 \qquad
 \mathbf{Iir\text{-}offset}:=\mathbf{Gross\text{-}iir}-\mathbf{Net\text{-}iir}.
 $$
