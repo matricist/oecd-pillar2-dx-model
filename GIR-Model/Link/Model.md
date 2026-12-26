@@ -1,6 +1,6 @@
 # Link Model
 
-Each atom of the [Output Model](../Output/Model.md) defined in terms of the [Input Model](../Input/Model.md) and the results of the [Taxing Rights Model](../../Taxing-Rights-Model/Workflow.md). The Link Model only selects, expands, and aggregates; it calculates nothing itself. It follows the user guide (`../xml schema.txt`) and defines every value vector of the return; [Map](Map.md) lists each of them with its source.
+Each atom of the [Output Model](../Output/Model.md) defined in terms of the [Input Model](../Input/Model.md) and the results of the [Taxing Rights Model](../../Taxing-Rights-Model/Workflow.md). The Link Model only selects, expands, and aggregates; it calculates nothing itself. It follows the user guide (`../xml schema.txt`) and defines every value vector of the return; [Map](Map.md) lists each of them with its source. This document is for schema 1.0; [Model-2.0](Model-2.0.md) gives the differences for schema 2.0.
 
 # Operators
 
