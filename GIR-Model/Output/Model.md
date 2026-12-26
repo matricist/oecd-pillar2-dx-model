@@ -29,5 +29,6 @@ A required node has no presence vector. Its presence is the presence vector of t
 | --- | --- |
 | [Atoms.md](Atoms.md) | The 84 relations and the vectors of each |
 | [Types.md](Types.md) | The 44 types, their value spaces, and the enumeration values |
-| `generate.py` | Derives both files from the XSD: `python generate.py` |
-| `serialize.py` | Writes a set of atoms as GIR XML |
+| [Atoms-2.0.md](Atoms-2.0.md), [Types-2.0.md](Types-2.0.md) | The same for schema 2.0 (`../globe-xsd-2.0`): 77 relations, 555 value and 311 presence vectors, 46 types |
+| `generate.py` | Derives the files from the XSD: `python generate.py`, or `python generate.py 2.0` |
+| `serialize.py` | Writes a set of atoms as GIR XML, in version 2.0 with `GIR_SCHEMA=2.0` |
