@@ -6,8 +6,20 @@ Data is collected at two levels:
 
 | Level | Reported | Answers |
 | --- | --- | --- |
-| [Estimate](#estimate) | A few totals from the separate financial statements | Which jurisdictions are likely to pass the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
+| [Estimate](#estimate) | Totals, payroll costs and tangible assets | Which jurisdictions are likely to pass the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
 | [Full](#full) | Trial balance, conversion entries and schedules | The Entity's separate financial statements under the group's accounting standard, and its GloBE inputs |
+
+# Policies
+
+What the group decides once, before the first request, and applies in the same way every year:
+
+| Policy | Decision |
+| --- | --- |
+| Source | For each Entity, one source for all its Estimate data and for the Country-by-Country Report: its **reporting package**, the accounts it submits for the Consolidated Financial Statements, or its **separate financial statements** (Commentary, Transitional CbCR Safe Harbour, paras. 9 and 68). An Entity that mixes the two disqualifies its Tested Jurisdiction. |
+| Purchase accounting | Whether any subsidiary's accounts contain it, since such accounts qualify only under conditions (paras. 9.3 to 9.5) |
+| Definitions | What counts as revenue, as an uncertain tax position, as a Covered Tax for each local tax, and as payroll cost |
+| Exchange rates | Which rate translates which amount |
+| Responsibility | Who reports, who reviews, and by when |
 
 # Estimate
 
@@ -22,7 +34,13 @@ Per Entity, for the Fiscal Year, in the currency of its accounts:
 | $\mathbf{div}$ | Dividends from other Constituent Entities included in $\mathbf{rev}^{0}$ and $\mathbf{pbt}^{0}$ |
 | $\mathbf{div\text{-}tax}$ | Income tax expense on those dividends |
 | $\mathbf{tax\text{-}out}$ | Part of $\mathbf{tax}^{0}$ that is not a Covered Tax or relates to an uncertain tax position |
+| $\mathbf{Pay}$ | Payroll costs, one column each: wages and salaries; benefits such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control |
+| $\mathbf{pay\text{-}cap}$ | Part of $\mathbf{Pay}$ capitalised into tangible assets of $\mathbf{Tan}$ |
+| $\mathbf{Tan}_{0},\mathbf{Tan}_{1}$ | Carrying value of tangible assets at the start and at the end of the year, one column each: land and buildings; machinery and other equipment; natural resources, with government licences to use them; right-of-use assets. Without property held for sale, lease or investment |
+| $\mathbf{emp}$ | Number of employees |
 | $\mathbf{fx}$ | Rate into the presentation currency, set by the group |
+
+$\mathbf{Pay}$ and $\mathbf{Tan}$ cover employees and assets in the Entity's own jurisdiction (Articles 5.3.3 and 5.3.4); those elsewhere, and those of International Shipping, are reported apart. Every Entity reports them, also where its jurisdiction passes without them: the columns show how its substance is made up, and the Full level needs the same data.
 
 ## Output
 
@@ -30,25 +48,26 @@ $$
 \begin{aligned}
 \mathbf{rev}&:=\mathbf{fx}\odot(\mathbf{rev}^{0}-\mathbf{div})\\
 \mathbf{pbt}&:=\mathbf{fx}\odot(\mathbf{pbt}^{0}-\mathbf{div})\\
-\mathbf{tax}&:=\mathbf{fx}\odot(\mathbf{tax}^{0}-\mathbf{div\text{-}tax}-\mathbf{tax\text{-}out})
+\mathbf{tax}&:=\mathbf{fx}\odot(\mathbf{tax}^{0}-\mathbf{div\text{-}tax}-\mathbf{tax\text{-}out})\\
+\mathbf{sbie}&:=\mathbf{fx}\odot\left(\rho_{p}\,(\mathbf{Pay}\times\mathbf{1}-\mathbf{pay\text{-}cap})+\tfrac{1}{2}\rho_{t}\,(\mathbf{Tan}_{0}+\mathbf{Tan}_{1})\times\mathbf{1}\right)
 \end{aligned}
 $$
 
 A Country-by-Country Report leaves dividends from other Constituent Entities out of revenue and profit (OECD, Guidance on the Implementation of Country-by-Country Reporting, question 7.1), and the tax on them out of tax (question 7.2). An intra-group payment that the payer books as an expense is not in $\mathbf{div}$: it stays in (Commentary, Transitional CbCR Safe Harbour, para. 82).
 
-## Second Request
+$\rho_{p}$ and $\rho_{t}$ are the rates of the Fiscal Year (Article 9.2): 9.4% and 7.4% for years beginning in 2026, 9.2% and 7.2% for 2027.
 
-The totals decide the de minimis test and the Simplified ETR test, and the routine profits test where there is no profit. With $\mathbf{p}$, $\mathbf{dm}$ and $\mathbf{setr}$ of the [safe harbour test](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md#calculation>), only these Tested Jurisdictions still need the Substance-based Income Exclusion:
+## Result
+
+All three tests of the [safe harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md#calculation>) can be made. The Full level is needed for the Tested Jurisdictions that fail them all or are already out:
 
 $$
-\mathbf{ask}:=(\mathbf{p}>0)\land\neg\mathbf{dm}\land\neg\mathbf{setr}
+\mathbf{full}:=\neg\mathbf{pass}\lor\mathbf{once\text{-}out}
 $$
-
-The Entities $\mathbf{G}_{\mathrm{TCSH}}^{T}\times\mathbf{ask}$ report payroll costs and the carrying value of tangible assets. A Tested Jurisdiction that then fails the routine profits test too, or that is already $\mathbf{once\text{-}out}$, needs the Full level.
 
 ## Limits
 
-- All data of an Entity must come from the same Qualified Financial Statements: the accounts used for the consolidation, or separate financial statements under an accepted accounting standard (paras. 9 and 68). An estimate from one source does not show the result of a Country-by-Country Report made from the other.
+- An estimate from one [source](#policies) does not show the result of a Country-by-Country Report made from the other.
 - A Simplified ETR below the Transition Rate is not a GloBE ETR (para. 20). It says that a calculation is needed, not how much Top-up Tax is due.
 
 # Full
@@ -74,7 +93,7 @@ Schedules give what a trial balance does not show:
 | Deferred tax | By temporary difference: opening and closing balance, tax rate, unrecognised amounts, expected reversal | $\mathbf{Def}^{+},\mathbf{Def}^{-},\mathbf{Def}^{hi},\mathbf{Def}^{lo}$ |
 | Shareholdings | By holding: interest, holding period, dividends, gains and losses | Excluded Dividends and Excluded Equity Gain or Loss in $\mathbf{Inc}^{+},\mathbf{Inc}^{-}$ |
 | Other income items | The remaining adjustments of Article 3.2, and transactions with group members at their price | $\mathbf{Inc}^{+},\mathbf{Inc}^{-}$, `cross-border` |
-| Substance | Payroll costs, opening and closing carrying value of tangible assets, number of employees, by the jurisdiction where they are | $\mathbf{payroll},\mathbf{tangible},\mathbf{emp},\mathbf{tan}$ |
+| Substance | As at the [Estimate](#input) level, by jurisdiction where some are elsewhere | $\mathbf{payroll},\mathbf{tangible},\mathbf{emp},\mathbf{tan}$ |
 | Shipping | Only where there is International Shipping Income | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
 
 Elections, legislation and balances carried forward are kept by the group, not reported by subsidiaries.
