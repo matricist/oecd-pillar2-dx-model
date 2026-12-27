@@ -19,7 +19,7 @@ Each subject starts from accounts of the trial balance and follows them to the f
 | [Dividend Income](<Dividend Income.md>) | Dividend income | [Shareholdings](Shareholdings.md), tax on the dividend |
 | [Gains and Losses on Shares](<Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](Shareholdings.md) |
 | [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Revaluation, Substance-based Income Exclusion |
-| [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities | Prices, asset transfers, loans |
+| [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account for price adjustments | Prices, asset transfers, loans |
 | [Current Tax](<Current Tax.md>) | Current tax expense | Income taxed, payments, credits, tax return |
 | [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Temporary differences, tax losses |
 
@@ -79,6 +79,7 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | Account mapping | The group account of each local account | Mapping of the reporting package, or made once with the group |
 | Conversion entries | Each difference from the standard of the Consolidated Financial Statements, as in [Conversion](#conversion) | Conversion working papers, of the Entity or of the group |
 | Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Push-down Accounting.md>) | Acquisition file |
+| Transfer pricing | For every profit or loss account, whether a price adjustment changed it, in the accounts or for tax only, as in [Intragroup Transactions](<Intragroup Transactions.md>) | Year-end adjustments, tax return |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
 ## Conversion
