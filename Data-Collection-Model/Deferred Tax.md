@@ -1,10 +1,8 @@
 # Deferred Tax
 
-The data that subsidiaries report about deferred taxes, as part of the [Subsidiary Data Collection Model](../Model.md). Current tax is in [Current Tax](<Current Tax.md>).
+The data that subsidiaries report about deferred taxes and the tax losses behind them, as part of the [Subsidiary Data Collection Model](Model.md). Current tax is in [Current Tax](<Current Tax.md>).
 
 **Starts from:** deferred tax expense, and the deferred tax asset and liability accounts.
-
-**Facts outside the accounts:** the losses behind the balance, in [Tax Returns](<../Outside Financial Statements/Tax Returns.md>).
 
 # Questions
 
@@ -16,6 +14,12 @@ Every Entity answers all four for the Fiscal Year. An unanswered question is not
 4. Is any deferred tax recorded for an **uncertain tax position**, or for profits that a subsidiary has **not yet distributed**?
 
 # Tables
+
+| Table | One row per | Checked against |
+| --- | --- | --- |
+| `deferred_tax` | Temporary difference, tax loss or tax credit | Accounts |
+| `deferred_tax_movement` | Item, reason and place | Accounts |
+| `tax_loss` | Country and year of the loss | Evidence: tax return |
 
 ```sql
 CREATE TABLE deferred_tax (
@@ -44,11 +48,21 @@ CREATE TABLE deferred_tax_movement (
   PRIMARY KEY (entity, item, reason, place),
   FOREIGN KEY (entity, item) REFERENCES deferred_tax
 );
+
+CREATE TABLE tax_loss (
+  entity        TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  loss_year     INTEGER NOT NULL,
+  closing       NUMERIC NOT NULL CHECK (closing >= 0),
+  last_year     INTEGER,
+  PRIMARY KEY (entity, jurisdiction, loss_year),
+  FOREIGN KEY (entity) REFERENCES meta
+);
 ```
 
 # Data Dictionary
 
-Deferred tax assets and their increases are positive, deferred tax liabilities and their increases negative. Columns not listed here are [common columns](../Model.md#common-columns).
+Deferred tax assets and their increases are positive, deferred tax liabilities and their increases negative. Columns not listed here are [common columns](Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
@@ -59,6 +73,8 @@ Deferred tax assets and their increases are positive, deferred tax liabilities a
 | | `unrecorded_open`, `unrecorded_close` | Deferred tax asset not recorded because its use is doubtful |
 | `deferred_tax_movement` | `reason` | `recognition` is a deferred tax asset recorded, or written off, because the expected use changed |
 | | `place` | Where the other side of the entry is: income tax expense, equity or other comprehensive income, or another balance sheet account |
+| `tax_loss` | `closing` | Loss of `loss_year` that is still unused at the end of the year |
+| | `last_year` | Last year in which it can be used, empty if it never lapses |
 
 # What the Group Decides
 
@@ -67,7 +83,7 @@ Deferred tax assets and their increases are positive, deferred tax liabilities a
 | `tax_rate` | Deferred tax above 15% is recast at 15% (Article 4.4.1); a loss recorded below 15% may be raised to it (Article 4.4.3) |
 | `cause` | Deferred tax left out: on excluded income, on uncertain positions and distributions, and on tax credits (Articles 4.4.1 and 4.4.6) |
 | `reason` | Deferred tax left out: changes in recognition and in tax rates (Article 4.4.1(c) and (d)) |
-| `unrecorded_*`, and `tax_loss` in [Tax Returns](<../Outside Financial Statements/Tax Returns.md>) | The deferred tax asset of a loss counts in the year of the loss, even if it was not recorded (Article 4.4.2(c)) |
+| `unrecorded_*`, `tax_loss` | The deferred tax asset of a loss counts in the year of the loss, even if it was not recorded (Article 4.4.2(c)) |
 | `cause`, `account`, opening and closing balances | Deferred tax liabilities that must reverse within five years, and those excepted (Articles 4.4.4 and 4.4.5) |
 
 The group follows liabilities for the five years by item, by account or by group of accounts (Commentary on Article 4.4.4, para. 90). Reporting by item within one account keeps all three possible.
@@ -82,3 +98,4 @@ The group follows liabilities for the five years by item, by account or by group
 | `recorded_open` plus the movements gives `recorded_close` | Ask for the missing movement |
 | Opening balances equal last year's closing balances | Ask what changed |
 | Movements with place `income tax` add up to the deferred tax expense in the trial balance, with the opposite sign | Ask for the missing item |
+| Losses in `tax_loss` agree with the items with cause `tax loss`, recorded or not | Ask for the tax return |

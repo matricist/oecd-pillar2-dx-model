@@ -15,6 +15,8 @@ Every Entity answers all four. A yes leads to further questions; without one, no
 
 # Tables
 
+All three are checked against evidence: the company register, certificates of residence, tax registrations.
+
 ```sql
 CREATE TABLE entity (
   entity             TEXT NOT NULL,
@@ -68,7 +70,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `entity_change` | `changed` | The column that changed, or `group` when the Entity joins or leaves the group |
 | | `before`, `after` | Old and new value |
 
-The owners of an Entity are in `share_rights` of [Shareholdings](<Outside Financial Statements/Shareholdings.md>), as the holders of its shares.
+The owners of an Entity are in `share_rights` of [Dividends and Shares](<Dividends and Shares.md>), as the holders of its shares.
 
 # What the Group Decides
 

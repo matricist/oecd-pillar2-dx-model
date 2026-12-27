@@ -1,8 +1,6 @@
 # Trial Balance
 
-The accounts of each Entity, as part of the [Subsidiary Data Collection Model](../Model.md). Every other document on the financial statements starts from an account of this one.
-
-**Facts outside the accounts:** the company itself, in [Entities](../Entities.md).
+The accounts of each Entity, as part of the [Subsidiary Data Collection Model](Model.md). Every subject starts from an account of this one.
 
 # What Is Assumed
 
@@ -16,6 +14,8 @@ The trial balance arrives **under the standard of the Consolidated Financial Sta
 It is the same trial balance that is used for the Consolidated Financial Statements, not a second one.
 
 # Table
+
+Checked against the financial statements of the Entity.
 
 ```sql
 CREATE TABLE trial_balance (
@@ -35,17 +35,17 @@ CREATE TABLE trial_balance (
 );
 ```
 
-Every table on the financial statements begins with `entity` and `account`, and refers to a line of this one.
+Every table that is checked against the accounts begins with `entity` and `account`, and refers to a line of this one.
 
 # Data Dictionary
 
-Debits are positive, credits negative. Columns not listed here are [common columns](../Model.md#common-columns).
+Debits are positive, credits negative. Columns not listed here are [common columns](Model.md#common-columns).
 
 | Column | Meaning |
 | --- | --- |
 | `group_account` | The one account of the group's chart that it belongs to |
 | `opening`, `closing` | Balance at the start and end of the year; `opening` is 0 for income and expenses |
-| `pushed_down` | For balance sheet accounts: whether the balance contains an amount of [push-down accounting](<Push-down Accounting.md>) |
+| `pushed_down` | For balance sheet accounts: whether the balance contains an amount of [push-down accounting](Acquisitions.md) |
 | `price_adjusted` | For income and expenses: whether a [transfer pricing adjustment](<Intragroup Transactions.md>) changed the amount, in the accounts or for tax only |
 
 # What the Group Decides

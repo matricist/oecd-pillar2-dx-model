@@ -1,10 +1,10 @@
 # Links
 
-How the data [from the financial statements](Model.md#subjects) and the facts outside them meet, as part of the [Subsidiary Data Collection Model](Model.md). An amount in the accounts does not say why it is there, and a fact outside them does not say whether it was recorded. Each side is therefore checked against the other.
+How the tables checked against the accounts and those checked against evidence ([Subjects](Model.md#subjects)) meet, as part of the [Subsidiary Data Collection Model](Model.md). An amount in the accounts does not say why it is there, and a fact beyond them does not say whether it was recorded. Each side is therefore checked against the other.
 
 # From the Accounts to the Facts
 
-| In the accounts | Shared key | Outside the accounts | An amount without a fact |
+| In the accounts | Shared key | Beyond the accounts | An amount without a fact |
 | --- | --- | --- | --- |
 | `trial_balance` | `entity`, through `meta` | `entity` | Ask who the company is |
 | `push_down` | `entity`, `acquisition` | `acquisition` | Ask for the purchase contract |
@@ -19,7 +19,7 @@ How the data [from the financial statements](Model.md#subjects) and the facts ou
 | `tax_charge` | `entity`, `tax`, `jurisdiction`, `tax_year` | `tax_return` | Ask for the return, unless the tax has none, such as tax withheld |
 | `deferred_tax` with cause `tax loss` | `entity` | `tax_loss` | Ask for the return |
 
-Every table in the accounts refers to a line of `trial_balance` by `entity` and `account`; `deferred_tax_movement` does so through its item.
+Every table checked against the accounts refers to a line of `trial_balance` by `entity` and `account`; `deferred_tax_movement` does so through its item.
 
 The tax treatment of a recorded item refers back to it: `dividend_taxation` to `dividend`, `loan_taxation` to `intragroup_loan`, `asset_taxation` to `asset_transfer`, and `tax_price_adjustment` to `trial_balance`.
 
@@ -27,17 +27,14 @@ Where the key is the same on both sides, the tables enforce the link: a row in t
 
 # From the Facts to the Accounts
 
-A fact with no amount in the accounts is either an error or something that the accounts cannot show. Every Entity therefore answers, for each file outside the accounts:
+A fact with no amount in the accounts is either an error or something that the accounts cannot show. Each subject with facts beyond the accounts therefore asks whether there is anything for which **nothing is recorded**; in [Deferred Tax](<Deferred Tax.md>) the first two questions do so.
 
-Is there anything in this subject for which **nothing is recorded** in your accounts?
-
-The answers are rows of `answer`, like those to the questions of each document ([File Set](<File Set.md#meta-and-answers>)). A yes needs a `note`: what it is, and why nothing is recorded.
+The answer is a row of `answer`, like every other ([File Set](<File Set.md#meta-and-answers>)). A yes needs a `note`: what it is, and why nothing is recorded.
 
 | Check | If it fails |
 | --- | --- |
-| Every document outside the financial statements has an answer | Ask again |
 | Every fact without an amount in the accounts is covered by a yes | Ask whether the amount is missing or was never recorded |
 
 # Order
 
-The [Company File](<File Set.md>) is loaded first, then the meta sheet of the Annual Package. The facts and the trial balance follow, then the other sheets from the accounts, and last the tax treatment of recorded items.
+The [Company File](<File Set.md>) is loaded first, then the meta sheet of the Annual Package. The facts and the trial balance follow, then the other sheets checked against the accounts, and last the tax treatment of recorded items.
