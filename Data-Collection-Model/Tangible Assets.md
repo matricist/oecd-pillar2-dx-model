@@ -4,12 +4,15 @@ The data that subsidiaries report about tangible assets, what they are used for 
 
 # Questions
 
-Every Entity answers both each year, whether or not anything is recorded. Only a yes opens the tables next to it.
+The questions go from the general to the specific. Every Entity answers those of the first level each year, whether or not anything is recorded. A question below is asked only after a yes to the one above it.
 
-| | Does it exist? | If yes |
+| | Question | After a yes |
 | --- | --- | --- |
-| 1 | Do you own, lease or use any **tangible assets**, natural resources, or government licences to use land or resources? Assets used free of charge or leased for a short time count. | `asset_use`, `tangible_asset` |
-| 2 | Are any of them carried at a **revalued** amount? | `revaluation` |
+| 1 | Do you own or use any **tangible assets**, natural resources, or government licences to use land or resources? | `asset_use`, 1.1 to 1.4 |
+| 1.1 | Are they **recorded** in your balance sheet, owned or leased? Assets used free of charge or leased for a short time may not be. | `tangible_asset` |
+| 1.2 | Do you hold any of them for something **other than your own use**: leased out, as an investment, for sale, or in international shipping? | An asset group of its own for each use |
+| 1.3 | Are any of them in **another country**, all year or part of it? | An asset group of its own for each country |
+| 1.4 | Are any of them carried at a **revalued** amount? | `revaluation` |
 
 **Accounts that test the answers:** property, plant and equipment, right-of-use assets, natural resources, government licences to use land or resources, investment property, assets held for sale; the revaluation reserve; lease expense.
 
@@ -88,7 +91,8 @@ Columns not listed here are [common columns](Model.md#common-columns).
 
 | Check | If it fails |
 | --- | --- |
-| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Every question of the first level is answered, and every one below a yes; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| A yes that opens only further questions is followed by a yes to one of them | Ask what it refers to |
 | Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | `carrying_close` of all groups adds up to the accounts of the trial balance | Ask for the missing assets |
 | `carrying_close` of each group agrees with the fixed asset register, and with the lease schedule for right-of-use assets | Ask for the reconciliation |

@@ -4,12 +4,13 @@ How the Entity was acquired, and what of it is in its own accounts, as part of t
 
 # Questions
 
-Every Entity answers both each year, whether or not anything is recorded. Only a yes opens the tables next to it.
+The questions go from the general to the specific. Every Entity answers those of the first level each year, whether or not anything is recorded. A question below is asked only after a yes to the one above it.
 
-| | Does it exist? | If yes |
+| | Question | After a yes |
 | --- | --- | --- |
-| 1 | Was your company, or a business that you now hold, **acquired** from outside the group at any time? | `acquisition` |
-| 2 | If so, do **your own accounts** contain fair values or goodwill from that acquisition? The price that you yourself paid for an asset does not count. | `pushed_down` for **each** balance sheet account in the [Trial Balance](<Trial Balance.md>), and `push_down` |
+| 1 | Was your company, or a business that you now hold, **acquired** from outside the group at any time? | `acquisition`, 1.1 |
+| 1.1 | Do **your own accounts** contain fair values or goodwill from that acquisition? The price that you yourself paid for an asset does not count. | 1.1.1 |
+| 1.1.1 | **Which** balance sheet accounts contain them? Each account has an answer. | `pushed_down` in the [Trial Balance](<Trial Balance.md>), `push_down` |
 
 **Accounts that test the answers:** goodwill, and every balance sheet account whose value comes from an acquisition, including deferred tax and equity.
 
@@ -72,11 +73,11 @@ The same amount is removed for income and kept for the exclusion, so it is repor
 
 | Check | If it fails |
 | --- | --- |
-| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Every question of the first level is answered, and every one below a yes; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
 | Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
-| After a yes to question 2, every balance sheet account of the trial balance has an answer in `pushed_down` | Ask for the missing accounts |
+| After a yes to question 1.1, every balance sheet account of the trial balance has an answer in `pushed_down` | Ask for the missing accounts |
 | Every account with a yes has a row in `push_down`, and a no has none | Ask which is right |
 | `closing` of all accounts of one acquisition, equity included, adds up to 0 | Ask for the entries of the acquisition |
 | `closing` agrees with the purchase price allocation, less what was depreciated or impaired since | Ask for the calculation |
-| An Entity that the group acquired and that answers no to question 2 | Confirm with the group's accounting team that the amounts are held in the consolidation |
+| An Entity that the group acquired and that answers no to question 1.1 | Confirm with the group's accounting team that the amounts are held in the consolidation |
 | The date agrees with the group's list of acquisitions | Ask both |

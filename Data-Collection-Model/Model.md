@@ -11,25 +11,27 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 
 # Subjects
 
-Each subject is collected in the same four steps:
+Every subject is asked for from the general to the specific. A no closes everything below it.
 
-1. **Ask** whether the thing exists: a holding, an employee, a loan, a tax credit. Every Entity answers, and after a no nothing more is asked.
-2. **Describe** it, after a yes: what it is, with whom, where, on which terms.
-3. **Record** the amounts in the accounts that belong to it.
-4. **Test** the answers against the accounts and the evidence, also every no.
+| Level | Asks | Example |
+| --- | --- | --- |
+| 1 | Does anything of this subject exist? | Do you have any dealings with a group Entity? |
+| 2, and 3 where needed | Which kind? | Is there a loan between you? |
+| Facts | Which one, with whom, on which terms? | `loan_contract` |
+| Amounts | What was recorded and taxed? | `intragroup_loan`, `loan_taxation` |
 
-The trial balance is therefore not where the questions start. It shows whether an answer is right: dividend income after a no to dividends means that the answer is wrong.
+The trial balance asks nothing. It only tests the answers: dividend income after a no to dividends means that the answer is wrong.
 
-| Subject | First question | After a yes | Accounts that test the answer |
+| Subject | First level | Second level | Accounts that test the answer |
 | --- | --- | --- | --- |
-| [Entities](Entities.md) | Is there a branch, an owner taxed instead of you, a ship, an investor? | Who each company is, and who owns it | |
-| [Acquisitions](Acquisitions.md) | Were you acquired? | When control passed, which records exist, push-down amounts | Every balance sheet account |
-| [Dividends and Shares](<Dividends and Shares.md>) | Do you hold shares? Was a dividend distributed? | Holdings, dividends and their taxation, gains and losses | Dividend income; investments, fair value changes, equity method, impairment, sales |
-| [Tangible Assets](<Tangible Assets.md>) | Do you own, lease or use any? | Use, place, carrying value, revaluation | Property, plant and equipment, right-of-use assets |
-| [Payroll](Payroll.md) | Does anyone work for you? | Number of staff, where they work, cost | Staff costs, in expenses and in assets |
-| [Intragroup Transactions](<Intragroup Transactions.md>) | Do you trade with, transfer assets to or lend to a group Entity? | Contracts, amounts, taxation, price adjustments | Accounts with group Entities; every profit or loss account |
-| [Current Tax](<Current Tax.md>) | Are you taxed on income, your own or that of others? | Returns, regimes, credits, charges and payments | Current tax expense, tax payable |
-| [Deferred Tax](<Deferred Tax.md>) | Are there tax losses, or values that differ for tax? | Losses, items and their movements | Deferred tax expense, assets and liabilities |
+| [Entities](Entities.md) | Is income taxed elsewhere or in other hands? Does the activity have rules of its own? | Branch, owners; shipping, investors | |
+| [Acquisitions](Acquisitions.md) | Were you acquired? | Values in your own accounts | Every balance sheet account |
+| [Dividends and Shares](<Dividends and Shares.md>) | Do you have an interest in any company? Did you distribute a dividend? | Shares, dividends received, sales, changes in value | Investments, dividend income, gains and losses on shares, dividends declared |
+| [Tangible Assets](<Tangible Assets.md>) | Do you own or use any? | Recorded or not, use, country, revaluation | Property, plant and equipment, right-of-use assets |
+| [Payroll](Payroll.md) | Does anyone work for you? | Employees, contractors, staff of others, country, staff costs in assets | Staff costs, in expenses and in assets |
+| [Intragroup Transactions](<Intragroup Transactions.md>) | Do you have any dealings with a group Entity? | Supplies, assets, loans, price changes | Accounts with group Entities; every profit or loss account |
+| [Current Tax](<Current Tax.md>) | Are you subject to a tax on income? | Income of others, credits, tax that is not final | Current tax expense, tax payable |
+| [Deferred Tax](<Deferred Tax.md>) | Will tax of later years differ because of the past? | Losses, differing values, other income, uncertainty | Deferred tax expense, assets and liabilities |
 
 The [Trial Balance](<Trial Balance.md>) itself is submitted by every Entity.
 
@@ -123,7 +125,7 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | The trial balance adds up to 0 | Accounts are complete |
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
-| Every question has an answer, and every no agrees with the accounts | Nothing was overlooked or denied by mistake |
+| Every question that was opened has an answer, and every no agrees with the accounts | Nothing was overlooked or denied by mistake |
 | Schedules add up to their accounts | Schedules are complete |
 | Rows agree with the evidence named for their table | The amounts are those of the source |
 | Amounts in the accounts and the facts behind them agree, as in [Links](Links.md) | Each amount has a reason, and each fact was recorded or is explained |

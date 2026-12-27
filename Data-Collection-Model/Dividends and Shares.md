@@ -6,15 +6,16 @@ The data that subsidiaries report about dividends, about gains and losses on sha
 
 # Questions
 
-Every Entity answers all five each year, whether or not anything is recorded. Only a yes opens the tables next to it.
+The questions go from the general to the specific. Every Entity answers those of the first level each year, whether or not anything is recorded. A question below is asked only after a yes to the one above it.
 
-| | Does it exist? | If yes |
+| | Question | After a yes |
 | --- | --- | --- |
-| 1 | Do you hold **shares** or other equity interests in any company, or options or voting agreements on them? | `share_rights`; `share_movement` where the group asks for it |
-| 2 | Did any company **distribute a dividend to you**? | `dividend`, `dividend_taxation` |
-| 3 | Did you **distribute a dividend** to a group Entity? | `dividend` |
-| 4 | Did you **sell** or otherwise give up shares? | `share_result` |
-| 5 | Did the **value** of shares that you hold change in your accounts: by fair value, under the equity method, or by impairment? | `share_result` |
+| 1 | Do you have an **interest in any company**, in or outside the group? | 1.1 to 1.4 |
+| 1.1 | Do you hold **shares** or other equity in it, or an option or voting agreement on them? | `share_rights`; `share_movement` where the group asks for it |
+| 1.2 | Did a company **distribute a dividend to you**? | `dividend`, `dividend_taxation` |
+| 1.3 | Did you **sell** or otherwise give up an interest? | `share_result` |
+| 1.4 | Did its **value** change in your accounts: by fair value, under the equity method, or by impairment? | `share_result` |
+| 2 | Did you **distribute a dividend** to a group Entity? | `dividend` |
 
 A dividend within the group is reported by both sides, and the group compares the two.
 
@@ -118,7 +119,8 @@ What the group decides from these data is in the [Guide](<Dividends and Shares G
 
 | Check | If it fails |
 | --- | --- |
-| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Every question of the first level is answered, and every one below a yes; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| A yes that opens only further questions is followed by a yes to one of them | Ask what it refers to |
 | Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Dividends received add up to the dividend income accounts of the trial balance | Ask for the missing dividend |
 | Every company that paid a dividend is in `share_rights` for that date | Ask for the holding |

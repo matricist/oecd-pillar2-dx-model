@@ -114,7 +114,7 @@ CREATE TABLE answer (
 | Column | Meaning |
 | --- | --- |
 | `year_start`, `year_end` | First and last day of the year, or of the part of it in which the Entity belonged to the group |
-| `question` | Document and number of the question, such as `Payroll 2` |
+| `question` | Document and number of the question, such as `Payroll 1.2`. An answer for each account or regime is in its own table instead, such as `pushed_down`. |
 | `note` | What it is, where the answer is yes but nothing is recorded in the accounts |
 
 The meta sheet has one row: which Entity and which year the package is about. No other sheet states the year. The sheet also names the preparer and the reviewer. When packages of several years are stored together, each keeps its own row of `meta`, and the rows of its other sheets are identified by package.
@@ -126,7 +126,7 @@ Two questions are asked on the meta sheet itself:
 
 # Rules for All Files
 
-- **Answers come first.** The Entity fills in the sheet of answers before any other. A no leaves the sheets of that question empty; they are not deleted.
+- **Answers come first.** The Entity fills in the sheet of answers before any other. A no closes the questions below it and leaves their sheets empty; they are not deleted.
 - Columns with a fixed set of values offer them as a list. References to another sheet, such as a group of staff or an account, are also chosen from a list.
 - Keys keep their names from year to year. The group sends the new Annual Package with last year's names and closing balances filled in.
 - **First year.** The Annual Package also contains what is asked for once: transfers of assets before the Transition Year ([Intragroup Transactions](<Intragroup Transactions.md#what-the-group-decides>)) and the transaction dates of deferred tax items ([Deferred Tax](<Deferred Tax.md#what-the-group-decides>)).
