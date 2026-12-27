@@ -9,6 +9,8 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 | [Estimate](#estimate) | Totals from the accounts, payroll costs and tangible assets | Inputs of the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
 | [Full](#full) | Trial balance, conversion entries and schedules | Separate financial statements of each Entity under the group's accounting standard, and the inputs of the full calculation |
 
+Each subject has two documents: the tables with the meaning of each column, and a guide on what to report in which case. The first is [Dividends and Shareholdings](<Dividends and Shareholdings.md>), with its [Guide](<Dividends and Shareholdings Guide.md>).
+
 # Policies
 
 What the group decides before the first request and applies in the same way every year:
@@ -31,7 +33,7 @@ Every Entity reports every item. An item that does not exist is reported as zero
 | Total revenue | One amount | Income statement |
 | Profit or loss before income tax | One amount | Income statement |
 | Income tax expense | Current and deferred apart | Income statement, tax note |
-| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividends](Dividends.md) | Investment income account, dividend resolutions, withholding tax receipts |
+| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividends and Shareholdings](<Dividends and Shareholdings.md>) | Investment income account, dividend resolutions, withholding tax receipts |
 | Taxes that are not Covered Taxes | By tax: name, amount included in income tax expense | Tax note, tax accounts |
 | Uncertain tax positions | By position: year, amount included in income tax expense | Tax provision working paper |
 | Payroll costs | Wages and salaries; benefits, such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control. Apart: the part capitalised into tangible assets | Payroll ledger, expense accounts |
@@ -80,7 +82,7 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 | Entity | Entity and owner | Name, tax identification numbers, jurisdiction, legal form, direct interest, date and content of changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
 | Current tax | Tax and year it relates to | Amount, account, uncertain or not, income it was charged on | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
 | Deferred tax | Temporary difference | Opening and closing balance, movement in profit or loss, tax rate, unrecognised amount, expected year of reversal | [Items](../GIR-Model/Input/Model.md#items) |
-| Shareholdings | Holding | Interest, accounting method, gains and losses; dividends, purchases and sales as in [Dividends](Dividends.md) | [Items](../GIR-Model/Input/Model.md#items) |
+| Shareholdings | Holding | Rights, accounting method, purchases, sales, gains and losses, as in [Dividends and Shareholdings](<Dividends and Shareholdings.md>) | [Items](../GIR-Model/Input/Model.md#items) |
 | Transactions with the group | Counterparty and kind | Amount, account, how the price was set | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value and revaluation gains, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
 | Substance | As in the Estimate | The Estimate items, brought into line with the final accounts | [Amounts](../GIR-Model/Input/Model.md#amounts) |
