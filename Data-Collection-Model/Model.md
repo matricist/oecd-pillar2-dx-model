@@ -17,6 +17,7 @@ What the group decides before the first request and applies in the same way ever
 | --- | --- |
 | Source | For each Entity, whether the data comes from its **reporting package**, the accounts it submits for the Consolidated Financial Statements, or from its **separate financial statements**. All safe harbour data of an Entity must come from the same one (Commentary, Transitional CbCR Safe Harbour, para. 68), and the Country-by-Country Report should use it too. |
 | Purchase accounting | Whether any subsidiary's accounts contain it. Such accounts are accepted for the safe harbour only under conditions (paras. 9.3 to 9.5), and the full calculation removes it. |
+| Conversion | At which level the accounts are converted to the standard of the Consolidated Financial Statements: by each Entity, or by the group on a total. See [Conversion](#conversion). |
 | Definitions | What counts as revenue, as payroll cost, as an uncertain tax position, and which local taxes are Covered Taxes |
 | Currency | Subsidiaries report in the currency of their accounts; the group sets the exchange rates |
 | Responsibility | Who prepares, who reviews, who answers questions, and by when |
@@ -50,11 +51,27 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | --- | --- | --- |
 | Trial balance | Every account with its code, name, opening balance, movement and closing balance, before closing entries and intra-group eliminations | General ledger |
 | Account mapping | The group account of each local account | Mapping of the reporting package, or made once with the group |
-| Conversion entries | Each difference between the local standard and that of the Consolidated Financial Statements: accounts, amount, deferred tax, reason | Reporting package, conversion working papers |
+| Conversion entries | Each difference from the standard of the Consolidated Financial Statements, as in [Conversion](#conversion) | Conversion working papers, of the Entity or of the group |
 | Purchase accounting | Entries pushed down into the accounts: acquisition, asset, amount, deferred tax | Acquisition file |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
-Trial balance and conversion entries together give separate financial statements under the group's standard. An Entity whose reporting package already uses that standard has no conversion entries to report. Where conversion is not reasonably practicable, the Entity gives the reason and lists the permanent differences, as Article 3.1.3 sets conditions for using its own standard.
+## Conversion
+
+Trial balance and conversion entries together give separate financial statements under the group's standard. An Entity whose reporting package already uses that standard has no conversion entries to report.
+
+Income is determined for each Entity under the standard of the Consolidated Financial Statements (Article 3.1.2). An item recorded only in the consolidated accounts must be traced to its Entity (Commentary on Article 3.1.2, para. 3; Commentary on Article 4.4.1, para. 71.1). Where the group converts a total, the conversion entries are therefore collected from the group's accounting team, broken down:
+
+| Column | Content |
+| --- | --- |
+| Topic | The difference between the standards, such as leases, development costs or pensions |
+| Entity | The Entity whose transaction or balance the entry concerns |
+| Accounts and amount | As in the consolidated accounts |
+| Deferred tax | On the entry, at the rate of the Entity |
+| Kind | Permanent or timing difference |
+
+The entries of all Entities add up to the entry on the total. A remainder that belongs to no Entity is listed with its reason.
+
+Where it is not reasonably practicable to determine an Entity's income under that standard, Article 3.1.3 allows the standard of its own accounts if it is an accepted one, the accounts are reliable, and permanent differences above EUR 1 million are conformed. The Entity's file then holds the reason and the list of permanent differences.
 
 ## Schedules
 
@@ -78,6 +95,7 @@ Trial balance and conversion entries together give separate financial statements
 | Check | Shows |
 | --- | --- |
 | Trial balance and conversion entries each balance | Accounts are complete |
+| Conversion entries of all Entities add up to those in the consolidated accounts | Conversion is fully traced |
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
 | Schedules add up to their accounts | Schedules are complete |
