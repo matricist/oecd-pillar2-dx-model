@@ -32,7 +32,7 @@ How to fill in the tables of [Dividends and Shareholdings](<Dividends and Shareh
 | --- | --- |
 | Left out of revenue and profit in the Country-by-Country Report (OECD, Guidance on the Implementation of Country-by-Country Reporting, question 7.1) | Other Constituent Entities only |
 | Excluded Dividend (Article 3.2.1(b)) | Every company, except on a Portfolio Shareholding held for less than a year, and on an Investment Entity under an Article 7.6 election |
-| Tax allocated to the distributing Entity (Article 4.3.2(e)) | Constituent Entities held directly |
+| Tax allocated to the distributing Entity (Article 4.3.2(e)) | Constituent Entities, Joint Ventures and JV Subsidiaries held directly |
 
 ## Classifying a holding
 
@@ -58,13 +58,12 @@ Where the tax then goes:
 
 | Dividend | Tax |
 | --- | --- |
-| From a Constituent Entity | To the distributing Entity (Article 4.3.2(e)) |
+| From a Constituent Entity, a Joint Venture or a JV Subsidiary | To the distributing Entity (Article 4.3.2(e)) |
 | From another company, excluded from GloBE Income | Out of the receiver's Adjusted Covered Taxes (Article 4.1.3(a); Commentary, para. 52.28) |
 | From another company, included in GloBE Income | Stays with the receiver (para. 52.28) |
 
 The tax goes to the company that paid the dividend, not to the one that first earned the profit (Commentary on Article 4.3.2(e), para. 61).
 
-## Open points
+**Joint Ventures.** Article 4.3.2(e) speaks only of Constituent Entities. This model also allocates the tax to a Joint Venture or a JV Subsidiary, since Chapters 3 to 7 apply to them as if they were Constituent Entities (Article 6.4.1(a)) and the Commentary counts them among the Entities that tax may be allocated to (para. 52.28). An associate that is not a Joint Venture under Article 10.1 is another company.
 
-- **Joint ventures.** Paragraph 52.28 names Joint Ventures and JV Subsidiaries beside Constituent Entities, while Article 4.3.2(e) speaks only of Constituent Entities. Whether tax on a dividend from a Joint Venture goes to the Joint Venture is to be settled.
-- **Deemed distributions.** Tax on them is allocated as well (Commentary on Article 4.3.2(e), para. 60.1), but there is no dividend in the accounts to report. How to collect them is to be settled.
+**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in the [current tax schedule](<Model.md#schedules>), which states the income each tax was charged on.
