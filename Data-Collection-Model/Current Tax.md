@@ -2,78 +2,34 @@
 
 The data that subsidiaries report about current taxes: what was recorded, and what was declared to and granted by tax authorities, as part of the [Subsidiary Data Collection Model](Model.md). The two may differ, and the return shows why. Deferred tax is in [Deferred Tax](<Deferred Tax.md>).
 
-**Starts from:** current tax expense, taxes recorded in operating expenses or equity, and the tax payable account.
-
 # Questions
 
-Every Entity answers all seven for the Fiscal Year. An unanswered question is not a no.
+Every Entity answers all six each year, whether or not anything is recorded. Only a yes opens the tables next to it.
 
-1. Did you record a tax on income **outside** the income tax line: in operating expenses, equity or other comprehensive income?
-2. Is any tax recorded for an **uncertain tax position**, or was one released or paid?
-3. Did you record tax of an **earlier year**, or receive a refund?
-4. Did you record a **tax credit** or a grant given through the tax system?
-5. Is any tax of this year **not expected to be paid** within three years after its end?
-6. Does your country tax you on the **income of another company or of a branch** before it is distributed, such as under a controlled foreign company (CFC) regime? Answer yes even if credits leave no tax to pay. For each such regime: is it **blended**, that is, does it add up the income, losses and creditable taxes of all these companies?
-7. Is there an assessment, an open audit or a tax credit for which **nothing is recorded** in your accounts?
+| | Does it exist? | If yes |
+| --- | --- | --- |
+| 1 | Are you subject to a **tax on income**, in your country or another: national, local, withheld, or a minimum tax? | `tax_return`, `tax_charge`, `tax_payment` |
+| 2 | Are you taxed on the **income of another company or of a branch** before it is distributed, such as under a controlled foreign company (CFC) regime, even if credits leave no tax to pay? For each regime: is it **blended**, that is, does it add up the income, losses and creditable taxes of all these companies? | `inclusion_regime`, `attributed_income` |
+| 3 | Are you entitled to a **tax credit**, or to a grant given through the tax system? | `credit_terms`, `tax_credit` |
+| 4 | Is there an **uncertain tax position**, or was one settled? | `tax_charge` and `tax_payment` with status `uncertain` |
+| 5 | Was tax of an **earlier year** assessed, corrected or refunded, or is an audit open? | `tax_return` and `tax_charge` for that `tax_year` |
+| 6 | Is there tax that you do **not expect to pay** within three years after the end of the year? | `tax_charge` and `tax_payment` with status `late` |
+
+**Accounts that test the answers:** current tax expense, taxes on income recorded in operating expenses, equity or other comprehensive income, tax payable and receivable, income from grants.
 
 # Tables
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `tax_charge` | Account, tax, country, year and income taxed | Accounts; tax calculation, return |
-| `tax_payment` | Account, tax, country and year | Accounts; proof of payment |
-| `credit_terms` | Credit | Law |
-| `tax_credit` | Account and credit | Accounts; return, grant notice |
 | `tax_return` | Tax, country, year and status | Return, assessment |
 | `inclusion_regime` | Regime that taxes an owner on the income of others | Law |
 | `attributed_income` | Regime, other company and basket | Return, with its schedules |
+| `credit_terms` | Credit | Law |
+| `tax_charge` | Account, tax, country, year and income taxed | Accounts; tax calculation, return |
+| `tax_payment` | Account, tax, country and year | Accounts; proof of payment |
+| `tax_credit` | Account and credit | Accounts; return, grant notice |
 
 ```sql
-CREATE TABLE tax_charge (
-  entity        TEXT NOT NULL,
-  account       TEXT NOT NULL,
-  tax           TEXT NOT NULL,
-  jurisdiction  TEXT NOT NULL,
-  tax_year      INTEGER NOT NULL,
-  charged_on    TEXT NOT NULL CHECK (charged_on IN ('own income', 'income of another company', 'distribution', 'gain on shares', 'other')),
-  income_of     TEXT NOT NULL,
-  status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
-  amount        NUMERIC NOT NULL,
-  PRIMARY KEY (entity, account, tax, jurisdiction, tax_year, charged_on, income_of, status),
-  FOREIGN KEY (entity, account) REFERENCES trial_balance
-);
-
-CREATE TABLE tax_payment (
-  entity        TEXT NOT NULL,
-  account       TEXT NOT NULL,
-  tax           TEXT NOT NULL,
-  jurisdiction  TEXT NOT NULL,
-  tax_year      INTEGER NOT NULL,
-  status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
-  amount        NUMERIC NOT NULL,
-  PRIMARY KEY (entity, account, tax, jurisdiction, tax_year, status),
-  FOREIGN KEY (entity, account) REFERENCES trial_balance
-);
-
-CREATE TABLE credit_terms (
-  jurisdiction  TEXT NOT NULL,
-  credit        TEXT NOT NULL,
-  cash_years    INTEGER CHECK (cash_years >= 0),
-  transferable  BOOLEAN NOT NULL,
-  PRIMARY KEY (jurisdiction, credit)
-);
-
-CREATE TABLE tax_credit (
-  entity        TEXT NOT NULL,
-  account       TEXT NOT NULL,
-  jurisdiction  TEXT NOT NULL,
-  credit        TEXT NOT NULL,
-  amount        NUMERIC NOT NULL,
-  PRIMARY KEY (entity, account, jurisdiction, credit),
-  FOREIGN KEY (entity, account) REFERENCES trial_balance,
-  FOREIGN KEY (jurisdiction, credit) REFERENCES credit_terms
-);
-
 CREATE TABLE tax_return (
   entity          TEXT NOT NULL,
   tax             TEXT NOT NULL,
@@ -113,6 +69,51 @@ CREATE TABLE attributed_income (
   FOREIGN KEY (jurisdiction, regime) REFERENCES inclusion_regime,
   CHECK (entity <> income_of)
 );
+
+CREATE TABLE credit_terms (
+  jurisdiction  TEXT NOT NULL,
+  credit        TEXT NOT NULL,
+  cash_years    INTEGER CHECK (cash_years >= 0),
+  transferable  BOOLEAN NOT NULL,
+  PRIMARY KEY (jurisdiction, credit)
+);
+
+CREATE TABLE tax_charge (
+  entity        TEXT NOT NULL,
+  account       TEXT NOT NULL,
+  tax           TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  tax_year      INTEGER NOT NULL,
+  charged_on    TEXT NOT NULL CHECK (charged_on IN ('own income', 'income of another company', 'distribution', 'gain on shares', 'other')),
+  income_of     TEXT NOT NULL,
+  status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
+  amount        NUMERIC NOT NULL,
+  PRIMARY KEY (entity, account, tax, jurisdiction, tax_year, charged_on, income_of, status),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
+);
+
+CREATE TABLE tax_payment (
+  entity        TEXT NOT NULL,
+  account       TEXT NOT NULL,
+  tax           TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  tax_year      INTEGER NOT NULL,
+  status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
+  amount        NUMERIC NOT NULL,
+  PRIMARY KEY (entity, account, tax, jurisdiction, tax_year, status),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
+);
+
+CREATE TABLE tax_credit (
+  entity        TEXT NOT NULL,
+  account       TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  credit        TEXT NOT NULL,
+  amount        NUMERIC NOT NULL,
+  PRIMARY KEY (entity, account, jurisdiction, credit),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
+  FOREIGN KEY (jurisdiction, credit) REFERENCES credit_terms
+);
 ```
 
 # Data Dictionary
@@ -121,16 +122,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
-| `tax_charge`, `tax_payment`, `tax_credit` | `tax` | Name of the tax in its own law. National, state and local income taxes, withholding taxes and minimum taxes each have their own name. |
-| | `jurisdiction` | Country that charges the tax or grants the credit |
-| | `tax_year` | Year to which the tax relates, which may differ from the year in which it is recorded |
-| | `status` | `uncertain` for a tax position that the authority may not accept; `late` for tax not expected to be paid within three years after the end of the year; otherwise `normal` |
-| `tax_charge` | `charged_on`, `income_of` | The income that was taxed, and the company that earned or distributed it. `distribution` includes deemed distributions. Tax of a blended regime, charged on one total, has `several` in `income_of`. A charge on the Entity's own income that also covers income of others stays `own income`. |
-| | `amount` | Expense positive, income negative |
-| `tax_payment` | `amount` | Payment positive, refund negative |
-| `credit_terms` | `cash_years` | Years after which an unused credit must be paid in cash or an equivalent; empty if it never is |
-| | `transferable` | Whether the law lets the holder sell it |
-| `tax_credit` | `amount` | Benefit recorded in the year, positive |
 | `tax_return` | `tax`, `jurisdiction`, `tax_year` | As in `tax_charge`, so that charge and return meet |
 | | `status` | One row at closing, one when filed, and one for each later assessment |
 | | `tax_group` | Name of the tax consolidation group, `none` if the Entity files alone |
@@ -144,6 +135,16 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | | `income` | The Entity's share of that income as the return includes it, before any deduction or credit for foreign tax; a loss that the law sets off is negative |
 | | `passive` | Part of it that is dividends, interest, rent, royalties, annuities, or gains on property that produces them |
 | | `creditable` | Foreign tax on this income that the law allows as a credit |
+| `credit_terms` | `cash_years` | Years after which an unused credit must be paid in cash or an equivalent; empty if it never is |
+| | `transferable` | Whether the law lets the holder sell it |
+| `tax_charge`, `tax_payment`, `tax_credit` | `tax` | Name of the tax in its own law. National, state and local income taxes, withholding taxes and minimum taxes each have their own name. |
+| | `jurisdiction` | Country that charges the tax or grants the credit |
+| | `tax_year` | Year to which the tax relates, which may differ from the year in which it is recorded |
+| | `status` | `uncertain` for a tax position that the authority may not accept; `late` for tax not expected to be paid within three years after the end of the year; otherwise `normal` |
+| `tax_charge` | `charged_on`, `income_of` | The income that was taxed, and the company that earned or distributed it. `distribution` includes deemed distributions. Tax of a blended regime, charged on one total, has `several` in `income_of`. A charge on the Entity's own income that also covers income of others stays `own income`. |
+| | `amount` | Expense positive, income negative |
+| `tax_payment` | `amount` | Payment positive, refund negative |
+| `tax_credit` | `amount` | Benefit recorded in the year, positive |
 
 Whether a tax is recorded as income tax, as an operating expense or in equity follows from its account.
 
@@ -170,7 +171,8 @@ How the return treats single items is reported with them: in [Dividends and Shar
 
 | Check | If it fails |
 | --- | --- |
-| All seven questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Charges in the income tax accounts add up to the current tax expense in the trial balance | Ask for the missing tax |
 | The charge for the year agrees with `tax_due` of the return | Ask for the reconciliation |
 | A filed or assessed return that differs from the estimate has a charge for that `tax_year` | Ask when the difference will be recorded |

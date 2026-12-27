@@ -2,21 +2,20 @@
 
 The data that subsidiaries report about their transactions with other group Entities: what was recorded, agreed and taxed, as part of the [Subsidiary Data Collection Model](Model.md). Dividends and sales of shares are in [Dividends and Shares](<Dividends and Shares.md>).
 
-**Starts from:** the accounts for income, expenses, receivables, payables and loans with group Entities, and, for price adjustments, every profit or loss account.
-
 # Questions
 
-Every Entity answers the first four for the Fiscal Year, and the fifth for **each** profit or loss account. An unanswered question is not a no.
+Every Entity answers all four each year, whether or not anything is recorded. Only a yes opens the tables next to it.
 
-1. Did you **trade** with a group Entity: goods, services, staff, licences, leases, guarantees or other charges?
-2. Did you **transfer an asset** to a group Entity, or acquire one from it, other than inventory?
-3. Did you **lend** to a group Entity, or borrow from one?
-4. Did you give or receive services, licences, guarantees or leases without a charge, or have another agreement with a group Entity for which **nothing is recorded** in your accounts?
-5. Was the amount in this account changed by a **transfer pricing adjustment**, or was it changed for tax only?
-   - in the accounts, such as a year-end adjustment to reach a target margin;
-   - for tax only, in your return, in an audit or in an agreement with a tax authority.
+| | Does it exist? | If yes |
+| --- | --- | --- |
+| 1 | Do you **supply** a group Entity, or does one supply you: goods, services, staff, licences, leases, guarantees or anything else, with or without a charge? | `trade_terms`, `intragroup_trade` |
+| 2 | Did you **transfer an asset** to a group Entity, or acquire one from it, other than inventory? | `transfer_contract`, `asset_transfer`; for the buyer `asset_taxation` |
+| 3 | Is there a **loan** between you and a group Entity, with or without interest? | `loan_contract`, `intragroup_loan`, `loan_taxation` |
+| 4 | Was a price between you and a group Entity **adjusted** afterwards: in your accounts, such as to reach a target margin, or for tax only, in a return, an audit or an agreement with a tax authority? | `price_adjusted` for **each** profit or loss account in the [Trial Balance](<Trial Balance.md>), `price_adjustment`, `tax_price_adjustment` |
 
 Both parties report each transaction, and the group compares the two sides. Entities in the same jurisdiction are included. Both also submit each contract, and it is stored once, when both agree.
+
+**Accounts that test the answers:** income, expenses, receivables, payables and loans with group Entities; for price adjustments, every profit or loss account.
 
 # Tables
 
@@ -170,8 +169,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `loan_taxation` | `interest_taxed` | For the lender, the part included in taxable income that no exclusion, exemption, deduction, credit or other benefit linked to it offsets; for the borrower, the part deducted |
 | `asset_taxation` | `tax_basis` | Value of the asset for the buyer's income tax |
 
-The answer to question 5 is the column `price_adjusted` of the [Trial Balance](<Trial Balance.md>).
-
 # What the Group Decides
 
 | Data | Decision |
@@ -191,7 +188,8 @@ Subsidiaries do not judge whether they are low-taxed or whether a price is at ar
 
 | Check | If it fails |
 | --- | --- |
-| The first four questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Every yes in `price_adjusted` has a row in `price_adjustment` or `tax_price_adjustment` | Ask for the adjustment |
 | `price_adjustment` agrees with the transfer pricing calculation | Ask for the calculation |
 | The other party reports the same adjustment with the opposite sign | Not an error by itself: ask whether only one side was adjusted |

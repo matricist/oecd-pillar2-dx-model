@@ -2,59 +2,35 @@
 
 The data that subsidiaries report about dividends, about gains and losses on shares and other equity interests, and about the holdings behind them, as part of the [Subsidiary Data Collection Model](Model.md). What to report in which case is in the [Guide](<Dividends and Shares Guide.md>).
 
-**Starts from:** dividend income; for the payer, the dividends declared in its equity; and the accounts for changes in fair value, share of profit under the equity method, impairment, and gains and losses on sale, in profit or loss and in other comprehensive income.
-
-**Holdings** are reported for the companies that appear there, and by every group Entity that holds shares in such a company, since the rights of the whole group are added up. The owners of the Entity itself are reported in the same table, once with the [Company File](<File Set.md>).
+**Holdings** are those of the Entity in any company. The owners of the Entity itself are reported in the same table, once with the [Company File](<File Set.md>).
 
 # Questions
 
-Every Entity answers all seven for the Fiscal Year. An unanswered question is not a no.
+Every Entity answers all five each year, whether or not anything is recorded. Only a yes opens the tables next to it.
 
-1. Did you **receive** or accrue a dividend, from any company?
-2. Did you **distribute** a dividend to a group Entity?
-3. Did you record a change in **fair value** on shares, in profit or loss or in other comprehensive income?
-4. Did you record a share of profit or loss under the **equity method**?
-5. Did you record an **impairment** of shares, or reverse one?
-6. Did you **sell** or otherwise give up shares?
-7. Do you have a holding for which **nothing is recorded** in your accounts this year, such as one without income, an option, or an agreement on voting rights?
+| | Does it exist? | If yes |
+| --- | --- | --- |
+| 1 | Do you hold **shares** or other equity interests in any company, or options or voting agreements on them? | `share_rights`; `share_movement` where the group asks for it |
+| 2 | Did any company **distribute a dividend to you**? | `dividend`, `dividend_taxation` |
+| 3 | Did you **distribute a dividend** to a group Entity? | `dividend` |
+| 4 | Did you **sell** or otherwise give up shares? | `share_result` |
+| 5 | Did the **value** of shares that you hold change in your accounts: by fair value, under the equity method, or by impairment? | `share_result` |
 
 A dividend within the group is reported by both sides, and the group compares the two.
+
+**Accounts that test the answers:** investments in shares; dividend income; dividends declared in equity; changes in fair value, share of profit under the equity method, impairment, and gains and losses on sale, in profit or loss and in other comprehensive income.
 
 # Tables
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `dividend` | Dividend, from each side | Accounts; resolution, tax receipt |
-| `share_result` | Account, company and kind of result | Accounts; valuation, sale contract |
 | `share_rights` | Holding, and each change of it | Share register, shareholder agreement |
 | `share_movement` | Purchase or sale | Purchase or sale contract |
+| `dividend` | Dividend, from each side | Accounts; resolution, tax receipt |
 | `dividend_taxation` | Dividend received | Tax return |
+| `share_result` | Account, company and kind of result | Accounts; valuation, sale contract |
 
 ```sql
-CREATE TABLE dividend (
-  entity       TEXT NOT NULL,
-  account      TEXT NOT NULL,
-  payer        TEXT NOT NULL,
-  receiver     TEXT NOT NULL,
-  dist_date    DATE NOT NULL,
-  gross        NUMERIC NOT NULL CHECK (gross > 0),
-  withheld     NUMERIC NOT NULL CHECK (withheld >= 0),
-  PRIMARY KEY (entity, payer, receiver, dist_date),
-  FOREIGN KEY (entity, account) REFERENCES trial_balance,
-  CHECK (entity IN (payer, receiver))
-);
-
-CREATE TABLE share_result (
-  entity       TEXT NOT NULL,
-  account      TEXT NOT NULL,
-  issuer       TEXT NOT NULL,
-  kind         TEXT NOT NULL CHECK (kind IN ('equity method', 'fair value', 'impairment', 'disposal')),
-  result_date  DATE NOT NULL,
-  amount       NUMERIC NOT NULL,
-  PRIMARY KEY (entity, account, issuer, kind, result_date),
-  FOREIGN KEY (entity, account) REFERENCES trial_balance
-);
-
 CREATE TABLE share_rights (
   holder     TEXT NOT NULL,
   issuer     TEXT NOT NULL,
@@ -73,6 +49,19 @@ CREATE TABLE share_movement (
   PRIMARY KEY (holder, issuer, share_class, move_date)
 );
 
+CREATE TABLE dividend (
+  entity       TEXT NOT NULL,
+  account      TEXT NOT NULL,
+  payer        TEXT NOT NULL,
+  receiver     TEXT NOT NULL,
+  dist_date    DATE NOT NULL,
+  gross        NUMERIC NOT NULL CHECK (gross > 0),
+  withheld     NUMERIC NOT NULL CHECK (withheld >= 0),
+  PRIMARY KEY (entity, payer, receiver, dist_date),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
+  CHECK (entity IN (payer, receiver))
+);
+
 CREATE TABLE dividend_taxation (
   entity      TEXT NOT NULL,
   payer       TEXT NOT NULL,
@@ -85,6 +74,17 @@ CREATE TABLE dividend_taxation (
   FOREIGN KEY (entity, payer, receiver, dist_date) REFERENCES dividend,
   CHECK (entity = receiver)
 );
+
+CREATE TABLE share_result (
+  entity       TEXT NOT NULL,
+  account      TEXT NOT NULL,
+  issuer       TEXT NOT NULL,
+  kind         TEXT NOT NULL CHECK (kind IN ('equity method', 'fair value', 'impairment', 'disposal')),
+  result_date  DATE NOT NULL,
+  amount       NUMERIC NOT NULL,
+  PRIMARY KEY (entity, account, issuer, kind, result_date),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
+);
 ```
 
 # Data Dictionary
@@ -93,20 +93,20 @@ Columns not listed here are [common columns](Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
-| `dividend` | `entity` | The company that reports the row: the receiver or the payer |
-| | `dist_date` | Date of the distribution, the same for both |
-| | `gross` | Amount before tax withheld |
-| | `withheld` | Tax withheld at source, 0 if none |
-| `share_result` | `kind` | Share of profit under the equity method, change in fair value, impairment or its reversal, or gain or loss on a sale |
-| | `result_date` | Day of the sale; otherwise the last day of the year |
-| | `amount` | Gain positive, loss negative |
 | `share_rights` | `from_date` | First day on which the share applies: one row for the start, and one for each later change |
 | | `rights` | `all` if the holding carries the same share of profits, capital, reserves and votes, which is the usual case; otherwise one row for each |
 | | `share` | Share of all such rights in the issuer, 0.25 for 25% |
 | `share_movement` | `shares` | Purchase positive, sale negative |
+| `dividend` | `entity` | The company that reports the row: the receiver or the payer |
+| | `dist_date` | Date of the distribution, the same for both |
+| | `gross` | Amount before tax withheld |
+| | `withheld` | Tax withheld at source, 0 if none |
 | `dividend_taxation` | `taxable` | Amount included in the receiver's taxable income because of the dividend, with any gross-up and after any deduction or exemption tied to it; 0 if exempt |
 | | `creditable` | Foreign tax on the dividend or on the profits behind it that the law allows as a credit |
 | | `basket` | Name of the category of income within which credits may be used for one another, `none` if the law does not allow that |
+| `share_result` | `kind` | Share of profit under the equity method, change in fair value, impairment or its reversal, or gain or loss on a sale |
+| | `result_date` | Day of the sale; otherwise the last day of the year |
+| | `amount` | Gain positive, loss negative |
 
 Whether a gain or loss is in profit or loss or in other comprehensive income follows from its account.
 
@@ -118,7 +118,8 @@ What the group decides from these data is in the [Guide](<Dividends and Shares G
 
 | Check | If it fails |
 | --- | --- |
-| All seven questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Dividends received add up to the dividend income accounts of the trial balance | Ask for the missing dividend |
 | Every company that paid a dividend is in `share_rights` for that date | Ask for the holding |
 | Each dividend between group Entities has a row from both sides | Ask the side that did not report it |

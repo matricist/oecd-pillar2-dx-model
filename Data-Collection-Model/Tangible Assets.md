@@ -2,15 +2,16 @@
 
 The data that subsidiaries report about tangible assets, what they are used for and where they are, as part of the [Subsidiary Data Collection Model](Model.md).
 
-**Starts from:** the balance sheet accounts for property, plant and equipment, right-of-use assets, natural resources, government licences to use land or resources, investment property, and assets held for sale.
-
 # Questions
 
-Every Entity answers all three for the Fiscal Year. An unanswered question is not a no.
+Every Entity answers both each year, whether or not anything is recorded. Only a yes opens the tables next to it.
 
-1. Did you hold any **tangible asset**, owned or leased?
-2. Do you carry any of them at a **revalued** amount?
-3. Did you use tangible assets for which **nothing is recorded** in your balance sheet, such as assets used free of charge or leased for a short time?
+| | Does it exist? | If yes |
+| --- | --- | --- |
+| 1 | Do you own, lease or use any **tangible assets**, natural resources, or government licences to use land or resources? Assets used free of charge or leased for a short time count. | `asset_use`, `tangible_asset` |
+| 2 | Are any of them carried at a **revalued** amount? | `revaluation` |
+
+**Accounts that test the answers:** property, plant and equipment, right-of-use assets, natural resources, government licences to use land or resources, investment property, assets held for sale; the revaluation reserve; lease expense.
 
 # Tables
 
@@ -87,7 +88,8 @@ Columns not listed here are [common columns](Model.md#common-columns).
 
 | Check | If it fails |
 | --- | --- |
-| All three questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | `carrying_close` of all groups adds up to the accounts of the trial balance | Ask for the missing assets |
 | `carrying_close` of each group agrees with the fixed asset register, and with the lease schedule for right-of-use assets | Ask for the reconciliation |
 | The change of `revalued_close` agrees with `revaluation`, and `revaluation` with the valuation report and the accounts | Ask for the entries |

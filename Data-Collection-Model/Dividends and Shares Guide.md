@@ -8,7 +8,7 @@ How to fill in [Dividends and Shares](<Dividends and Shares.md>), and what the g
 
 **Which dividends that I distribute do I report?** Those to group Entities. Dividends to outside owners are not needed here.
 
-**Which holdings do I report?** Those in companies that paid you a dividend or on which you recorded a gain or loss, and those in other companies that the group asks about. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
+**Which holdings do I report?** All of them, also those without income or without a value in your accounts. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
 
 **Which purchases and sales do I report?** Every change of your share is a new row in `share_rights`. Single purchases and sales, also of earlier years, are needed in `share_movement` only for companies on the list that the group sends: those in which the whole group holds less than 10%.
 
@@ -66,4 +66,4 @@ The tax goes to the company that paid the dividend, not to the one that first ea
 
 **Joint Ventures.** Article 4.3.2(e) speaks only of Constituent Entities. This model also allocates the tax to a Joint Venture or a JV Subsidiary, since Chapters 3 to 7 apply to them as if they were Constituent Entities (Article 6.4.1(a)) and the Commentary counts them among the Entities that tax may be allocated to (para. 52.28). An associate that is not a Joint Venture under Article 10.1 is another company.
 
-**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in [Current Tax](<Current Tax.md>), as a charge on a `distribution` without a dividend.
+**Deemed distributions.** The question is whether a dividend was distributed, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in [Current Tax](<Current Tax.md>), as a charge on a `distribution` without a dividend.

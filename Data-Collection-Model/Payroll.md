@@ -2,19 +2,20 @@
 
 The data that subsidiaries report about their staff: what they cost, how many they are and where they work, as part of the [Subsidiary Data Collection Model](Model.md).
 
-**Starts from:** every account that contains staff costs: wages, bonuses, benefits, pensions, stock-based compensation, employer social security contributions and payroll taxes, whether in cost of sales, administrative expenses or research; staff costs recorded in assets; and fees of independent contractors.
-
 Every cost belongs to one group of staff. A permanent establishment is an Entity of its own: its staff are reported there, and not by the head office.
 
 # Questions
 
-Every Entity answers all five for the Fiscal Year. An unanswered question is not a no.
+Every Entity answers all four each year, whether or not anything is recorded. Only a yes opens the tables next to it.
 
-1. Did you have **employees**, full-time or part-time?
-2. Did **independent contractors** work in your ordinary operations under the direction and control of the group? Only natural persons count, including those employed by a staffing company. Employees of a company that supplies you with goods or services do not.
-3. Did you record staff costs in **assets**, such as inventory, construction in progress or development costs?
-4. Did you **recharge** staff costs to a group Entity, or were you charged for its staff?
-5. Did people work for you for whom **nothing is recorded** in your accounts, because another company bears their cost without a charge?
+| | Does it exist? | If yes |
+| --- | --- | --- |
+| 1 | Do you have **employees**, full-time or part-time? | `staff_group`, `payroll_cost` |
+| 2 | Do **independent contractors** work in your ordinary operations under the direction and control of the group? Only natural persons count, including those employed by a staffing company. Employees of a company that supplies you with goods or services do not. | `staff_group`, `payroll_cost` |
+| 3 | Do people work for you whose cost **another company** bears, or do your staff work for another group Entity? | `staff_group`; for the charge, [Intragroup Transactions](<Intragroup Transactions.md>) with kind `staff` |
+| 4 | Do your staff **build or develop assets**, so that their cost is recorded in inventory, construction in progress or development costs? | `payroll_cost`, also for those accounts |
+
+**Accounts that test the answers:** every account that contains staff costs: wages, bonuses, benefits, pensions, stock-based compensation, employer social security contributions and payroll taxes, whether in cost of sales, administrative expenses or research; staff costs recorded in assets; fees of independent contractors.
 
 # Tables
 
@@ -73,7 +74,8 @@ Staff costs charged between group Entities are reported in [Intragroup Transacti
 
 | Check | If it fails |
 | --- | --- |
-| All five questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question is answered; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | `payroll_cost` adds up to the staff cost accounts of the trial balance | Ask for the missing account |
 | `payroll_cost` agrees with the payroll records of the year | Ask for the reconciliation, such as bonuses accrued but not paid |
 | Employees have a cost for wages and for social security contributions or payroll taxes | Ask whether the country has none, or in which account they are |

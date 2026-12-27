@@ -28,14 +28,22 @@ Where the key is the same on both sides, the tables enforce the link: a row in t
 
 # From the Facts to the Accounts
 
-A fact with no amount in the accounts is either an error or something that the accounts cannot show. Each subject with facts beyond the accounts therefore asks whether there is anything for which **nothing is recorded**; in [Deferred Tax](<Deferred Tax.md>) the first two questions do so.
-
-The answer is a row of `answer`, like every other ([File Set](<File Set.md#meta-and-answers>)). A yes needs a `note`: what it is, and why nothing is recorded.
+The questions ask whether something exists, not whether it is recorded. A fact with no amount in the accounts is therefore either an error or something that the accounts cannot show, such as a service without a charge. The yes then needs a `note` in `answer`: what it is, and why nothing is recorded ([File Set](<File Set.md#meta-and-answers>)).
 
 | Check | If it fails |
 | --- | --- |
-| Every fact without an amount in the accounts is covered by a yes | Ask whether the amount is missing or was never recorded |
+| Every fact without an amount in the accounts has a `note` with its yes | Ask whether the amount is missing or was never recorded |
+
+# From a No to the Accounts
+
+A no leaves no rows that could be checked, so the accounts are. Each document names the accounts that test its answers.
+
+| Check | If it fails |
+| --- | --- |
+| After a no, these accounts have no balance and no movement that belongs to the subject | Ask what the balance is, and correct the answer |
+| A no agrees with the answers of other Entities: a dividend, loan or supply that one side reports exists for the other too | Ask both |
+| A no that was a yes last year is explained | Ask what ended |
 
 # Order
 
-The [Company File](<File Set.md>) is loaded first, then the meta sheet of the Annual Package. The facts and the trial balance follow, then the other sheets checked against the accounts, and last the tax treatment of recorded items.
+The [Company File](<File Set.md>) is loaded first, then the meta sheet and the answers of the Annual Package. The facts and the trial balance follow, then the other sheets checked against the accounts, and last the tax treatment of recorded items.
