@@ -15,6 +15,7 @@ Each subject starts from accounts of the trial balance. Its rows add up to those
 
 | From the financial statements | Starts from | Outside the financial statements |
 | --- | --- | --- |
+| [Trial Balance](<Financial Statements/Trial Balance.md>) | Every account, with its conversion to the group's standard | [Entities](<Outside Financial Statements/Entities.md>) |
 | [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Every balance sheet account | [Acquisitions](<Outside Financial Statements/Acquisitions.md>) |
 | [Dividend Income](<Financial Statements/Dividend Income.md>) | Dividend income | [Shareholdings](<Outside Financial Statements/Shareholdings.md>), [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 | [Gains and Losses on Shares](<Financial Statements/Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
@@ -76,36 +77,21 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 
 | Item | Detail | Where the subsidiary finds it |
 | --- | --- | --- |
-| Trial balance | Every account with its code, name, opening balance, movement and closing balance, before closing entries and intra-group eliminations | General ledger |
-| Account mapping | The group account of each local account | Mapping of the reporting package, or made once with the group |
-| Conversion entries | Each difference from the standard of the Consolidated Financial Statements, as in [Conversion](#conversion) | Conversion working papers, of the Entity or of the group |
+| [Trial balance](<Financial Statements/Trial Balance.md>) | Every account as recorded, before closing entries and intra-group eliminations, with its group account | General ledger, mapping of the reporting package |
+| Conversion | In the same trial balance, one column for each difference from the standard of the Consolidated Financial Statements | Conversion working papers, of the Entity or of the group |
 | Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Acquisition file |
 | Transfer pricing | For every profit or loss account, whether a price adjustment changed it, in the accounts or for tax only, as in [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) | Year-end adjustments, tax return |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
 ## Conversion
 
-Trial balance and conversion entries together give separate financial statements under the group's standard. An Entity whose reporting package already uses that standard has no conversion entries to report.
-
-Income is determined for each Entity under the standard of the Consolidated Financial Statements (Article 3.1.2). An item recorded only in the consolidated accounts must be traced to its Entity (Commentary on Article 3.1.2, para. 3; Commentary on Article 4.4.1, para. 71.1). Where the group converts a total, the conversion entries are therefore collected from the group's accounting team, broken down:
-
-| Column | Content |
-| --- | --- |
-| Topic | The difference between the standards, such as leases, development costs or pensions |
-| Entity | The Entity whose transaction or balance the entry concerns |
-| Accounts and amount | As in the consolidated accounts |
-| Deferred tax | On the entry, at the rate of the Entity |
-| Kind | Permanent or timing difference |
-
-The entries of all Entities add up to the entry on the total. A remainder that belongs to no Entity is listed with its reason.
-
-Where it is not reasonably practicable to determine an Entity's income under that standard, Article 3.1.3 allows the standard of its own accounts if it is an accepted one, the accounts are reliable, and permanent differences above EUR 1 million are conformed. The Entity's file then holds the reason and the list of permanent differences.
+The trial balance carries the conversion line by line, so its last column gives separate financial statements under the group's standard. The form, the topics and the rules on amounts that the group converts as a total are in [Trial Balance](<Financial Statements/Trial Balance.md>).
 
 ## Schedules
 
 | Schedule | One row per | Columns | Used in |
 | --- | --- | --- | --- |
-| Entity | Entity and owner | Name, tax identification numbers, jurisdiction, legal form, direct interest, date and content of changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
+| [Entities](<Outside Financial Statements/Entities.md>) | Company, residence, owner, change | Form, activity, currencies, tax numbers, rights of each owner, changes in the year; questions that decide what else is asked | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
 | Subjects | As in the documents under [Subjects](#subjects) | From the financial statements and outside them | [Items](../GIR-Model/Input/Model.md#items), [Amounts](../GIR-Model/Input/Model.md#amounts), `tax-transfer`, `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value gains on assets other than shares, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
 | Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
@@ -118,8 +104,8 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 
 | Check | Shows |
 | --- | --- |
-| Trial balance and conversion entries each balance | Accounts are complete |
-| Conversion entries of all Entities add up to those in the consolidated accounts | Conversion is fully traced |
+| The trial balance and each conversion column add up to 0 | Accounts are complete |
+| Conversion columns of all Entities add up to those in the consolidated accounts | Conversion is fully traced |
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
 | Schedules add up to their accounts | Schedules are complete |

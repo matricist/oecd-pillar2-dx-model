@@ -22,7 +22,8 @@ CREATE TABLE balance_account (
   fiscal_year       INTEGER NOT NULL,
   account           TEXT    NOT NULL,
   pushed_down       BOOLEAN NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account)
+  PRIMARY KEY (entity, fiscal_year, account),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
 );
 
 CREATE TABLE push_down (

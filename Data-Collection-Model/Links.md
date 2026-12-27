@@ -6,6 +6,7 @@ How the data [from the financial statements](Model.md#subjects) and the facts ou
 
 | In the accounts | Shared key | Outside the accounts | An amount without a fact |
 | --- | --- | --- | --- |
+| `trial_balance` | `entity`, `fiscal_year` | `entity` | Ask who the company is |
 | `push_down` | `entity`, `acquisition` | `acquisition` | Ask for the purchase contract |
 | `dividend_received` | `payer`, `share_class`, `receiver`, on `dist_date` | `share_rights` | Ask for the holding |
 | `share_result` | `holder`, `issuer`, `share_class`, on `result_date` | `share_rights`; `share_movement` for a sale | Ask for the holding or the sale |
@@ -17,6 +18,8 @@ How the data [from the financial statements](Model.md#subjects) and the facts ou
 | `tax_credit` | `entity`, `fiscal_year`, `credit`, `jurisdiction` | `credit_terms` | Ask for the law |
 | `tax_charge` | `entity`, `tax`, `jurisdiction`, `tax_year` | `tax_return` | Ask for the return, unless the tax has none, such as tax withheld |
 | `deferred_tax` with cause `tax loss` | `entity`, `fiscal_year`, `jurisdiction` | `tax_loss` | Ask for the return |
+
+Inside the accounts, `balance_account` and `profit_account` refer to a line of `trial_balance`. The accounts named in all other files are checked against it on receipt.
 
 The tax treatment of a recorded item refers back to it: `dividend_taxation` to `dividend_received`, `loan_taxation` to `intragroup_loan`, `asset_taxation` to `asset_bought`, and `tax_price_adjustment` to `profit_account`.
 
@@ -32,7 +35,7 @@ Is there anything in this subject for which **nothing is recorded** in your acco
 CREATE TABLE unrecorded_answer (
   entity          TEXT    NOT NULL,
   fiscal_year     INTEGER NOT NULL,
-  subject         TEXT    NOT NULL CHECK (subject IN ('shareholdings', 'acquisitions', 'asset use', 'staff',
+  subject         TEXT    NOT NULL CHECK (subject IN ('entities', 'shareholdings', 'acquisitions', 'asset use', 'staff',
                     'intragroup contracts', 'tax returns')),
   unrecorded      BOOLEAN NOT NULL,
   explanation     TEXT    NOT NULL,
@@ -43,14 +46,14 @@ CREATE TABLE unrecorded_answer (
 
 | Column | Meaning |
 | --- | --- |
-| `subject` | The file; each Entity has one row for every one of the six |
+| `subject` | The file; each Entity has one row for every one of the seven |
 | `explanation` | What it is and why nothing is recorded, `none` if there is nothing |
 
 | Check | If it fails |
 | --- | --- |
-| All six subjects are answered | Ask again |
+| All seven subjects are answered | Ask again |
 | Every fact without an amount in the accounts is covered by a yes | Ask whether the amount is missing or was never recorded |
 
 # Order
 
-Facts are loaded first: acquisitions, asset use, staff, contracts and credit terms. The accounts follow, then the tax treatment of recorded items.
+Entities are loaded first, then the other facts: acquisitions, shareholdings, asset use, staff, contracts and credit terms. The trial balance follows, then the other files from the accounts, and last the tax treatment of recorded items.

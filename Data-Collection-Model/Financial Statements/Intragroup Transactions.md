@@ -97,7 +97,8 @@ CREATE TABLE profit_account (
   account         TEXT    NOT NULL,
   in_accounts     BOOLEAN NOT NULL,
   for_tax         BOOLEAN NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account)
+  PRIMARY KEY (entity, fiscal_year, account),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
 );
 
 CREATE TABLE price_adjustment (
