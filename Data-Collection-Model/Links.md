@@ -36,7 +36,7 @@ The questions ask whether something exists, not whether it is recorded. A fact w
 
 # From a No to the Accounts
 
-A no leaves no rows that could be checked, so the accounts are. Each document names the accounts that test its answers.
+A no leaves no rows that could be checked, so the accounts are. The [Router](Router.md) names for each subject the accounts that test its answers.
 
 | Check | If it fails |
 | --- | --- |

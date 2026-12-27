@@ -4,18 +4,7 @@ Who each company is, as part of the [Subsidiary Data Collection Model](Model.md)
 
 This is reported **once**, in the [Company File](<File Set.md>), before anything else. Afterwards only changes are reported, when the yearly question on changes is answered with yes.
 
-# Questions
-
-The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level, whether or not anything is recorded.
-
-| | Question | Where it exists |
-| --- | --- | --- |
-| 1 | Is any of your income **taxed elsewhere**, or in someone else's hands? | |
-| 1.1 | Are you taxed on business carried on in **another country**, or do you have a branch there, with or without accounts of its own? | A row in `entity` for each branch |
-| 1.2 | Is any of your income taxed in the hands of your **owners** instead of yours? | Which owners, in a `note` |
-| 2 | Is your activity one that has **rules of its own**? | |
-| 2.1 | Do you operate ships in **international traffic**, or lease them out for it? | The shipping schedule in the [Model](Model.md#schedules) |
-| 2.2 | Do you hold investments for **insurance policyholders**, or assets for **investors outside the group**? | `activity`, and for whom in a `note` |
+The questions on this subject are in the [Router](Router.md#entities).
 
 # Tables
 
@@ -82,9 +71,9 @@ The owners of an Entity are in `share_rights` of [Shareholdings](Shareholdings.m
 | --- | --- |
 | `entity_residence`, `created_in` | Location of the Entity, also where it has two residences or none (Article 10.3) |
 | `consolidated` | Whether it is a Constituent Entity. One left out only for its size, for materiality or because it is held for sale still belongs to the group (Article 1.2.2). |
-| `activity`, question 2.2 | Whether it is an Excluded Entity (Article 1.5) or an Investment Entity |
+| `activity`, Router question 2.2 | Whether it is an Excluded Entity (Article 1.5) or an Investment Entity |
 | Owners | Which Parent Entity is taxed for it, and whether it is a Joint Venture or a Minority-Owned Constituent Entity |
-| Question 1.2, `main_entity` | How income and tax are divided between the Entity, its owners and its permanent establishments |
+| Router question 1.2, `main_entity` | How income and tax are divided between the Entity, its owners and its permanent establishments |
 | `accounts_currency`, `tax_currency` | If they differ, exchange gains and losses are adjusted (Article 3.2.1(f)) |
 | `entity_change` | Income and tax of the year in which an Entity joins or leaves (Article 6.2). An Entity that moves stays for that year where it was at its start (Article 10.3). |
 
@@ -93,8 +82,7 @@ The owners of an Entity are in `share_rights` of [Shareholdings](Shareholdings.m
 | Check | If it fails |
 | --- | --- |
 | Every company in the consolidation, and every group company in any other file, has a row in `entity` | Ask for the company |
-| Both questions of the first level are answered, and every part of what exists | Ask again |
 | On every day, the rights of all owners add up to 1 | Ask for the missing owner |
-| A yes to question 1.1 has a permanent establishment with that `main_entity` | Ask for the facts |
+| A yes to Router question 1.1 has a permanent establishment with that `main_entity` | Ask for the facts |
 | A yes to the yearly question on changes has a row in `entity_change` | Ask what changed and when |
 | The accounts of the year agree with the Company File, such as the owners and the currency | Ask whether a change was not reported |
