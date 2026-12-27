@@ -46,4 +46,4 @@ A no leaves no rows that could be checked, so the accounts are. Each document na
 
 # Order
 
-The [Company File](<File Set.md>) is loaded first, then the meta sheet and the answers of the Annual Package. The facts and the trial balance follow, then the other sheets checked against the accounts, and last the tax treatment of recorded items.
+The [Company File](<File Set.md>) and the Shareholding File are loaded first, then the meta sheet and the answers of the Annual Package. The facts and the trial balance follow, then the other sheets checked against the accounts, and last the tax treatment of recorded items.

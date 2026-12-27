@@ -33,7 +33,7 @@ The trial balance asks nothing. It only tests the answers: dividend income after
 | [Current Tax](<Current Tax.md>) | Are you subject to a tax on income? | Income of others, credits, tax that is not final | Current tax expense, tax payable |
 | [Deferred Tax](<Deferred Tax.md>) | Will tax of later years differ because of the past? | Losses, differing values, other income, uncertainty | Deferred tax expense, assets and liabilities |
 
-The [Trial Balance](<Trial Balance.md>) itself is submitted by every Entity.
+The [Trial Balance](<Trial Balance.md>) itself is submitted by every Entity. [Shareholdings](Shareholdings.md) are collected apart, in a file of their own.
 
 Each document states for every table what it is **checked against**, first the accounts, where it has amounts from them, then the evidence behind it:
 
@@ -44,7 +44,7 @@ Each document states for every table what it is **checked against**, first the a
 
 [Links](Links.md) shows how the two meet.
 
-The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) are reported once, everything else each year.
+The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) and [Shareholdings](Shareholdings.md) are reported once and then only when they change, everything else each year.
 
 Each document has the questions, the tables, the meaning of each column and the checks. The tables stay general: they name no country and no single regime. Cases, examples and what the group decides from them are in guides, so far for [dividends and shares](<Dividends and Shares Guide.md>) and [current tax](<Current Tax Guide.md>).
 

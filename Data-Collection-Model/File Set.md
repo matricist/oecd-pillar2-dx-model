@@ -15,6 +15,7 @@ Subsidiaries already submit a reporting package for the Consolidated Financial S
 | File | When | Filled in by | Content |
 | --- | --- | --- | --- |
 | **Company File** | Once, before anything else; afterwards only changes | Finance or legal team | Who the company is and how it was acquired |
+| **Shareholding File** | Once, when the group asks for it; afterwards only changes | Finance or legal team | Holdings in companies outside the group |
 | **Annual Package** | Each year at closing | Finance team, with payroll and tax | Trial balance and all subjects |
 | **Tax Return File** | When a return is filed, and at each later assessment | Tax team | The tax sheets of the Annual Package, as filed or assessed |
 
@@ -32,9 +33,18 @@ A sheet holds one table, unless stated otherwise. The columns are those of the t
 | --- | --- | --- |
 | Company | `entity` | [Entities](Entities.md) |
 | Residence | `entity_residence` | [Entities](Entities.md) |
-| Owners | `share_rights`, with the Entity as issuer | [Dividends and Shares](<Dividends and Shares.md>) |
+| Owners | `share_rights`, with the Entity as issuer | [Shareholdings](Shareholdings.md) |
 | Changes | `entity_change` | [Entities](Entities.md) |
 | Acquisitions | `acquisition` | [Acquisitions](Acquisitions.md) |
+
+## Shareholding File
+
+The group makes the 10% test from it, for all its Entities together.
+
+| Sheet | Table | Document |
+| --- | --- | --- |
+| Share rights | `share_rights`, with the Entity as holder | [Shareholdings](Shareholdings.md) |
+| Share movements | `share_movement` | [Shareholdings](Shareholdings.md) |
 
 ## Annual Package
 
@@ -44,8 +54,6 @@ Sheets marked **E** are also used for the Estimate.
 | --- | --- | --- |
 | Meta and answers **E** | `meta`, `answer` | [Below](#meta-and-answers) |
 | Push-down | `push_down` | [Acquisitions](Acquisitions.md) |
-| Share rights | `share_rights` | [Dividends and Shares](<Dividends and Shares.md>) |
-| Share movements | `share_movement` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Dividends **E** | `dividend` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Share gains and losses | `share_result` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Asset use **E** | `asset_use` | [Tangible Assets](<Tangible Assets.md>) |

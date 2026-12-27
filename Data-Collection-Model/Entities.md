@@ -74,7 +74,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `entity_change` | `changed` | The column that changed, or `group` when the Entity joins or leaves the group |
 | | `before`, `after` | Old and new value |
 
-The owners of an Entity are in `share_rights` of [Dividends and Shares](<Dividends and Shares.md>), as the holders of its shares.
+The owners of an Entity are in `share_rights` of [Shareholdings](Shareholdings.md), as the holders of its shares.
 
 # What the Group Decides
 
