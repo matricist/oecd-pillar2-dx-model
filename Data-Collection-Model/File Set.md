@@ -15,12 +15,12 @@ Subsidiaries already submit a reporting package for the Consolidated Financial S
 | File | When | Filled in by | Content |
 | --- | --- | --- | --- |
 | **Company File** | Once, before anything else; afterwards only changes | Finance or legal team | Who the company is and how it was acquired |
-| **Annual Package** | Each year at closing | Finance team, with payroll and tax | Financial statements, the subjects behind them, and the facts outside them |
+| **Annual Package** | Each year at closing | Finance team, with payroll and tax | Trial balance and all subjects |
 | **Tax Return File** | When a return is filed, and at each later assessment | Tax team | The tax sheets of the Annual Package, as filed or assessed |
 
 The [Estimate](Model.md#estimate) needs no file of its own. It uses the first sheets of the Annual Package, marked in the table below, which are ready before the rest.
 
-The accounts and the facts outside them are in one package, since their rows refer to each other: a cost can only name a group of staff that the same package contains.
+The accounts and the facts behind them are in one package, since their rows refer to each other: a cost can only name a group of staff that the same package contains.
 
 # Sheets
 
@@ -32,9 +32,9 @@ A sheet holds one table, unless stated otherwise. The columns are those of the t
 | --- | --- | --- |
 | Company | `entity` | [Entities](Entities.md) |
 | Residence | `entity_residence` | [Entities](Entities.md) |
-| Owners | `share_rights`, with the Entity as issuer | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
+| Owners | `share_rights`, with the Entity as issuer | [Dividends and Shares](<Dividends and Shares.md>) |
 | Changes | `entity_change` | [Entities](Entities.md) |
-| Acquisitions | `acquisition` | [Acquisitions](<Outside Financial Statements/Acquisitions.md>) |
+| Acquisitions | `acquisition` | [Acquisitions](Acquisitions.md) |
 
 ## Annual Package
 
@@ -43,51 +43,49 @@ Sheets marked **E** are also used for the Estimate.
 | Sheet | Table | Document |
 | --- | --- | --- |
 | Meta and answers **E** | `meta`, `answer` | [Below](#meta-and-answers) |
-| **From the financial statements** | | |
-| Trial balance **E** | `trial_balance` | [Trial Balance](<Financial Statements/Trial Balance.md>) |
-| Push-down | `push_down` | [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) |
-| Dividends **E** | `dividend` | [Dividend Income](<Financial Statements/Dividend Income.md>) |
-| Share gains and losses | `share_result` | [Gains and Losses on Shares](<Financial Statements/Gains and Losses on Shares.md>) |
-| Tangible assets **E** | `tangible_asset` | [Tangible Assets](<Financial Statements/Tangible Assets.md>) |
-| Revaluations | `revaluation` | [Tangible Assets](<Financial Statements/Tangible Assets.md>) |
-| Payroll **E** | `payroll_cost` | [Payroll](<Financial Statements/Payroll.md>) |
-| Group trade | `intragroup_trade` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
-| Asset transfers | `asset_transfer` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
-| Group loans | `intragroup_loan` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
-| Price adjustments | `price_adjustment` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
-| Tax charges **E** | `tax_charge` | [Current Tax](<Financial Statements/Current Tax.md>) |
-| Tax payments | `tax_payment` | [Current Tax](<Financial Statements/Current Tax.md>) |
-| Tax credits | `tax_credit` | [Current Tax](<Financial Statements/Current Tax.md>) |
-| Deferred tax **E** | `deferred_tax` | [Deferred Tax](<Financial Statements/Deferred Tax.md>) |
-| Deferred tax movements | `deferred_tax_movement` | [Deferred Tax](<Financial Statements/Deferred Tax.md>) |
-| **Outside the financial statements** | | |
-| Share rights | `share_rights` | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
-| Share movements | `share_movement` | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
-| Asset use **E** | `asset_use` | [Asset Use](<Outside Financial Statements/Asset Use.md>) |
-| Assets leased out | `asset_leased_out` | [Asset Use](<Outside Financial Statements/Asset Use.md>) |
-| Staff **E** | `staff_group` | [Staff](<Outside Financial Statements/Staff.md>) |
-| Trade terms | `trade_terms` | [Intragroup Contracts](<Outside Financial Statements/Intragroup Contracts.md>) |
-| Transfer contracts | `transfer_contract` | [Intragroup Contracts](<Outside Financial Statements/Intragroup Contracts.md>) |
-| Loan contracts | `loan_contract` | [Intragroup Contracts](<Outside Financial Statements/Intragroup Contracts.md>) |
-| Tax sheets | As in the Tax Return File, with the figures used for closing | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
+| Trial balance **E** | `trial_balance` | [Trial Balance](<Trial Balance.md>) |
+| Push-down | `push_down` | [Acquisitions](Acquisitions.md) |
+| Dividends **E** | `dividend` | [Dividends and Shares](<Dividends and Shares.md>) |
+| Share gains and losses | `share_result` | [Dividends and Shares](<Dividends and Shares.md>) |
+| Share rights | `share_rights` | [Dividends and Shares](<Dividends and Shares.md>) |
+| Share movements | `share_movement` | [Dividends and Shares](<Dividends and Shares.md>) |
+| Asset use **E** | `asset_use` | [Tangible Assets](<Tangible Assets.md>) |
+| Assets leased out | `asset_leased_out` | [Tangible Assets](<Tangible Assets.md>) |
+| Tangible assets **E** | `tangible_asset` | [Tangible Assets](<Tangible Assets.md>) |
+| Revaluations | `revaluation` | [Tangible Assets](<Tangible Assets.md>) |
+| Staff **E** | `staff_group` | [Payroll](Payroll.md) |
+| Payroll **E** | `payroll_cost` | [Payroll](Payroll.md) |
+| Trade terms | `trade_terms` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Group trade | `intragroup_trade` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Transfer contracts | `transfer_contract` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Asset transfers | `asset_transfer` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Loan contracts | `loan_contract` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Group loans | `intragroup_loan` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Price adjustments | `price_adjustment` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Tax charges **E** | `tax_charge` | [Current Tax](<Current Tax.md>) |
+| Tax payments | `tax_payment` | [Current Tax](<Current Tax.md>) |
+| Tax credits | `tax_credit` | [Current Tax](<Current Tax.md>) |
+| Deferred tax **E** | `deferred_tax` | [Deferred Tax](<Deferred Tax.md>) |
+| Deferred tax movements | `deferred_tax_movement` | [Deferred Tax](<Deferred Tax.md>) |
+| Tax sheets | As in the Tax Return File, with the figures used for closing | [Below](#tax-return-file) |
 
 ## Tax Return File
 
 | Sheet | Table | Document |
 | --- | --- | --- |
-| Tax return | `tax_return` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
-| Credit terms | `credit_terms` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
-| Tax losses | `tax_loss` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
-| Tax on dividends | `dividend_taxation` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
-| Tax on group loans | `loan_taxation` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
-| Tax value of assets | `asset_taxation` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
-| Price adjustments for tax | `tax_price_adjustment` | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
+| Tax return | `tax_return` | [Current Tax](<Current Tax.md>) |
+| Credit terms | `credit_terms` | [Current Tax](<Current Tax.md>) |
+| Tax losses | `tax_loss` | [Deferred Tax](<Deferred Tax.md>) |
+| Tax on dividends | `dividend_taxation` | [Dividends and Shares](<Dividends and Shares.md>) |
+| Tax on group loans | `loan_taxation` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Tax value of assets | `asset_taxation` | [Intragroup Transactions](<Intragroup Transactions.md>) |
+| Price adjustments for tax | `tax_price_adjustment` | [Intragroup Transactions](<Intragroup Transactions.md>) |
 
 It adds rows to `tax_return` and replaces those of the other sheets.
 
 ## From the Consolidation
 
-Entries on tangible assets that exist only in the consolidation are not asked from subsidiaries. The group's accounting team takes them from there, as described in [Tangible Assets](<Financial Statements/Tangible Assets.md#what-the-group-decides>).
+Entries on tangible assets that exist only in the consolidation are not asked from subsidiaries. The group's accounting team takes them from there, as described in [Tangible Assets](<Tangible Assets.md#what-the-group-decides>).
 
 # Meta and Answers
 
@@ -115,7 +113,7 @@ CREATE TABLE answer (
 | Column | Meaning |
 | --- | --- |
 | `year_start`, `year_end` | First and last day of the year, or of the part of it in which the Entity belonged to the group |
-| `question` | Document and number of the question, such as `Payroll 2`; for the question in [Links](Links.md), the name of the document |
+| `question` | Document and number of the question, such as `Payroll 2` |
 | `note` | Explanation, where a question asks for one |
 
 The meta sheet has one row: which Entity and which year the package is about. No other sheet states the year. The sheet also names the preparer and the reviewer. When packages of several years are stored together, each keeps its own row of `meta`, and the rows of its other sheets are identified by package.
@@ -130,4 +128,4 @@ Two questions are asked on the meta sheet itself:
 - A sheet whose question was answered with no stays empty. It is not deleted.
 - Columns with a fixed set of values offer them as a list. References to another sheet, such as a group of staff or an account, are also chosen from a list.
 - Keys keep their names from year to year. The group sends the new Annual Package with last year's names and closing balances filled in.
-- **First year.** The Annual Package also contains what is asked for once: transfers of assets before the Transition Year ([Intragroup Transactions](<Financial Statements/Intragroup Transactions.md#what-the-group-decides>)) and the transaction dates of deferred tax items ([Deferred Tax](<Financial Statements/Deferred Tax.md#what-the-group-decides>)).
+- **First year.** The Annual Package also contains what is asked for once: transfers of assets before the Transition Year ([Intragroup Transactions](<Intragroup Transactions.md#what-the-group-decides>)) and the transaction dates of deferred tax items ([Deferred Tax](<Deferred Tax.md#what-the-group-decides>)).

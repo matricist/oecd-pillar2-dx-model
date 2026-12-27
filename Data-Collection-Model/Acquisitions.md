@@ -1,22 +1,33 @@
-# Push-down Accounting
+# Acquisitions
 
-The data that subsidiaries report about purchase accounting in their own accounts, as part of the [Subsidiary Data Collection Model](../Model.md). When a company is acquired, its buyer measures its assets and liabilities at fair value. Push-down accounting records those values in the accounts of the acquired company itself.
+How the Entity was acquired, and what of it is in its own accounts, as part of the [Subsidiary Data Collection Model](Model.md). When a company is acquired, its buyer measures its assets and liabilities at fair value. Push-down accounting records those values in the accounts of the acquired company itself.
 
 **Starts from:** every balance sheet account of the trial balance, including deferred tax and equity.
 
-**Facts outside the accounts:** [Acquisitions](<../Outside Financial Statements/Acquisitions.md>), when control passed and which records exist.
+# Questions
 
-# Question
+The first question is asked for **each** balance sheet account in each Fiscal Year, the second once a year. An unanswered account is not a no.
 
-Asked for **each** balance sheet account in each Fiscal Year. An unanswered account is not a no.
-
-Does the balance contain an amount that was pushed down from the acquisition of your company, or of a business that you now hold?
-
-Goodwill recorded by push-down is included. The price that the Entity itself paid for an asset is not push-down.
+1. Does the balance contain an amount that was **pushed down** from the acquisition of your company, or of a business that you now hold? Goodwill recorded by push-down is included. The price that the Entity itself paid for an asset is not push-down.
+2. Was your company, or a business that you now hold, acquired in a way for which **nothing is recorded** in your accounts, such as fair values held only in the group's consolidation?
 
 # Tables
 
+| Table | One row per | Checked against |
+| --- | --- | --- |
+| `acquisition` | Acquired company or business | Evidence: purchase contract |
+| `push_down` | Account and acquisition | Accounts |
+
 ```sql
+CREATE TABLE acquisition (
+  entity            TEXT NOT NULL,
+  acquisition       TEXT NOT NULL,
+  acquisition_date  DATE NOT NULL,
+  records_kept      BOOLEAN NOT NULL,
+  PRIMARY KEY (entity, acquisition),
+  FOREIGN KEY (entity) REFERENCES entity
+);
+
 CREATE TABLE push_down (
   entity         TEXT NOT NULL,
   account        TEXT NOT NULL,
@@ -31,15 +42,18 @@ CREATE TABLE push_down (
 
 # Data Dictionary
 
-Columns not listed here are [common columns](../Model.md#common-columns).
+Columns not listed here are [common columns](Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
+| `acquisition` | `entity` | The acquired company, or the one that now holds the acquired business |
+| | `acquisition_date` | Day on which control passed |
+| | `records_kept` | Whether the values without purchase accounting are known from records |
 | `push_down` | `acquisition` | Name of the acquired company or business |
 | | `closing` | Part of the closing balance that exists only because of push-down |
 | | `profit_effect` | Effect of that part on the profit of the year, such as extra depreciation, impairment of goodwill or deferred tax: gain positive, loss negative. 0 for equity accounts |
 
-The answer to the question is the column `pushed_down` of the [Trial Balance](<Trial Balance.md>). As there, debits are positive and credits negative.
+The answer to question 1 is the column `pushed_down` of the [Trial Balance](<Trial Balance.md>). As there, debits are positive and credits negative.
 
 # What the Group Decides
 
@@ -60,3 +74,5 @@ The same amount is removed for income and kept for the exclusion, so it is repor
 | Every yes has a row in `push_down`, and a no has none | Ask which is right |
 | `closing` of all accounts of one acquisition, equity included, adds up to 0 | Ask for the entries of the acquisition |
 | An Entity that the group acquired and that answers no everywhere | Confirm with the group's accounting team that the amounts are held in the consolidation |
+| An acquisition without a row in `push_down` | Confirm with the group's accounting team where its fair values are held |
+| The date agrees with the group's list of acquisitions | Ask both |
