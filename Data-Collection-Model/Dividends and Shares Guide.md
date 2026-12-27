@@ -1,6 +1,6 @@
-# Dividends and Shareholdings: Guide
+# Dividends and Shares: Guide
 
-How to fill in the tables of [Dividends and Shareholdings](<Dividends and Shareholdings.md>), and what the group decides from them.
+How to fill in [Dividend Income](<Dividend Income.md>), [Gains and Losses on Shares](<Gains and Losses on Shares.md>) and [Shareholdings](Shareholdings.md), and what the group decides from them.
 
 # For Subsidiaries
 
@@ -8,9 +8,9 @@ How to fill in the tables of [Dividends and Shareholdings](<Dividends and Shareh
 
 **Which dividends that I distribute do I report?** Those to group Entities. Dividends to outside owners are not needed here.
 
-**Which holdings do I report?** Every equity interest, whatever its size and however it is measured. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
+**Which holdings do I report?** Those in companies that paid you a dividend or on which you recorded a gain or loss, and those in other companies that the group asks about. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
 
-**Which purchases and sales do I report?** All of the Fiscal Year. Purchases of earlier years are needed only for companies on the list that the group sends: those in which the whole group holds less than 10%.
+**Which purchases and sales do I report?** For those companies, all of the Fiscal Year. Purchases of earlier years are needed only for companies on the list that the group sends: those in which the whole group holds less than 10%.
 
 **No tax was withheld. What do I enter?** 0. If you do not know, leave the row open and say so; do not enter 0.
 
@@ -66,4 +66,4 @@ The tax goes to the company that paid the dividend, not to the one that first ea
 
 **Joint Ventures.** Article 4.3.2(e) speaks only of Constituent Entities. This model also allocates the tax to a Joint Venture or a JV Subsidiary, since Chapters 3 to 7 apply to them as if they were Constituent Entities (Article 6.4.1(a)) and the Commentary counts them among the Entities that tax may be allocated to (para. 52.28). An associate that is not a Joint Venture under Article 10.1 is another company.
 
-**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in the [current tax schedule](<Model.md#schedules>), which states the income each tax was charged on.
+**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in the [Current Tax](<Current Tax.md>), where `charged_on` is `deemed distribution`.

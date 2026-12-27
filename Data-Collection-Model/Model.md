@@ -9,7 +9,31 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 | [Estimate](#estimate) | Totals from the accounts, payroll costs and tangible assets | Inputs of the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
 | [Full](#full) | Trial balance, conversion entries and schedules | Separate financial statements of each Entity under the group's accounting standard, and the inputs of the full calculation |
 
-Each subject has two documents: the tables with the meaning of each column, and a guide on what to report in which case. The first is [Dividends and Shareholdings](<Dividends and Shareholdings.md>), with its [Guide](<Dividends and Shareholdings Guide.md>).
+# Subjects
+
+Each subject starts from accounts of the trial balance and follows them to the facts behind them. Its rows add up to those accounts, so nothing recorded is missed. Each document has the questions, the tables, the meaning of each column and the checks.
+
+| Subject | Starts from | Leads to |
+| --- | --- | --- |
+| [Push-down Accounting](<Push-down Accounting.md>) | Every balance sheet account | Acquisitions, effect on profit |
+| [Dividend Income](<Dividend Income.md>) | Dividend income | [Shareholdings](Shareholdings.md), tax on the dividend |
+| [Gains and Losses on Shares](<Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](Shareholdings.md) |
+| [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Revaluation, Substance-based Income Exclusion |
+| [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities | Prices, asset transfers, loans |
+| [Current Tax](<Current Tax.md>) | Current tax expense | Income taxed, payments, credits, tax return |
+| [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Temporary differences, tax losses |
+
+The two on dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
+
+## Common Columns
+
+| Column | Meaning |
+| --- | --- |
+| `entity`, `holder`, `payer`, `receiver`, `issuer`, `counterparty`, `seller`, `buyer`, `lender`, `borrower`, `lessee` | The company: the group's identifier for a group Entity, otherwise its registered name and country |
+| `fiscal_year` | The year in whose accounts the reporting Entity records the row |
+| `account` | Code of the account in the Entity's trial balance |
+| `currency` | Currency of the amounts in the row. A table without this column is in the currency of the Entity's accounts. |
+| `share_class` | Shares that carry the same rights and can replace each other. Common and preferred shares are two classes. |
 
 # Policies
 
@@ -33,7 +57,7 @@ Every Entity reports every item. An item that does not exist is reported as zero
 | Total revenue | One amount | Income statement |
 | Profit or loss before income tax | One amount | Income statement |
 | Income tax expense | Current and deferred apart | Income statement, tax note |
-| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividends and Shareholdings](<Dividends and Shareholdings.md>) | Investment income account, dividend resolutions, withholding tax receipts |
+| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividend Income](<Dividend Income.md>) | Investment income account, dividend resolutions, withholding tax receipts |
 | Taxes that are not Covered Taxes | By tax: name, amount included in income tax expense | Tax note, tax accounts |
 | Uncertain tax positions | By position: year, amount included in income tax expense | Tax provision working paper |
 | Payroll costs | Wages and salaries; benefits, such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control. Apart: the part capitalised into tangible assets | Payroll ledger, expense accounts |
@@ -54,7 +78,7 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | Trial balance | Every account with its code, name, opening balance, movement and closing balance, before closing entries and intra-group eliminations | General ledger |
 | Account mapping | The group account of each local account | Mapping of the reporting package, or made once with the group |
 | Conversion entries | Each difference from the standard of the Consolidated Financial Statements, as in [Conversion](#conversion) | Conversion working papers, of the Entity or of the group |
-| Purchase accounting | Entries pushed down into the accounts: acquisition, asset, amount, deferred tax | Acquisition file |
+| Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Push-down Accounting.md>) | Acquisition file |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
 ## Conversion
@@ -80,12 +104,15 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 | Schedule | One row per | Columns | Used in |
 | --- | --- | --- | --- |
 | Entity | Entity and owner | Name, tax identification numbers, jurisdiction, legal form, direct interest, date and content of changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
-| Current tax | Tax and year it relates to | Amount, account, uncertain or not, income it was charged on | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
-| Deferred tax | Temporary difference | Opening and closing balance, movement in profit or loss, tax rate, unrecognised amount, expected year of reversal | [Items](../GIR-Model/Input/Model.md#items) |
-| Shareholdings | Holding | Rights, accounting method, purchases, sales, gains and losses, as in [Dividends and Shareholdings](<Dividends and Shareholdings.md>) | [Items](../GIR-Model/Input/Model.md#items) |
-| Transactions with the group | Counterparty and kind | Amount, account, how the price was set | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
-| Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value and revaluation gains, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
-| Substance | As in the Estimate | The Estimate items, brought into line with the final accounts | [Amounts](../GIR-Model/Input/Model.md#amounts) |
+| [Current tax](<Current Tax.md>) | Tax, year and income it was charged on | Amount, account, uncertain or not, payments, credits, tax return | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
+| [Deferred tax](<Deferred Tax.md>) | Temporary difference | Balances, movements by reason, tax rate, unrecorded amount, tax losses | [Items](../GIR-Model/Input/Model.md#items) |
+| [Dividend income](<Dividend Income.md>) | Dividend | Payer, amount, tax withheld, tax treatment | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
+| [Gains and losses on shares](<Gains and Losses on Shares.md>) | Holding and kind | Amount, account, in profit or loss or not | [Items](../GIR-Model/Input/Model.md#items) |
+| [Shareholdings](Shareholdings.md) | Holding | Rights, purchases, sales | [Items](../GIR-Model/Input/Model.md#items) |
+| [Tangible assets](<Tangible Assets.md>) | Group of assets | Carrying value, use, place, revaluation, movements | [Amounts](../GIR-Model/Input/Model.md#amounts), [Items](../GIR-Model/Input/Model.md#items) |
+| [Transactions with the group](<Intragroup Transactions.md>) | Counterparty and kind, asset, loan | Amount, account, price method, tax adjustments | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
+| Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value gains on assets other than shares, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
+| Payroll | As in the Estimate | Payroll costs and employees, brought into line with the final accounts | [Amounts](../GIR-Model/Input/Model.md#amounts) |
 | Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
 
 # Receiving
