@@ -1,10 +1,10 @@
 # Push-down Accounting
 
-The data that subsidiaries report about purchase accounting in their own accounts, as part of the [Subsidiary Data Collection Model](Model.md). When a company is acquired, its buyer measures its assets and liabilities at fair value. Push-down accounting records those values in the accounts of the acquired company itself.
+The data that subsidiaries report about purchase accounting in their own accounts, as part of the [Subsidiary Data Collection Model](../Model.md). When a company is acquired, its buyer measures its assets and liabilities at fair value. Push-down accounting records those values in the accounts of the acquired company itself.
 
 **Starts from:** every balance sheet account of the trial balance, including deferred tax and equity.
 
-**Leads to:** the acquisition behind the amount, and its effect on profit.
+**Facts outside the accounts:** [Acquisitions](<../Outside Financial Statements/Acquisitions.md>), when control passed and which records exist.
 
 # Question
 
@@ -30,28 +30,25 @@ CREATE TABLE push_down (
   fiscal_year       INTEGER NOT NULL,
   account           TEXT    NOT NULL,
   acquisition       TEXT    NOT NULL,
-  acquisition_date  DATE    NOT NULL,
   pushed_open       NUMERIC NOT NULL,
   pushed_close      NUMERIC NOT NULL,
   profit_effect     NUMERIC NOT NULL,
-  records_kept      BOOLEAN NOT NULL,
   PRIMARY KEY (entity, fiscal_year, account, acquisition),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES balance_account
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES balance_account,
+  FOREIGN KEY (entity, acquisition) REFERENCES acquisition
 );
 ```
 
 # Data Dictionary
 
-Columns not listed here are [common columns](<Model.md#common-columns>).
+Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
 | `balance_account` | `pushed_down` | The answer: one row for every balance sheet account, yes or no |
 | `push_down` | `acquisition` | Name of the acquired company or business |
-| | `acquisition_date` | Day on which control passed |
 | | `pushed_open`, `pushed_close` | Part of the balance that exists only because of push-down, at the start and end of the year. Assets are positive, liabilities and equity negative. |
 | | `profit_effect` | Effect of that part on the profit of the year, such as extra depreciation, impairment of goodwill or deferred tax: gain positive, loss negative. 0 for equity accounts |
-| | `records_kept` | Whether the values without push-down are known from records |
 
 # What the Group Decides
 

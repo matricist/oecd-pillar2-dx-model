@@ -1,8 +1,10 @@
 # Shareholdings
 
-The facts about holdings that [Dividend Income](<Dividend Income.md>) and [Gains and Losses on Shares](<Gains and Losses on Shares.md>) lead to, as part of the [Subsidiary Data Collection Model](Model.md).
+The facts about holdings that the accounts do not show, as part of the [Subsidiary Data Collection Model](../Model.md).
 
-Holdings are not a starting point of their own. They are reported for the companies that appear in one of those two files, and by every group Entity that holds shares in such a company, since the rights of the whole group are added up.
+**Explains:** the rows of [Dividend Income](<../Financial Statements/Dividend Income.md>) and [Gains and Losses on Shares](<../Financial Statements/Gains and Losses on Shares.md>). Holdings are reported for the companies that appear there, and by every group Entity that holds shares in such a company, since the rights of the whole group are added up.
+
+**May exist without a trace in the accounts:** a holding without income, options, or an agreement on voting rights. The Entity answers this question in [Links](../Links.md).
 
 # Tables
 
@@ -32,7 +34,7 @@ CREATE TABLE share_movement (
 
 # Data Dictionary
 
-Columns not listed here are [common columns](<Model.md#common-columns>).
+Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |

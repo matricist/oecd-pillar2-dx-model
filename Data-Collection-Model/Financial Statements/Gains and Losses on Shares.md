@@ -1,10 +1,10 @@
 # Gains and Losses on Shares
 
-The data that subsidiaries report about gains and losses on shares and other equity interests, as part of the [Subsidiary Data Collection Model](Model.md). What to report in which case is in the [Guide](<Dividends and Shares Guide.md>).
+The data that subsidiaries report about gains and losses on shares and other equity interests, as part of the [Subsidiary Data Collection Model](../Model.md). What to report in which case is in the [Guide](<../Dividends and Shares Guide.md>).
 
 **Starts from:** the accounts for changes in fair value, share of profit under the equity method, impairment, and gains and losses on sale, in profit or loss and in other comprehensive income.
 
-**Leads to:** the [holding](Shareholdings.md) that caused the gain or loss.
+**Facts outside the accounts:** the holding, in [Shareholdings](<../Outside Financial Statements/Shareholdings.md>).
 
 # Questions
 
@@ -45,7 +45,7 @@ CREATE TABLE share_result (
 
 # Data Dictionary
 
-Columns not listed here are [common columns](<Model.md#common-columns>).
+Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
@@ -60,5 +60,5 @@ Columns not listed here are [common columns](<Model.md#common-columns>).
 | --- | --- |
 | All four questions are answered, and each yes has a row | Ask again |
 | The rows add up to the accounts they start from | Ask for the missing company |
-| Every issuer is in [Shareholdings](Shareholdings.md) for the `result_date` | Ask for the holding |
+| Every issuer is in [Shareholdings](<../Outside Financial Statements/Shareholdings.md>) for the `result_date` | Ask for the holding |
 | Every row of kind `disposal` has a sale in `share_movement` on that day | Ask for the contract |

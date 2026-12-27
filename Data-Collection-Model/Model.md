@@ -11,26 +11,26 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 
 # Subjects
 
-Each subject starts from accounts of the trial balance and follows them to the facts behind them. Its rows add up to those accounts, so nothing recorded is missed. Each document has the questions, the tables, the meaning of each column and the checks.
+Each subject starts from accounts of the trial balance. Its rows add up to those accounts, so nothing recorded is missed. What the accounts cannot show, such as where people work or what a contract says, is in files of its own. [Links](Links.md) shows how the two sides meet and how each is checked against the other.
 
-| Subject | Starts from | Leads to |
+| From the financial statements | Starts from | Outside the financial statements |
 | --- | --- | --- |
-| [Push-down Accounting](<Push-down Accounting.md>) | Every balance sheet account | Acquisitions, effect on profit |
-| [Dividend Income](<Dividend Income.md>) | Dividend income | [Shareholdings](Shareholdings.md), tax on the dividend |
-| [Gains and Losses on Shares](<Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](Shareholdings.md) |
-| [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Revaluation, Substance-based Income Exclusion |
-| [Payroll](Payroll.md) | Staff costs, in expenses and in assets | Staff, place of work, Substance-based Income Exclusion |
-| [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account for price adjustments | Prices, asset transfers, loans |
-| [Current Tax](<Current Tax.md>) | Current tax expense | Income taxed, payments, credits, tax return |
-| [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Temporary differences, tax losses |
+| [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Every balance sheet account | [Acquisitions](<Outside Financial Statements/Acquisitions.md>) |
+| [Dividend Income](<Financial Statements/Dividend Income.md>) | Dividend income | [Shareholdings](<Outside Financial Statements/Shareholdings.md>), [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
+| [Gains and Losses on Shares](<Financial Statements/Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
+| [Tangible Assets](<Financial Statements/Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | [Asset Use](<Outside Financial Statements/Asset Use.md>) |
+| [Payroll](<Financial Statements/Payroll.md>) | Staff costs, in expenses and in assets | [Staff](<Outside Financial Statements/Staff.md>) |
+| [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account for price adjustments | [Intragroup Contracts](<Outside Financial Statements/Intragroup Contracts.md>), [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
+| [Current Tax](<Financial Statements/Current Tax.md>) | Current tax expense | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
+| [Deferred Tax](<Financial Statements/Deferred Tax.md>) | Deferred tax expense, assets and liabilities | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 
-The two on dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
+Each document has the tables, the meaning of each column and the checks. Dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
 
 ## Common Columns
 
 | Column | Meaning |
 | --- | --- |
-| `entity`, `holder`, `payer`, `receiver`, `issuer`, `counterparty`, `seller`, `buyer`, `lender`, `borrower`, `lessee` | The company: the group's identifier for a group Entity, otherwise its registered name and country |
+| `entity`, `holder`, `payer`, `receiver`, `issuer`, `counterparty`, `seller`, `buyer`, `supplier`, `customer`, `lender`, `borrower`, `lessee` | The company: the group's identifier for a group Entity, otherwise its registered name and country |
 | `fiscal_year` | The year in whose accounts the reporting Entity records the row |
 | `account` | Code of the account in the Entity's trial balance |
 | `currency` | Currency of the amounts in the row. A table without this column is in the currency of the Entity's accounts. |
@@ -58,7 +58,7 @@ Every Entity reports every item. An item that does not exist is reported as zero
 | Total revenue | One amount | Income statement |
 | Profit or loss before income tax | One amount | Income statement |
 | Income tax expense | Current and deferred apart | Income statement, tax note |
-| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividend Income](<Dividend Income.md>) | Investment income account, dividend resolutions, withholding tax receipts |
+| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividend Income](<Financial Statements/Dividend Income.md>) | Investment income account, dividend resolutions, withholding tax receipts |
 | Taxes that are not Covered Taxes | By tax: name, amount included in income tax expense | Tax note, tax accounts |
 | Uncertain tax positions | By position: year, amount included in income tax expense | Tax provision working paper |
 | Payroll costs | Wages and salaries; benefits, such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control. Apart: the part capitalised into tangible assets | Payroll ledger, expense accounts |
@@ -79,8 +79,8 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | Trial balance | Every account with its code, name, opening balance, movement and closing balance, before closing entries and intra-group eliminations | General ledger |
 | Account mapping | The group account of each local account | Mapping of the reporting package, or made once with the group |
 | Conversion entries | Each difference from the standard of the Consolidated Financial Statements, as in [Conversion](#conversion) | Conversion working papers, of the Entity or of the group |
-| Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Push-down Accounting.md>) | Acquisition file |
-| Transfer pricing | For every profit or loss account, whether a price adjustment changed it, in the accounts or for tax only, as in [Intragroup Transactions](<Intragroup Transactions.md>) | Year-end adjustments, tax return |
+| Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Acquisition file |
+| Transfer pricing | For every profit or loss account, whether a price adjustment changed it, in the accounts or for tax only, as in [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) | Year-end adjustments, tax return |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
 ## Conversion
@@ -106,15 +106,8 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 | Schedule | One row per | Columns | Used in |
 | --- | --- | --- | --- |
 | Entity | Entity and owner | Name, tax identification numbers, jurisdiction, legal form, direct interest, date and content of changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
-| [Current tax](<Current Tax.md>) | Tax, year and income it was charged on | Amount, account, uncertain or not, payments, credits, tax return | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
-| [Deferred tax](<Deferred Tax.md>) | Temporary difference | Balances, movements by reason, tax rate, unrecorded amount, tax losses | [Items](../GIR-Model/Input/Model.md#items) |
-| [Dividend income](<Dividend Income.md>) | Dividend | Payer, amount, tax withheld, tax treatment | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
-| [Gains and losses on shares](<Gains and Losses on Shares.md>) | Holding and kind | Amount, account, in profit or loss or not | [Items](../GIR-Model/Input/Model.md#items) |
-| [Shareholdings](Shareholdings.md) | Holding | Rights, purchases, sales | [Items](../GIR-Model/Input/Model.md#items) |
-| [Tangible assets](<Tangible Assets.md>) | Group of assets | Carrying value, use, place, revaluation, movements | [Amounts](../GIR-Model/Input/Model.md#amounts), [Items](../GIR-Model/Input/Model.md#items) |
-| [Transactions with the group](<Intragroup Transactions.md>) | Counterparty and kind, asset, loan | Amount, account, price method, tax adjustments | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
+| Subjects | As in the documents under [Subjects](#subjects) | From the financial statements and outside them | [Items](../GIR-Model/Input/Model.md#items), [Amounts](../GIR-Model/Input/Model.md#amounts), `tax-transfer`, `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value gains on assets other than shares, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
-| [Payroll](Payroll.md) | Staff group, account and kind | Cost, where recorded, place of work, full-time equivalents, recharges | [Amounts](../GIR-Model/Input/Model.md#amounts) |
 | Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
 
 # Receiving
@@ -130,6 +123,7 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
 | Schedules add up to their accounts | Schedules are complete |
+| Amounts in the accounts and facts outside them agree, as in [Links](Links.md) | Each amount has a reason, and each fact was recorded or is explained |
 | Opening balances equal last year's closing balances | Nothing changed in between |
 | Dividends and transactions reported by both Entities agree | Each side confirms the other |
 | Large changes from last year have an explanation | Errors that the other checks miss |

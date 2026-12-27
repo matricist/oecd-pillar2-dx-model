@@ -1,8 +1,10 @@
 # Current Tax
 
-The data that subsidiaries report about current taxes, as part of the [Subsidiary Data Collection Model](Model.md). Deferred tax is in [Deferred Tax](<Deferred Tax.md>).
+The data that subsidiaries report about current taxes, as part of the [Subsidiary Data Collection Model](../Model.md). Deferred tax is in [Deferred Tax](<Deferred Tax.md>).
 
 **Starts from:** current tax expense, taxes recorded in operating expenses or equity, and the tax payable account.
+
+**Facts outside the accounts:** what was declared and granted, in [Tax Returns](<../Outside Financial Statements/Tax Returns.md>).
 
 # Questions
 
@@ -11,11 +13,10 @@ Every Entity answers all five for the Fiscal Year. An unanswered question is not
 1. Did you record a tax on income **outside** the income tax line: in operating expenses, equity or other comprehensive income?
 2. Is any tax recorded for an **uncertain tax position**, or was one released or paid?
 3. Did you record tax of an **earlier year**, or receive a refund?
-4. Did you receive or use a **tax credit** or a grant given through the tax system?
+4. Did you record a **tax credit** or a grant given through the tax system?
 5. Is any tax of this year **not expected to be paid** within three years after its end?
 
 # Tables
-
 ```sql
 CREATE TABLE current_tax_answer (
   entity          TEXT    NOT NULL,
@@ -63,33 +64,18 @@ CREATE TABLE tax_credit (
   fiscal_year     INTEGER NOT NULL,
   credit          TEXT    NOT NULL,
   jurisdiction    TEXT    NOT NULL,
-  law             TEXT    NOT NULL,
-  cash_years      INTEGER CHECK (cash_years >= 0),
-  transferable    BOOLEAN NOT NULL,
-  recorded_as     TEXT    NOT NULL CHECK (recorded_as IN ('lower income tax', 'income', 'lower cost', 'not recorded')),
-  granted         NUMERIC NOT NULL CHECK (granted >= 0),
-  used            NUMERIC NOT NULL CHECK (used >= 0),
-  PRIMARY KEY (entity, fiscal_year, credit, jurisdiction),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES current_tax_answer
-);
-
-CREATE TABLE tax_return (
-  entity          TEXT    NOT NULL,
-  tax             TEXT    NOT NULL,
-  jurisdiction    TEXT    NOT NULL,
-  tax_year        INTEGER NOT NULL,
-  status          TEXT    NOT NULL CHECK (status IN ('estimate', 'filed', 'assessed')),
-  tax_group       TEXT    NOT NULL,
-  taxable_income  NUMERIC NOT NULL,
-  tax_rate        NUMERIC NOT NULL CHECK (tax_rate BETWEEN 0 AND 1),
-  tax_due         NUMERIC NOT NULL,
-  PRIMARY KEY (entity, tax, jurisdiction, tax_year, status)
+  recorded_as     TEXT    NOT NULL CHECK (recorded_as IN ('lower income tax', 'income', 'lower cost')),
+  account         TEXT    NOT NULL,
+  amount          NUMERIC NOT NULL,
+  PRIMARY KEY (entity, fiscal_year, credit, jurisdiction, recorded_as, account),
+  FOREIGN KEY (entity, fiscal_year) REFERENCES current_tax_answer,
+  FOREIGN KEY (entity, fiscal_year, credit, jurisdiction) REFERENCES credit_terms
 );
 ```
 
 # Data Dictionary
 
-Amounts are in the currency of the Entity's accounts. Columns not listed here are [common columns](<Model.md#common-columns>).
+Amounts are in the currency of the Entity's accounts. Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
@@ -102,13 +88,7 @@ Amounts are in the currency of the Entity's accounts. Columns not listed here ar
 | | `late` | Not expected to be paid within three years after the end of `fiscal_year` |
 | | `amount` | Expense positive, income negative |
 | `tax_payment` | `amount` | Payment positive, refund negative |
-| `tax_credit` | `law` | The provision that grants the credit |
-| | `cash_years` | Years after which an unused credit must be paid in cash or an equivalent; empty if it never is |
-| | `transferable` | Whether the law lets the holder sell it |
-| `tax_return` | `status` | One row at closing, one when filed, and one for each later assessment |
-| | `tax_group` | Name of the tax consolidation group, `none` if the Entity files alone |
-
-`cash_years` is the one column that may be empty, and an empty value means "never".
+| `tax_credit` | `amount` | Benefit recorded in the year, positive |
 
 # What the Group Decides
 
@@ -120,7 +100,6 @@ Amounts are in the currency of the Entity's accounts. Columns not listed here ar
 | `late`, `tax_payment` | Left out if payment is not expected within three years (Article 4.1.3(e)); the earlier year is recalculated if more than EUR 1 million stays unpaid (Article 4.6.4) |
 | `charged_on`, `income_of` | Tax on excluded income is removed (Article 4.1.3(a)); tax on the income of another Entity is allocated to it (Article 4.3.2) |
 | `tax_year` | Whether a change in an earlier year's tax belongs to this year or leads to a recalculation (Article 4.6.1) |
-| `tax_credit` | Whether the credit counts as income or lowers the tax (Articles 3.2.4 and 4.1.2(d)) |
 
 # Checks on Receipt
 

@@ -1,6 +1,6 @@
 # Dividends and Shares: Guide
 
-How to fill in [Dividend Income](<Dividend Income.md>), [Gains and Losses on Shares](<Gains and Losses on Shares.md>) and [Shareholdings](Shareholdings.md), and what the group decides from them.
+How to fill in [Dividend Income](<Financial Statements/Dividend Income.md>), [Gains and Losses on Shares](<Financial Statements/Gains and Losses on Shares.md>), [Shareholdings](<Outside Financial Statements/Shareholdings.md>) and the dividends in [Tax Returns](<Outside Financial Statements/Tax Returns.md>), and what the group decides from them.
 
 # For Subsidiaries
 
@@ -66,4 +66,4 @@ The tax goes to the company that paid the dividend, not to the one that first ea
 
 **Joint Ventures.** Article 4.3.2(e) speaks only of Constituent Entities. This model also allocates the tax to a Joint Venture or a JV Subsidiary, since Chapters 3 to 7 apply to them as if they were Constituent Entities (Article 6.4.1(a)) and the Commentary counts them among the Entities that tax may be allocated to (para. 52.28). An associate that is not a Joint Venture under Article 10.1 is another company.
 
-**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in the [Current Tax](<Current Tax.md>), where `charged_on` is `deemed distribution`.
+**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in the [Current Tax](<Financial Statements/Current Tax.md>), where `charged_on` is `deemed distribution`.
