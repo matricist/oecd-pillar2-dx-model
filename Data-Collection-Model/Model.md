@@ -31,14 +31,14 @@ Every Entity reports every item. An item that does not exist is reported as zero
 | Total revenue | One amount | Income statement |
 | Profit or loss before income tax | One amount | Income statement |
 | Income tax expense | Current and deferred apart | Income statement, tax note |
-| Dividends from group Entities | By paying Entity: amount included in revenue and in profit, and the income tax expense on it | Investment income account, dividend resolutions |
+| Dividends | Whether any was distributed or received; for each: the other Entity, amount, tax withheld, as in [Dividends](Dividends.md) | Investment income account, dividend resolutions, withholding tax receipts |
 | Taxes that are not Covered Taxes | By tax: name, amount included in income tax expense | Tax note, tax accounts |
 | Uncertain tax positions | By position: year, amount included in income tax expense | Tax provision working paper |
 | Payroll costs | Wages and salaries; benefits, such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control. Apart: the part capitalised into tangible assets | Payroll ledger, expense accounts |
 | Tangible assets, start and end of the year | Carrying value of land and buildings; machinery and other equipment; natural resources, with government licences to use them; right-of-use assets. Apart: property held for sale, lease or investment | Fixed asset register, lease schedule |
 | Employees | Number | Payroll records |
 
-- **Dividends** are asked for because a Country-by-Country Report leaves them, and the tax on them, out (OECD, Guidance on the Implementation of Country-by-Country Reporting, questions 7.1 and 7.2). A payment that the paying Entity books as an expense is not reported here (Commentary, Transitional CbCR Safe Harbour, para. 82).
+- **Dividends** are asked for from both sides. The estimate needs them because a Country-by-Country Report leaves them, and the tax on them, out (OECD, Guidance on the Implementation of Country-by-Country Reporting, questions 7.1 and 7.2). A payment that the paying Entity books as an expense is not reported here (Commentary, Transitional CbCR Safe Harbour, para. 82).
 - **Payroll costs and tangible assets** are asked for even where a jurisdiction passes the safe harbour without them, so that the group knows how the substance of each Entity is made up. Employees and assets in another jurisdiction are reported apart, with that jurisdiction (Articles 5.3.3 and 5.3.4).
 
 # Full
@@ -80,7 +80,7 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 | Entity | Entity and owner | Name, tax identification numbers, jurisdiction, legal form, direct interest, date and content of changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
 | Current tax | Tax and year it relates to | Amount, account, uncertain or not, income it was charged on | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
 | Deferred tax | Temporary difference | Opening and closing balance, movement in profit or loss, tax rate, unrecognised amount, expected year of reversal | [Items](../GIR-Model/Input/Model.md#items) |
-| Shareholdings | Holding | Interest, date acquired, accounting method, dividends, gains and losses | [Items](../GIR-Model/Input/Model.md#items) |
+| Shareholdings | Holding | Interest, accounting method, gains and losses; dividends, purchases and sales as in [Dividends](Dividends.md) | [Items](../GIR-Model/Input/Model.md#items) |
 | Transactions with the group | Counterparty and kind | Amount, account, how the price was set | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value and revaluation gains, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
 | Substance | As in the Estimate | The Estimate items, brought into line with the final accounts | [Amounts](../GIR-Model/Input/Model.md#amounts) |
