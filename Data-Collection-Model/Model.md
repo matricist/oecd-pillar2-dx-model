@@ -19,6 +19,7 @@ Each subject starts from accounts of the trial balance and follows them to the f
 | [Dividend Income](<Dividend Income.md>) | Dividend income | [Shareholdings](Shareholdings.md), tax on the dividend |
 | [Gains and Losses on Shares](<Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](Shareholdings.md) |
 | [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Revaluation, Substance-based Income Exclusion |
+| [Payroll](Payroll.md) | Staff costs, in expenses and in assets | Staff, place of work, Substance-based Income Exclusion |
 | [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account for price adjustments | Prices, asset transfers, loans |
 | [Current Tax](<Current Tax.md>) | Current tax expense | Income taxed, payments, credits, tax return |
 | [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Temporary differences, tax losses |
@@ -62,7 +63,7 @@ Every Entity reports every item. An item that does not exist is reported as zero
 | Uncertain tax positions | By position: year, amount included in income tax expense | Tax provision working paper |
 | Payroll costs | Wages and salaries; benefits, such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control. Apart: the part capitalised into tangible assets | Payroll ledger, expense accounts |
 | Tangible assets, start and end of the year | Carrying value of land and buildings; machinery and other equipment; natural resources, with government licences to use them; right-of-use assets. Apart: property held for sale, lease or investment | Fixed asset register, lease schedule |
-| Employees | Number | Payroll records |
+| Employees | Number in full-time equivalents | Payroll records |
 
 - **Dividends** are asked for from both sides. The estimate needs them because a Country-by-Country Report leaves them, and the tax on them, out (OECD, Guidance on the Implementation of Country-by-Country Reporting, questions 7.1 and 7.2). A payment that the paying Entity books as an expense is not reported here (Commentary, Transitional CbCR Safe Harbour, para. 82).
 - **Payroll costs and tangible assets** are asked for even where a jurisdiction passes the safe harbour without them, so that the group knows how the substance of each Entity is made up. Employees and assets in another jurisdiction are reported apart, with that jurisdiction (Articles 5.3.3 and 5.3.4).
@@ -113,7 +114,7 @@ Where it is not reasonably practicable to determine an Entity's income under tha
 | [Tangible assets](<Tangible Assets.md>) | Group of assets | Carrying value, use, place, revaluation, movements | [Amounts](../GIR-Model/Input/Model.md#amounts), [Items](../GIR-Model/Input/Model.md#items) |
 | [Transactions with the group](<Intragroup Transactions.md>) | Counterparty and kind, asset, loan | Amount, account, price method, tax adjustments | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value gains on assets other than shares, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
-| Payroll | As in the Estimate | Payroll costs and employees, brought into line with the final accounts | [Amounts](../GIR-Model/Input/Model.md#amounts) |
+| [Payroll](Payroll.md) | Staff group, account and kind | Cost, where recorded, place of work, full-time equivalents, recharges | [Amounts](../GIR-Model/Input/Model.md#amounts) |
 | Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
 
 # Receiving
