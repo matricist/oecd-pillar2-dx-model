@@ -7,7 +7,7 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 | Level | Collected | Purpose |
 | --- | --- | --- |
 | [Estimate](#estimate) | Totals from the accounts, payroll costs and tangible assets | Inputs of the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
-| [Full](#full) | Trial balance, facts for its conversion, and schedules | Separate financial statements of each Entity under the group's accounting standard, and the inputs of the full calculation |
+| [Full](#full) | Trial balance of each Entity under the group's accounting standard, and the facts behind it | The inputs of the full calculation |
 
 # Subjects
 
@@ -25,7 +25,7 @@ Each subject starts from accounts of the trial balance. Its rows add up to those
 | [Current Tax](<Financial Statements/Current Tax.md>) | Current tax expense | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 | [Deferred Tax](<Financial Statements/Deferred Tax.md>) | Deferred tax expense, assets and liabilities | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 
-[File Set](<File Set.md>) shows in which Excel files the tables are submitted, and when. [Entities](Entities.md) are reported once, everything else each year.
+The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) are reported once, everything else each year.
 
 Each document has the tables, the meaning of each column and the checks. Dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
 
@@ -45,10 +45,9 @@ What the group decides before the first request and applies in the same way ever
 
 | Policy | Decision |
 | --- | --- |
-| Source | For each Entity, whether the data comes from its **reporting package**, the accounts it submits for the Consolidated Financial Statements, or from its **separate financial statements**. All safe harbour data of an Entity must come from the same one (Commentary, Transitional CbCR Safe Harbour, para. 68), and the Country-by-Country Report should use it too. |
+| Source | The reporting package for the Consolidated Financial Statements, of which this model is a part. All safe harbour data of an Entity must come from the same accounts (Commentary, Transitional CbCR Safe Harbour, para. 68), and the Country-by-Country Report should use them too. |
 | Purchase accounting | Whether any subsidiary's accounts contain it. Such accounts are accepted for the safe harbour only under conditions (paras. 9.3 to 9.5), and the full calculation removes it. |
-| Conversion | The group converts the accounts to the standard of the Consolidated Financial Statements, for each Entity and not only for a total. See [Conversion](#conversion). |
-| Reporting package | What it already contains is taken from it and not asked for again, as in [File Set](<File Set.md#nothing-is-asked-twice>) |
+| Conversion | Who converts the accounts of each Entity to the standard of the Consolidated Financial Statements. The model starts from converted accounts, as in [Trial Balance](<Financial Statements/Trial Balance.md#what-is-assumed>). |
 | Definitions | What counts as revenue, as payroll cost, as an uncertain tax position, and which local taxes are Covered Taxes |
 | Currency | Subsidiaries report in the currency of their accounts; the group sets the exchange rates |
 | Responsibility | Who prepares, who reviews, who answers questions, and by when |
@@ -80,15 +79,10 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 
 | Item | Detail | Where the subsidiary finds it |
 | --- | --- | --- |
-| [Trial balance](<Financial Statements/Trial Balance.md>) | Every account as recorded, before closing entries and intra-group eliminations, with its group account | General ledger, mapping of the reporting package |
-| Conversion questions | Facts that the group needs to convert the accounts, such as lease terms or development costs by project | Contracts, project records, actuarial reports |
+| [Trial balance](<Financial Statements/Trial Balance.md>) | Every account under the group's standard, before closing entries and intra-group eliminations, with its group account | Reporting package |
 | Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Acquisition file |
 | Transfer pricing | For every profit or loss account, whether a price adjustment changed it, in the accounts or for tax only, as in [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) | Year-end adjustments, tax return |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
-
-## Conversion
-
-Subsidiaries do not convert their accounts. The group does, line by line in the submitted trial balance, from the facts that it asks for. The result is separate financial statements of each Entity under the group's standard, which a conversion of the total alone cannot give. Form, questions and checks are in [Trial Balance](<Financial Statements/Trial Balance.md>).
 
 ## Schedules
 

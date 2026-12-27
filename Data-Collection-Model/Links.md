@@ -56,4 +56,4 @@ CREATE TABLE unrecorded_answer (
 
 # Order
 
-The [Company File](<File Set.md>) is loaded first, then the cover of the Annual File. Facts follow: shareholdings, asset use, staff, contracts and credit terms. Then come the trial balance, the other sheets from the accounts, and last the tax treatment of recorded items.
+The [Company File](<File Set.md>) is loaded first, then the cover of the Annual Package. Facts follow: shareholdings, asset use, staff, contracts and credit terms. Then come the trial balance, the other sheets from the accounts, and last the tax treatment of recorded items.

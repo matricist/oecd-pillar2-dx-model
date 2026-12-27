@@ -95,7 +95,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | | `created_in` | Country under whose law the Entity was founded |
 | | `activity` | Main activity |
 | | `year_end` | Last day of the Fiscal Year, such as `12-31` |
-| | `standard` | Accounting standard of the column `recorded_close` in the trial balance |
+| | `standard` | Accounting standard of the Entity's statutory financial statements |
 | | `accounts_currency` | Functional currency of the accounts |
 | | `tax_currency` | Currency in which taxable income is computed |
 | | `consolidated` | How the Entity is included in the Consolidated Financial Statements |
@@ -130,4 +130,4 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | The owners agree with [Shareholdings](<Outside Financial Statements/Shareholdings.md>), where the holding is reported there | Ask both |
 | A yes to question 1 has a permanent establishment with that `main_entity` | Ask for the facts |
 | A yes to the yearly question on changes has a row in `entity_change` | Ask what changed and when |
-| The accounts of the year agree with the Company File: owners in equity, currency, standard | Ask whether a change was not reported |
+| The accounts of the year agree with the Company File, such as the owners and the currency | Ask whether a change was not reported |
