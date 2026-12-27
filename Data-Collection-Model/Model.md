@@ -11,29 +11,17 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 
 # Subjects
 
-Every subject is structured from the general to the specific. Each level is a part of the one above and applies only where that exists.
+The [Router](Router.md) is where every Entity starts. It asks in general terms whether something exists, and leads from each yes to the document of that subject. Every subject is structured from the general to the specific; each level is a part of the one above and applies only where that exists.
 
-| Level | Asks | Example |
-| --- | --- | --- |
-| 1 | Does anything of this subject exist? | Do you have any dealings with a group Entity? |
-| 2, and 3 where needed | Which kind? | Is there a loan between you? |
-| Facts | Which one, with whom, on which terms? | `loan_contract` |
-| Amounts | What was recorded and taxed? | `intragroup_loan`, `loan_taxation` |
-
-The trial balance asks nothing. It only tests the answers: dividend income after a no to dividends means that the answer is wrong.
-
-| Subject | First level | Second level | Accounts that test the answer |
+| Level | Asks | Where | Example |
 | --- | --- | --- | --- |
-| [Entities](Entities.md) | Is income taxed elsewhere or in other hands? Does the activity have rules of its own? | Branch, owners; shipping, investors | |
-| [Acquisitions](Acquisitions.md) | Were you acquired? | Values in your own accounts | Every balance sheet account |
-| [Dividends and Shares](<Dividends and Shares.md>) | Did an interest in a company bring you income, a gain or a loss? Did you distribute a dividend? | Dividends received, sales, changes in value | Dividend income, gains and losses on shares, dividends declared |
-| [Tangible Assets](<Tangible Assets.md>) | Do you own or use any? | Recorded or not, use, country, revaluation | Property, plant and equipment, right-of-use assets |
-| [Payroll](Payroll.md) | Does anyone work for you? | Employees, contractors, staff of others, country, staff costs in assets | Staff costs, in expenses and in assets |
-| [Intragroup Transactions](<Intragroup Transactions.md>) | Do you have any dealings with a group Entity? | Supplies, assets, loans, price changes | Accounts with group Entities; every profit or loss account |
-| [Current Tax](<Current Tax.md>) | Are you subject to a tax on income? | Income of others, credits, tax that is not final | Current tax expense, tax payable |
-| [Deferred Tax](<Deferred Tax.md>) | Will tax of later years differ because of the past? | Losses, differing values, other income, uncertainty | Deferred tax expense, assets and liabilities |
+| 1 | Does anything of this subject exist? | Router | Do you have any dealings with a group Entity? |
+| 2 | Which kind? | Router | Was a price between you changed afterwards? |
+| 3, where needed | Which case of it? | Subject document | Was it changed for tax only? |
+| Facts | Which one, with whom, on which terms? | Subject document | `trade_terms` |
+| Amounts | What was recorded and taxed? | Subject document | `intragroup_trade`, `tax_price_adjustment` |
 
-The [Trial Balance](<Trial Balance.md>) itself is submitted by every Entity. [Shareholdings](Shareholdings.md) are collected apart, in a file of their own.
+The subjects are [Entities](Entities.md), [Acquisitions](Acquisitions.md), [Dividends and Shares](<Dividends and Shares.md>), [Tangible Assets](<Tangible Assets.md>), [Payroll](Payroll.md), [Intragroup Transactions](<Intragroup Transactions.md>), [Current Tax](<Current Tax.md>) and [Deferred Tax](<Deferred Tax.md>). The [Trial Balance](<Trial Balance.md>) itself is submitted by every Entity. [Shareholdings](Shareholdings.md) are collected apart, in a file of their own.
 
 Each document states for every table what it is **checked against**, first the accounts, where it has amounts from them, then the evidence behind it:
 
@@ -46,7 +34,7 @@ Each document states for every table what it is **checked against**, first the a
 
 The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) and [Shareholdings](Shareholdings.md) are reported once and then only when they change, everything else each year.
 
-Each document has the questions, the tables, the meaning of each column and the checks. The tables stay general: they name no country and no single regime. Cases, examples and what the group decides from them are in guides, so far for [dividends and shares](<Dividends and Shares Guide.md>) and [current tax](<Current Tax Guide.md>).
+Each document has the tables, the specific questions where there are any, the meaning of each column and the checks. The tables stay general: they name no country and no single regime. Cases, examples and what the group decides from them are in guides, so far for [dividends and shares](<Dividends and Shares Guide.md>) and [current tax](<Current Tax Guide.md>).
 
 ## Common Columns
 
@@ -75,7 +63,7 @@ What the group decides before the first request and applies in the same way ever
 
 # Estimate
 
-The same questions come first here. An item that does not exist is reported as zero, not left empty.
+The [Router](Router.md) comes first here too. An item that does not exist is reported as zero, not left empty.
 
 | Item | Detail | Where the subsidiary finds it |
 | --- | --- | --- |
@@ -109,7 +97,7 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 
 | Schedule | One row per | Columns | Used in |
 | --- | --- | --- | --- |
-| [Entities](Entities.md) | Company, residence, owner, change | Form, activity, currencies, tax numbers, rights of each owner, changes in the year; questions that decide what else is asked | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
+| [Entities](Entities.md) | Company, residence, owner, change | Form, activity, currencies, tax numbers, rights of each owner, changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
 | Subjects | As in the documents under [Subjects](#subjects) | Amounts in the accounts, and the facts behind them | [Items](../GIR-Model/Input/Model.md#items), [Amounts](../GIR-Model/Input/Model.md#amounts), `tax-transfer`, `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value gains on assets other than shares, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
 | Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |

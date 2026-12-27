@@ -4,21 +4,14 @@ The data that subsidiaries report about their transactions with other group Enti
 
 # Questions
 
-The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
+Which tables apply follows from the [Router](Router.md#intragroup-transactions). These questions are parts of its questions there:
 
-| | Question | Where it exists |
+| | Question | If yes |
 | --- | --- | --- |
-| 1 | Do you have any **dealings with a group Entity**, with or without a charge? | |
-| 1.1 | Do you **supply** it, or does it supply you: goods, services, staff, licences, leases, guarantees or anything else? | `trade_terms`, `intragroup_trade` |
-| 1.2 | Did an **asset** other than inventory pass between you? | `transfer_contract`, `asset_transfer`; for the buyer `asset_taxation` |
-| 1.3 | Is there a **loan** between you, with or without interest? | `loan_contract`, `intragroup_loan`, `loan_taxation` |
-| 1.4 | Was a **price** between you changed afterwards? | |
 | 1.4.1 | Was it changed **in your accounts**, such as to reach a target margin? | `price_adjusted` for each profit or loss account in the [Trial Balance](<Trial Balance.md>), `price_adjustment` |
 | 1.4.2 | Was it changed **for tax only**: in a return, an audit or an agreement with a tax authority? | `price_adjusted` for each profit or loss account in the [Trial Balance](<Trial Balance.md>), `tax_price_adjustment` |
 
 Both parties report each transaction, and the group compares the two sides. Entities in the same jurisdiction are included. Both also submit each contract, and it is stored once, when both agree.
-
-**Accounts that test the answers:** income, expenses, receivables, payables and loans with group Entities; for price adjustments, every profit or loss account.
 
 # Tables
 
@@ -191,9 +184,7 @@ Subsidiaries do not judge whether they are low-taxed or whether a price is at ar
 
 | Check | If it fails |
 | --- | --- |
-| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
-| What exists has at least one part, where the question itself has no table | Ask what it refers to |
-| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
+| Every question above is answered where the one it is a part of is a yes | Ask again |
 | Every yes in `price_adjusted` has a row in `price_adjustment` or `tax_price_adjustment` | Ask for the adjustment |
 | `price_adjustment` agrees with the transfer pricing calculation | Ask for the calculation |
 | The other party reports the same adjustment with the opposite sign | Not an error by itself: ask whether only one side was adjusted |

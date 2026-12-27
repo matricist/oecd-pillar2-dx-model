@@ -4,20 +4,13 @@ The data that subsidiaries report about deferred taxes and the tax losses behind
 
 # Questions
 
-The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
+Which tables apply follows from the [Router](Router.md#deferred-tax). These questions are parts of its questions there:
 
-| | Question | Where it exists |
+| | Question | If yes |
 | --- | --- | --- |
-| 1 | Will your tax of **later years** be higher or lower because of what has happened up to now? | |
-| 1.1 | Do you have **tax losses** or unused tax credits that you can still use? | `tax_loss`, `deferred_tax` |
-| 1.2 | Do you have assets or liabilities whose value for **tax differs** from your accounts? | `deferred_tax`, `deferred_tax_movement` |
-| 1.3 | Will you be taxed on **other income**: profits that a subsidiary has not yet distributed, or income of another company or of a branch? | `deferred_tax` with that cause |
-| 1.4 | Is any of this **uncertain or changed**? | |
 | 1.4.1 | Is the use of a deferred tax asset **doubtful**, so that it is not recorded in full? | The unrecorded part in `deferred_tax` |
 | 1.4.2 | Does any of it depend on an **uncertain tax position**? | `deferred_tax` with that cause |
 | 1.4.3 | Did a **tax rate** that applies to it change? | `deferred_tax_movement` with reason `rate change` |
-
-**Accounts that test the answers:** deferred tax expense, deferred tax assets and liabilities.
 
 # Tables
 
@@ -100,9 +93,7 @@ The group follows liabilities for the five years by item, by account or by group
 
 | Check | If it fails |
 | --- | --- |
-| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
-| What exists has at least one part, where the question itself has no table | Ask what it refers to |
-| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
+| Every question above is answered where the one it is a part of is a yes | Ask again |
 | `recorded_open` plus the movements gives `recorded_close` | Ask for the missing movement |
 | `recorded_close` of all items adds up to the deferred tax accounts of the trial balance, and each item agrees with the deferred tax calculation | Ask for the calculation |
 | Opening balances equal last year's closing balances | Ask what changed |

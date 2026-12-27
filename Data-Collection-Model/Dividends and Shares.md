@@ -4,21 +4,9 @@ The data that subsidiaries report about dividends and about gains and losses on 
 
 The holdings themselves are not part of this subject. The group collects them apart, in [Shareholdings](Shareholdings.md).
 
-# Questions
-
-The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
-
-| | Question | Where it exists |
-| --- | --- | --- |
-| 1 | Did an **interest in a company**, in or outside the group, bring you income, a gain or a loss? | |
-| 1.1 | Did a company **distribute a dividend to you**? | `dividend`, `dividend_taxation` |
-| 1.2 | Did you **sell** or otherwise give up an interest? | `share_result` |
-| 1.3 | Did its **value** change in your accounts: by fair value, under the equity method, or by impairment? | `share_result` |
-| 2 | Did you **distribute a dividend** to a group Entity? | `dividend` |
+Which tables apply follows from the [Router](Router.md#dividends-and-shares).
 
 A dividend within the group is reported by both sides, and the group compares the two.
-
-**Accounts that test the answers:** dividend income; dividends declared in equity; changes in fair value, share of profit under the equity method, impairment, and gains and losses on sale, in profit or loss and in other comprehensive income.
 
 # Tables
 
@@ -92,9 +80,6 @@ What the group decides from these data is in the [Guide](<Dividends and Shares G
 
 | Check | If it fails |
 | --- | --- |
-| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
-| What exists has at least one part, where the question itself has no table | Ask what it refers to |
-| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Dividends received add up to the dividend income accounts of the trial balance | Ask for the missing dividend |
 | Every company outside the group that paid a dividend is in the [Shareholding File](Shareholdings.md) for that date | Ask for the holding |
 | Each dividend between group Entities has a row from both sides | Ask the side that did not report it |
