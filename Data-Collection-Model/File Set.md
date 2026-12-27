@@ -42,7 +42,7 @@ Sheets marked **E** are also used for the Estimate.
 
 | Sheet | Table | Document |
 | --- | --- | --- |
-| Cover and answers **E** | `annual_cover`, `answer` | [Below](#cover-and-answers) |
+| Meta and answers **E** | `meta`, `answer` | [Below](#meta-and-answers) |
 | **From the financial statements** | | |
 | Trial balance **E** | `trial_balance` | [Trial Balance](<Financial Statements/Trial Balance.md>) |
 | Push-down | `push_down` | [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) |
@@ -89,27 +89,26 @@ It adds rows to `tax_return` and replaces those of the other sheets.
 
 Entries on tangible assets that exist only in the consolidation are not asked from subsidiaries. The group's accounting team takes them from there, as described in [Tangible Assets](<Financial Statements/Tangible Assets.md#what-the-group-decides>).
 
-# Cover and Answers
+# Meta and Answers
 
 ```sql
-CREATE TABLE annual_cover (
+CREATE TABLE meta (
   entity       TEXT NOT NULL,
   fiscal_year  INTEGER NOT NULL,
   year_start   DATE NOT NULL,
   year_end     DATE NOT NULL,
-  PRIMARY KEY (entity, fiscal_year),
+  PRIMARY KEY (entity),
   FOREIGN KEY (entity) REFERENCES entity,
   CHECK (year_end > year_start)
 );
 
 CREATE TABLE answer (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   question     TEXT NOT NULL,
   answer       BOOLEAN NOT NULL,
   note         TEXT,
-  PRIMARY KEY (entity, fiscal_year, question),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
+  PRIMARY KEY (entity, question),
+  FOREIGN KEY (entity) REFERENCES meta
 );
 ```
 
@@ -119,7 +118,9 @@ CREATE TABLE answer (
 | `question` | Document and number of the question, such as `Payroll 2`; for the question in [Links](Links.md), the name of the document |
 | `note` | Explanation, where a question asks for one |
 
-The cover also names the preparer and the reviewer. The entity and the year are entered there only; the other sheets take them from it. Two questions are asked on the cover itself:
+The meta sheet has one row: which Entity and which year the package is about. No other sheet states the year. The sheet also names the preparer and the reviewer. When packages of several years are stored together, each keeps its own row of `meta`, and the rows of its other sheets are identified by package.
+
+Two questions are asked on the meta sheet itself:
 
 1. Did anything in the **Company File** change during the year? If yes, that file is submitted again with the changes.
 2. Was a **debt** of the Entity released or forgiven? If yes, the group asks for the agreement.

@@ -20,7 +20,6 @@ Every Entity answers all four for the Fiscal Year. An unanswered question is not
 ```sql
 CREATE TABLE deferred_tax (
   entity            TEXT NOT NULL,
-  fiscal_year       INTEGER NOT NULL,
   account           TEXT NOT NULL,
   item              TEXT NOT NULL,
   cause             TEXT NOT NULL CHECK (cause IN ('tangible assets', 'government licence', 'research and development', 'decommissioning',
@@ -31,20 +30,19 @@ CREATE TABLE deferred_tax (
   recorded_close    NUMERIC NOT NULL,
   unrecorded_open   NUMERIC NOT NULL,
   unrecorded_close  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, item),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
+  PRIMARY KEY (entity, item),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
 );
 
 CREATE TABLE deferred_tax_movement (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   item         TEXT NOT NULL,
   reason       TEXT NOT NULL CHECK (reason IN ('arising', 'reversing', 'rate change', 'recognition', 'earlier year',
                      'acquisition or sale', 'currency translation')),
   place        TEXT NOT NULL CHECK (place IN ('income tax', 'equity', 'balance sheet')),
   amount       NUMERIC NOT NULL CHECK (amount <> 0),
-  PRIMARY KEY (entity, fiscal_year, item, reason, place),
-  FOREIGN KEY (entity, fiscal_year, item) REFERENCES deferred_tax
+  PRIMARY KEY (entity, item, reason, place),
+  FOREIGN KEY (entity, item) REFERENCES deferred_tax
 );
 ```
 

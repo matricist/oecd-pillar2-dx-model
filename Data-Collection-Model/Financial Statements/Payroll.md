@@ -20,13 +20,12 @@ Every Entity answers all four for the Fiscal Year. An unanswered question is not
 ```sql
 CREATE TABLE payroll_cost (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   account      TEXT NOT NULL,
   staff_group  TEXT NOT NULL,
   amount       NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, staff_group),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
-  FOREIGN KEY (entity, fiscal_year, staff_group) REFERENCES staff_group
+  PRIMARY KEY (entity, account, staff_group),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
+  FOREIGN KEY (entity, staff_group) REFERENCES staff_group
 );
 ```
 

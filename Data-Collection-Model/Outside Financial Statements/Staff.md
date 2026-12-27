@@ -11,12 +11,11 @@ The facts about staff that the accounts do not show, as part of the [Subsidiary 
 ```sql
 CREATE TABLE staff_group (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   staff_group  TEXT NOT NULL,
   time_home    NUMERIC NOT NULL CHECK (time_home BETWEEN 0 AND 1),
   fte          NUMERIC NOT NULL CHECK (fte >= 0),
-  PRIMARY KEY (entity, fiscal_year, staff_group),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
+  PRIMARY KEY (entity, staff_group),
+  FOREIGN KEY (entity) REFERENCES meta
 );
 ```
 

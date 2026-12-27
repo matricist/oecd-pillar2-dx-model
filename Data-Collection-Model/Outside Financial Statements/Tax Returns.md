@@ -33,13 +33,12 @@ CREATE TABLE credit_terms (
 
 CREATE TABLE tax_loss (
   entity        TEXT NOT NULL,
-  fiscal_year   INTEGER NOT NULL,
   jurisdiction  TEXT NOT NULL,
   loss_year     INTEGER NOT NULL,
   closing       NUMERIC NOT NULL CHECK (closing >= 0),
   last_year     INTEGER,
-  PRIMARY KEY (entity, fiscal_year, jurisdiction, loss_year),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
+  PRIMARY KEY (entity, jurisdiction, loss_year),
+  FOREIGN KEY (entity) REFERENCES meta
 );
 
 CREATE TABLE dividend_taxation (
@@ -57,13 +56,12 @@ CREATE TABLE dividend_taxation (
 
 CREATE TABLE loan_taxation (
   entity          TEXT NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
   lender          TEXT NOT NULL,
   borrower        TEXT NOT NULL,
   loan            TEXT NOT NULL,
   interest_taxed  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, lender, borrower, loan),
-  FOREIGN KEY (entity, fiscal_year, lender, borrower, loan) REFERENCES intragroup_loan
+  PRIMARY KEY (entity, lender, borrower, loan),
+  FOREIGN KEY (entity, lender, borrower, loan) REFERENCES intragroup_loan
 );
 
 CREATE TABLE asset_taxation (
@@ -80,14 +78,13 @@ CREATE TABLE asset_taxation (
 
 CREATE TABLE tax_price_adjustment (
   entity          TEXT NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
   account         TEXT NOT NULL,
   counterparty    TEXT NOT NULL,
   price_year      INTEGER NOT NULL,
   agreed_by_both  BOOLEAN NOT NULL,
   amount          NUMERIC NOT NULL CHECK (amount <> 0),
-  PRIMARY KEY (entity, fiscal_year, account, counterparty, price_year, agreed_by_both),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
+  PRIMARY KEY (entity, account, counterparty, price_year, agreed_by_both),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
 );
 ```
 

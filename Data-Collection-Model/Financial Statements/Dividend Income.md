@@ -20,7 +20,6 @@ A dividend within the group is reported by both sides, and the group compares th
 ```sql
 CREATE TABLE dividend (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   account      TEXT NOT NULL,
   payer        TEXT NOT NULL,
   receiver     TEXT NOT NULL,
@@ -28,7 +27,7 @@ CREATE TABLE dividend (
   gross        NUMERIC NOT NULL CHECK (gross > 0),
   withheld     NUMERIC NOT NULL CHECK (withheld >= 0),
   PRIMARY KEY (entity, payer, receiver, dist_date),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
   CHECK (entity IN (payer, receiver))
 );
 ```

@@ -18,28 +18,26 @@ Every Entity answers both for the Fiscal Year. An unanswered question is not a n
 ```sql
 CREATE TABLE tangible_asset (
   entity          TEXT NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
   account         TEXT NOT NULL,
   asset_group     TEXT NOT NULL,
   carrying_open   NUMERIC NOT NULL,
   carrying_close  NUMERIC NOT NULL,
   revalued_open   NUMERIC NOT NULL,
   revalued_close  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, asset_group),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
-  FOREIGN KEY (entity, fiscal_year, asset_group) REFERENCES asset_use
+  PRIMARY KEY (entity, account, asset_group),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
+  FOREIGN KEY (entity, asset_group) REFERENCES asset_use
 );
 
 CREATE TABLE revaluation (
   entity         TEXT NOT NULL,
-  fiscal_year    INTEGER NOT NULL,
   account        TEXT NOT NULL,
   asset_group    TEXT NOT NULL,
   in_equity      NUMERIC NOT NULL,
   tax_in_equity  NUMERIC NOT NULL,
   in_profit      NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, asset_group),
-  FOREIGN KEY (entity, fiscal_year, account, asset_group) REFERENCES tangible_asset
+  PRIMARY KEY (entity, account, asset_group),
+  FOREIGN KEY (entity, account, asset_group) REFERENCES tangible_asset
 );
 ```
 

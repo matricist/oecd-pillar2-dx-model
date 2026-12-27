@@ -21,7 +21,6 @@ Every Entity answers all five for the Fiscal Year. An unanswered question is not
 ```sql
 CREATE TABLE tax_charge (
   entity        TEXT NOT NULL,
-  fiscal_year   INTEGER NOT NULL,
   account       TEXT NOT NULL,
   tax           TEXT NOT NULL,
   jurisdiction  TEXT NOT NULL,
@@ -31,32 +30,30 @@ CREATE TABLE tax_charge (
   income_of     TEXT NOT NULL,
   status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
   amount        NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, tax, jurisdiction, tax_year, charged_on, income_of, status),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
+  PRIMARY KEY (entity, account, tax, jurisdiction, tax_year, charged_on, income_of, status),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
 );
 
 CREATE TABLE tax_payment (
   entity        TEXT NOT NULL,
-  fiscal_year   INTEGER NOT NULL,
   account       TEXT NOT NULL,
   tax           TEXT NOT NULL,
   jurisdiction  TEXT NOT NULL,
   tax_year      INTEGER NOT NULL,
   status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
   amount        NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, tax, jurisdiction, tax_year, status),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
+  PRIMARY KEY (entity, account, tax, jurisdiction, tax_year, status),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
 );
 
 CREATE TABLE tax_credit (
   entity        TEXT NOT NULL,
-  fiscal_year   INTEGER NOT NULL,
   account       TEXT NOT NULL,
   jurisdiction  TEXT NOT NULL,
   credit        TEXT NOT NULL,
   amount        NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, jurisdiction, credit),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  PRIMARY KEY (entity, account, jurisdiction, credit),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
   FOREIGN KEY (jurisdiction, credit) REFERENCES credit_terms
 );
 ```
