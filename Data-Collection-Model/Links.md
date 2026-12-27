@@ -6,7 +6,7 @@ How the data [from the financial statements](Model.md#subjects) and the facts ou
 
 | In the accounts | Shared key | Outside the accounts | An amount without a fact |
 | --- | --- | --- | --- |
-| `trial_balance` | `entity`, `fiscal_year` | `entity` | Ask who the company is |
+| `trial_balance` | `entity`, through `annual_cover` | `entity` | Ask who the company is |
 | `push_down` | `entity`, `acquisition` | `acquisition` | Ask for the purchase contract |
 | `dividend_received` | `payer`, `share_class`, `receiver`, on `dist_date` | `share_rights` | Ask for the holding |
 | `share_result` | `holder`, `issuer`, `share_class`, on `result_date` | `share_rights`; `share_movement` for a sale | Ask for the holding or the sale |
@@ -35,7 +35,7 @@ Is there anything in this subject for which **nothing is recorded** in your acco
 CREATE TABLE unrecorded_answer (
   entity          TEXT    NOT NULL,
   fiscal_year     INTEGER NOT NULL,
-  subject         TEXT    NOT NULL CHECK (subject IN ('entities', 'shareholdings', 'acquisitions', 'asset use', 'staff',
+  subject         TEXT    NOT NULL CHECK (subject IN ('shareholdings', 'acquisitions', 'asset use', 'staff',
                     'intragroup contracts', 'tax returns')),
   unrecorded      BOOLEAN NOT NULL,
   explanation     TEXT    NOT NULL,
@@ -46,14 +46,14 @@ CREATE TABLE unrecorded_answer (
 
 | Column | Meaning |
 | --- | --- |
-| `subject` | The file; each Entity has one row for every one of the seven |
+| `subject` | The file; each Entity has one row for every one of the six |
 | `explanation` | What it is and why nothing is recorded, `none` if there is nothing |
 
 | Check | If it fails |
 | --- | --- |
-| All seven subjects are answered | Ask again |
+| All six subjects are answered | Ask again |
 | Every fact without an amount in the accounts is covered by a yes | Ask whether the amount is missing or was never recorded |
 
 # Order
 
-Entities are loaded first, then the other facts: acquisitions, shareholdings, asset use, staff, contracts and credit terms. The trial balance follows, then the other files from the accounts, and last the tax treatment of recorded items.
+The [Company File](<File Set.md>) is loaded first, then the cover of the Annual File. Facts follow: shareholdings, asset use, staff, contracts and credit terms. Then come the trial balance, the other sheets from the accounts, and last the tax treatment of recorded items.

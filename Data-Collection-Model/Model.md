@@ -7,7 +7,7 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 | Level | Collected | Purpose |
 | --- | --- | --- |
 | [Estimate](#estimate) | Totals from the accounts, payroll costs and tangible assets | Inputs of the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
-| [Full](#full) | Trial balance, conversion entries and schedules | Separate financial statements of each Entity under the group's accounting standard, and the inputs of the full calculation |
+| [Full](#full) | Trial balance, facts for its conversion, and schedules | Separate financial statements of each Entity under the group's accounting standard, and the inputs of the full calculation |
 
 # Subjects
 
@@ -15,7 +15,7 @@ Each subject starts from accounts of the trial balance. Its rows add up to those
 
 | From the financial statements | Starts from | Outside the financial statements |
 | --- | --- | --- |
-| [Trial Balance](<Financial Statements/Trial Balance.md>) | Every account, with its conversion to the group's standard | [Entities](<Outside Financial Statements/Entities.md>) |
+| [Trial Balance](<Financial Statements/Trial Balance.md>) | Every account | [Entities](Entities.md) |
 | [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Every balance sheet account | [Acquisitions](<Outside Financial Statements/Acquisitions.md>) |
 | [Dividend Income](<Financial Statements/Dividend Income.md>) | Dividend income | [Shareholdings](<Outside Financial Statements/Shareholdings.md>), [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 | [Gains and Losses on Shares](<Financial Statements/Gains and Losses on Shares.md>) | Fair value changes, equity method, impairment, sales | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
@@ -24,6 +24,8 @@ Each subject starts from accounts of the trial balance. Its rows add up to those
 | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account for price adjustments | [Intragroup Contracts](<Outside Financial Statements/Intragroup Contracts.md>), [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 | [Current Tax](<Financial Statements/Current Tax.md>) | Current tax expense | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
 | [Deferred Tax](<Financial Statements/Deferred Tax.md>) | Deferred tax expense, assets and liabilities | [Tax Returns](<Outside Financial Statements/Tax Returns.md>) |
+
+[File Set](<File Set.md>) shows in which Excel files the tables are submitted, and when. [Entities](Entities.md) are reported once, everything else each year.
 
 Each document has the tables, the meaning of each column and the checks. Dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
 
@@ -45,7 +47,8 @@ What the group decides before the first request and applies in the same way ever
 | --- | --- |
 | Source | For each Entity, whether the data comes from its **reporting package**, the accounts it submits for the Consolidated Financial Statements, or from its **separate financial statements**. All safe harbour data of an Entity must come from the same one (Commentary, Transitional CbCR Safe Harbour, para. 68), and the Country-by-Country Report should use it too. |
 | Purchase accounting | Whether any subsidiary's accounts contain it. Such accounts are accepted for the safe harbour only under conditions (paras. 9.3 to 9.5), and the full calculation removes it. |
-| Conversion | At which level the accounts are converted to the standard of the Consolidated Financial Statements: by each Entity, or by the group on a total. See [Conversion](#conversion). |
+| Conversion | The group converts the accounts to the standard of the Consolidated Financial Statements, for each Entity and not only for a total. See [Conversion](#conversion). |
+| Reporting package | What it already contains is taken from it and not asked for again, as in [File Set](<File Set.md#nothing-is-asked-twice>) |
 | Definitions | What counts as revenue, as payroll cost, as an uncertain tax position, and which local taxes are Covered Taxes |
 | Currency | Subsidiaries report in the currency of their accounts; the group sets the exchange rates |
 | Responsibility | Who prepares, who reviews, who answers questions, and by when |
@@ -78,34 +81,33 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | Item | Detail | Where the subsidiary finds it |
 | --- | --- | --- |
 | [Trial balance](<Financial Statements/Trial Balance.md>) | Every account as recorded, before closing entries and intra-group eliminations, with its group account | General ledger, mapping of the reporting package |
-| Conversion | In the same trial balance, one column for each difference from the standard of the Consolidated Financial Statements | Conversion working papers, of the Entity or of the group |
+| Conversion questions | Facts that the group needs to convert the accounts, such as lease terms or development costs by project | Contracts, project records, actuarial reports |
 | Push-down | For every balance sheet account, whether it contains purchase accounting, as in [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) | Acquisition file |
 | Transfer pricing | For every profit or loss account, whether a price adjustment changed it, in the accounts or for tax only, as in [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) | Year-end adjustments, tax return |
 | Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
 ## Conversion
 
-The trial balance carries the conversion line by line, so its last column gives separate financial statements under the group's standard. The form, the topics and the rules on amounts that the group converts as a total are in [Trial Balance](<Financial Statements/Trial Balance.md>).
+Subsidiaries do not convert their accounts. The group does, line by line in the submitted trial balance, from the facts that it asks for. The result is separate financial statements of each Entity under the group's standard, which a conversion of the total alone cannot give. Form, questions and checks are in [Trial Balance](<Financial Statements/Trial Balance.md>).
 
 ## Schedules
 
 | Schedule | One row per | Columns | Used in |
 | --- | --- | --- | --- |
-| [Entities](<Outside Financial Statements/Entities.md>) | Company, residence, owner, change | Form, activity, currencies, tax numbers, rights of each owner, changes in the year; questions that decide what else is asked | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
+| [Entities](Entities.md) | Company, residence, owner, change | Form, activity, currencies, tax numbers, rights of each owner, changes in the year; questions that decide what else is asked | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
 | Subjects | As in the documents under [Subjects](#subjects) | From the financial statements and outside them | [Items](../GIR-Model/Input/Model.md#items), [Amounts](../GIR-Model/Input/Model.md#amounts), `tax-transfer`, `cross-border` |
 | Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value gains on assets other than shares, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
 | Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
 
 # Receiving
 
-**Form.** One file per Entity and Fiscal Year, in one template for the whole group. Amounts are in full units of the currency of the accounts, with one sign convention. The file names its source, preparer, reviewer and date.
+**Form.** The files, their sheets and the time of each are in [File Set](<File Set.md>), in one template for the whole group. Amounts are in full units of the currency of the accounts, with one sign convention.
 
 **Checks on receipt.** A file that fails one goes back to the subsidiary with the question.
 
 | Check | Shows |
 | --- | --- |
-| The trial balance and each conversion column add up to 0 | Accounts are complete |
-| Conversion columns of all Entities add up to those in the consolidated accounts | Conversion is fully traced |
+| The trial balance adds up to 0 | Accounts are complete |
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
 | Schedules add up to their accounts | Schedules are complete |

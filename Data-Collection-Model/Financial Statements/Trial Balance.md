@@ -1,12 +1,22 @@
 # Trial Balance
 
-The accounts of each subsidiary, from its own standard to the group's, as part of the [Subsidiary Data Collection Model](../Model.md). Every other file from the financial statements starts from an account of this one.
+The accounts of each subsidiary as recorded, and their conversion to the group's standard, as part of the [Subsidiary Data Collection Model](../Model.md). Every other file from the financial statements starts from an account of this one.
 
-**Facts outside the accounts:** the company itself, in [Entities](<../Outside Financial Statements/Entities.md>).
+**Facts outside the accounts:** the company itself, in [Entities](../Entities.md).
+
+# Who Does What
+
+| Part | Filled in by | File |
+| --- | --- | --- |
+| Accounts with their recorded balances | The Entity | Annual File |
+| Answers to the group's questions on the conversion | The Entity | Annual File |
+| Conversion columns | The group | [Conversion File](<../File Set.md#conversion-file>) |
+
+An Entity reports its accounts as they are, and does not convert them. The group knows its own standard, and converts every Entity in the same way. What it cannot know are the facts behind the accounts, so it asks for those.
 
 # Form
 
-One trial balance, line by line. Each account has its balance as recorded, one column for each difference between the standards, and the converted balance. An example, with debits positive and credits negative:
+The group adds the conversion to the submitted trial balance, line by line: one column for each difference between the standards, and the converted balance. An example, with debits positive and credits negative:
 
 | Account | As recorded | Development costs | Leases | Converted |
 | --- | ---: | ---: | ---: | ---: |
@@ -27,9 +37,22 @@ One trial balance, line by line. Each account has its balance as recorded, one c
 - **Deferred tax** on a difference is in the same column as the difference.
 - **The trial balance is taken before closing entries**, so income and expenses still have balances, and before the elimination of transactions between group Entities.
 
-The answers on [push-down](<Push-down Accounting.md>) and [price adjustments](<Intragroup Transactions.md>), which are asked for every account, are filled in on the same lines.
+The answers on [push-down](<Push-down Accounting.md>) and [price adjustments](<Intragroup Transactions.md>), which are asked for every account, are filled in by the Entity on the same lines.
 
-An Entity whose accounts already use the group's standard has no topic columns. Where the group converts a total, the group's accounting team fills in the topic columns for each Entity.
+An Entity whose accounts already use the group's standard has no conversion columns and gets no questions.
+
+# Questions on the Conversion
+
+The group sends its questions with the Annual File, for the topics that concern the Entity. Examples:
+
+| Topic | Facts asked for |
+| --- | --- |
+| Leases | Each contract: start, end, payments, extension options, discount rate |
+| Development costs | Costs by project, the day on which it became feasible, start and length of use |
+| Impairment | Impairments of earlier years, and whether their reason still exists |
+| Pensions | Actuarial report: obligation, plan assets, gains and losses |
+| Stock-based compensation | Plans, grant dates, vesting by instalment |
+| Inventory | Cost formula used, and the amount under the group's formula |
 
 # Tables
 
@@ -47,9 +70,9 @@ CREATE TABLE trial_balance (
   added             BOOLEAN NOT NULL,
   recorded_open     NUMERIC NOT NULL,
   recorded_close    NUMERIC NOT NULL,
-  converted_open    NUMERIC NOT NULL,
+  converted_open    NUMERIC,
   PRIMARY KEY (entity, fiscal_year, account),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES entity,
+  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover,
   CHECK (NOT added OR (recorded_open = 0 AND recorded_close = 0))
 );
 
@@ -59,11 +82,11 @@ CREATE TABLE conversion_topic (
   topic             TEXT    NOT NULL,
   difference        TEXT    NOT NULL,
   kind              TEXT    NOT NULL CHECK (kind IN ('timing', 'permanent')),
-  source            TEXT    NOT NULL CHECK (source IN ('entity', 'group, traced', 'group, allocated')),
+  source            TEXT    NOT NULL CHECK (source IN ('traced', 'allocated')),
   allocation_basis  TEXT    NOT NULL,
   PRIMARY KEY (entity, fiscal_year, topic),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES entity,
-  CHECK (source <> 'group, allocated' OR allocation_basis <> 'none')
+  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover,
+  CHECK (source <> 'allocated' OR allocation_basis <> 'none')
 );
 
 CREATE TABLE conversion (
@@ -76,6 +99,17 @@ CREATE TABLE conversion (
   FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
   FOREIGN KEY (entity, fiscal_year, topic) REFERENCES conversion_topic
 );
+
+CREATE TABLE conversion_question (
+  entity            TEXT    NOT NULL,
+  fiscal_year       INTEGER NOT NULL,
+  topic             TEXT    NOT NULL,
+  question          TEXT    NOT NULL,
+  item              TEXT    NOT NULL,
+  answer            TEXT    NOT NULL,
+  PRIMARY KEY (entity, fiscal_year, topic, question, item),
+  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
+);
 ```
 
 # Data Dictionary
@@ -86,17 +120,20 @@ Debits are positive, credits negative. Columns not listed here are [common colum
 | --- | --- | --- |
 | `trial_balance` | `account_name` | Name of the account, with an English translation if it is in another language |
 | | `group_account` | The one account of the group's chart that it belongs to |
-| | `added` | Whether the account exists only under the group's standard |
+| | `added` | Whether the group added the account because it exists only under its standard; no for every line that the Entity submits |
 | | `recorded_open`, `recorded_close` | Balance in the Entity's accounts at the start of the year and at its end; 0 at the start for income and expenses |
-| | `converted_open` | Balance at the start of the year under the group's standard |
+| | `converted_open` | Balance at the start of the year under the group's standard, filled in by the group |
 | `conversion_topic` | `topic` | Short name of the difference and heading of its column, the same for all Entities and every year |
 | | `difference` | What the two standards do differently |
 | | `kind` | `timing` if the difference reverses in later years, otherwise `permanent` |
-| | `source` | Who determined the amounts: the Entity, or the group, either traced to the Entity's own transactions or allocated from a total |
+| | `source` | `traced` if the amounts come from the Entity's own transactions, `allocated` if they are its part of a total |
 | | `allocation_basis` | How a total was allocated, `none` if it was not |
 | `conversion` | `amount` | What is added to `recorded_close` |
+| `conversion_question` | `topic`, `question` | Filled in by the group |
+| | `item` | The contract, project or plan that the answer is about, `all` if it is about none in particular |
+| | `answer` | Filled in by the Entity |
 
-The converted balance is not a column: it is `recorded_close` plus the amounts of all topics.
+`converted_open` is empty until the group has converted the Entity. The converted balance is not a column: it is `recorded_close` plus the amounts of all topics.
 
 # What the Group Decides
 
@@ -107,13 +144,23 @@ The converted balance is not a column: it is `recorded_close` plus the amounts o
 | `source` | Whether an allocated amount is accepted. An item recorded only in the consolidated accounts must be traced to its Entity (Commentary on Article 3.1.2, para. 3; Commentary on Article 4.4.1, para. 71.1). |
 | `kind` | Where converting is not reasonably practicable, Article 3.1.3 allows the Entity's own standard if it is an accepted one and the accounts are reliable; permanent differences above EUR 1 million are then still conformed |
 
-# Checks on Receipt
+# Checks
+
+On receipt from the Entity:
 
 | Check | If it fails |
 | --- | --- |
-| `recorded_open`, `recorded_close`, `converted_open` and each topic add up to 0 | Ask for the missing line |
+| `recorded_open` and `recorded_close` add up to 0 | Ask for the missing line |
 | Profit and tax as recorded agree with the financial statements | Ask for the reconciliation |
-| `recorded_open` and `converted_open` equal last year's closing balances, with last year's profit moved to equity | Ask what changed |
-| Each topic of all Entities adds up to the entry in the consolidated accounts | List the remainder with its reason |
-| A timing difference has deferred tax in its column | Ask for the tax, or why there is none |
+| `recorded_open` equals last year's `recorded_close`, with last year's profit moved to equity | Ask what changed |
 | An account used in another file has a line here | Ask for the account |
+| Every question on the conversion has an answer | Ask again |
+
+After the conversion by the group:
+
+| Check | If it fails |
+| --- | --- |
+| Each topic, and `converted_open`, add up to 0 | Find the missing line |
+| `converted_open` equals last year's converted balance, with last year's profit moved to equity | Find what changed |
+| Each topic of all Entities adds up to the entry in the consolidated accounts | List the remainder with its reason |
+| A timing difference has deferred tax in its column | Add the tax, or the reason why there is none |
