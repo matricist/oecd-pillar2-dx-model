@@ -86,7 +86,6 @@ CREATE TABLE loan_contract (
   loan           TEXT NOT NULL,
   end_date       DATE NOT NULL,
   interest_rate  NUMERIC NOT NULL,
-  lent_on_as     TEXT NOT NULL,
   PRIMARY KEY (lender, borrower, loan)
 );
 
@@ -162,7 +161,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | | `gain` | Gain recorded by the seller, loss negative; 0 for the buyer |
 | `loan_contract` | `loan` | Number of the contract, the same for both parties |
 | | `interest_rate` | Rate at the end of the year, 0 for a loan without interest |
-| | `lent_on_as` | The loan through which the borrower lent the money on, `none` if it did not |
 | `intragroup_loan` | `interest` | Interest of the year, positive for both parties; 0 for a loan without interest |
 | `price_adjustment` | `price_year` | Year whose price was changed |
 | | `amount` | Change in the profit of the Fiscal Year: increase positive |
@@ -182,7 +180,7 @@ The answer to question 5 is the column `price_adjusted` of the [Trial Balance](<
 | `asset_transfer` | Arm's length price and the buyer's carrying value for GloBE purposes (Commentary on Article 3.2.3, paras. 104.1 to 104.3); for a loss within one jurisdiction, whether to recompute it (para. 107) |
 | `price_adjustment` | Where the tax return uses the price in the accounts, no adjustment is expected unless a tax authority requires one (para. 97). A price that differs for tax is in `tax_price_adjustment`. |
 | `price_method` | Whether the price is at arm's length (Article 3.2.3) |
-| `loan_contract`, `loan_taxation` | Whether interest paid by a Low-Tax Entity is left out of its expenses (Article 3.2.7) |
+| `loan_contract`, `loan_taxation` | Whether interest paid by a Low-Tax Entity is left out of its expenses (Article 3.2.7). Loans that pass money on from one Entity to the next are found by comparing the loans of all Entities. |
 | `tax_price_adjustment` | Whether the GloBE Income of the Entity and of the counterparty changes. Unless both authorities agreed, this depends on the tax rates of the jurisdictions (Commentary on Article 3.2.3, paras. 98 to 103). For an earlier year Article 4.6.1 applies (para. 99). |
 
 Subsidiaries do not judge whether they are low-taxed or whether a price is at arm's length.

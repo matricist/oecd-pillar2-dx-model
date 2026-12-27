@@ -13,7 +13,7 @@ Every Entity answers all seven for the Fiscal Year. An unanswered question is no
 3. Did you record tax of an **earlier year**, or receive a refund?
 4. Did you record a **tax credit** or a grant given through the tax system?
 5. Is any tax of this year **not expected to be paid** within three years after its end?
-6. Does your tax return include the **income of another company or of a branch**: a controlled foreign company (CFC), a foreign permanent establishment, or an entity that your law looks through? Answer yes even if credits leave no tax to pay.
+6. Does your country tax you on the **income of another company or of a branch** before it is distributed, such as under a controlled foreign company (CFC) regime? Answer yes even if credits leave no tax to pay. For each such regime: is it **blended**, that is, does it add up the income, losses and creditable taxes of all these companies?
 7. Is there an assessment, an open audit or a tax credit for which **nothing is recorded** in your accounts?
 
 # Tables
@@ -25,7 +25,8 @@ Every Entity answers all seven for the Fiscal Year. An unanswered question is no
 | `credit_terms` | Credit | Evidence: law |
 | `tax_credit` | Account and credit | Accounts |
 | `tax_return` | Tax, country, year and status | Evidence: return, assessment |
-| `attributed_income` | Tax, other company and basket | Evidence: return, with its CFC and foreign tax credit schedules |
+| `inclusion_regime` | Regime that taxes an owner on the income of others | Evidence: law |
+| `attributed_income` | Regime, other company and basket | Evidence: return, with its schedules |
 
 ```sql
 CREATE TABLE tax_charge (
@@ -34,8 +35,7 @@ CREATE TABLE tax_charge (
   tax           TEXT NOT NULL,
   jurisdiction  TEXT NOT NULL,
   tax_year      INTEGER NOT NULL,
-  charged_on    TEXT NOT NULL CHECK (charged_on IN ('own income', 'dividend', 'deemed distribution', 'permanent establishment',
-                     'controlled foreign company', 'transparent entity', 'sale of shares', 'other')),
+  charged_on    TEXT NOT NULL CHECK (charged_on IN ('own income', 'income of another company', 'distribution', 'gain on shares', 'other')),
   income_of     TEXT NOT NULL,
   status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
   amount        NUMERIC NOT NULL,
@@ -88,20 +88,29 @@ CREATE TABLE tax_return (
   FOREIGN KEY (entity) REFERENCES entity
 );
 
+CREATE TABLE inclusion_regime (
+  jurisdiction  TEXT NOT NULL,
+  regime        TEXT NOT NULL,
+  tax           TEXT NOT NULL,
+  applies_to    TEXT NOT NULL CHECK (applies_to IN ('controlled foreign company', 'permanent establishment', 'transparent entity')),
+  blended       BOOLEAN NOT NULL,
+  tax_rate      NUMERIC NOT NULL CHECK (tax_rate BETWEEN 0 AND 1),
+  PRIMARY KEY (jurisdiction, regime)
+);
+
 CREATE TABLE attributed_income (
   entity        TEXT NOT NULL,
-  tax           TEXT NOT NULL,
   jurisdiction  TEXT NOT NULL,
+  regime        TEXT NOT NULL,
   tax_year      INTEGER NOT NULL,
-  charged_on    TEXT NOT NULL CHECK (charged_on IN ('controlled foreign company', 'permanent establishment', 'transparent entity')),
   income_of     TEXT NOT NULL,
   basket        TEXT NOT NULL,
   income        NUMERIC NOT NULL,
   passive       NUMERIC NOT NULL CHECK (passive >= 0),
-  tax_rate      NUMERIC NOT NULL CHECK (tax_rate BETWEEN 0 AND 1),
   creditable    NUMERIC NOT NULL CHECK (creditable >= 0),
-  PRIMARY KEY (entity, tax, jurisdiction, tax_year, charged_on, income_of, basket),
+  PRIMARY KEY (entity, jurisdiction, regime, tax_year, income_of, basket),
   FOREIGN KEY (entity) REFERENCES meta,
+  FOREIGN KEY (jurisdiction, regime) REFERENCES inclusion_regime,
   CHECK (entity <> income_of)
 );
 ```
@@ -116,7 +125,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | | `jurisdiction` | Country that charges the tax or grants the credit |
 | | `tax_year` | Year to which the tax relates, which may differ from the year in which it is recorded |
 | | `status` | `uncertain` for a tax position that the authority may not accept; `late` for tax not expected to be paid within three years after the end of the year; otherwise `normal` |
-| `tax_charge` | `charged_on`, `income_of` | The income that was taxed, and the company that earned or distributed it. A charge computed on the income of several companies as one total has `several`. A charge on the Entity's own income that also covers income of others stays `own income`. |
+| `tax_charge` | `charged_on`, `income_of` | The income that was taxed, and the company that earned or distributed it. `distribution` includes deemed distributions. Tax of a blended regime, charged on one total, has `several` in `income_of`. A charge on the Entity's own income that also covers income of others stays `own income`. |
 | | `amount` | Expense positive, income negative |
 | `tax_payment` | `amount` | Payment positive, refund negative |
 | `credit_terms` | `cash_years` | Years after which an unused credit must be paid in cash or an equivalent; empty if it never is |
@@ -125,16 +134,20 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `tax_return` | `tax`, `jurisdiction`, `tax_year` | As in `tax_charge`, so that charge and return meet |
 | | `status` | One row at closing, one when filed, and one for each later assessment |
 | | `tax_group` | Name of the tax consolidation group, `none` if the Entity files alone |
-| `attributed_income` | `income_of` | The company or branch whose income is taxed in the hands of the Entity, in or outside the group. One row for each, also where the tax is computed on their total. |
-| | `basket` | Name of the category of income within which credits may be used for one another, such as that of the CFC regime; `none` if the law does not allow that |
+| `inclusion_regime` | `regime` | Name of the regime in its own law |
+| | `tax` | The tax it is part of, as in `tax_charge` |
+| | `applies_to` | Whose income the owner is taxed on |
+| | `blended` | Whether it adds up the income, losses and creditable taxes of all companies under it, instead of taxing the income of each |
+| | `tax_rate` | Rate that applies to this income, after any deduction given for it |
+| `attributed_income` | `income_of` | The company or branch whose income is taxed in the hands of the Entity, in or outside the group. One row for each, also where the regime is blended. |
+| | `basket` | Name of the category of income within which credits may be used for one another, `none` if the law does not allow that |
 | | `income` | The Entity's share of that income as the return includes it, before any deduction or credit for foreign tax; a loss that the law sets off is negative |
 | | `passive` | Part of it that is dividends, interest, rent, royalties, annuities, or gains on property that produces them |
-| | `tax_rate` | Rate that the law applies to this income, after any deduction given for it |
-| | `creditable` | Foreign tax on this income that the law allows as a credit, including a domestic minimum top-up tax where it does |
+| | `creditable` | Foreign tax on this income that the law allows as a credit |
 
 Whether a tax is recorded as income tax, as an operating expense or in equity follows from its account.
 
-The Entity does not work out how much tax falls on each company. The group does, from these rows and the return.
+The Entity does not work out how much tax falls on each company. The group does, from these rows and the return. Examples of regimes are in the [Guide](<Current Tax Guide.md>).
 
 How the return treats single items is reported with them: in [Dividends and Shares](<Dividends and Shares.md>), [Intragroup Transactions](<Intragroup Transactions.md>) and [Deferred Tax](<Deferred Tax.md>).
 
@@ -150,7 +163,7 @@ How the return treats single items is reported with them: in [Dividends and Shar
 | `tax_year` | Whether a change in an earlier year's tax belongs to this year or leads to a recalculation (Article 4.6.1) |
 | `attributed_income` | How much of the tax is allocated to each company (Article 4.3.2(a), (c) and (d)). Where credits are used across companies, the four steps of the cross-crediting mechanism apply (Commentary on Article 4.3.2, paras. 52 to 53). |
 | `passive` | Tax on Passive Income of a CFC or an entity looked through is allocated only up to the Top-up Tax Percentage of its jurisdiction; the rest stays with the owner (Article 4.3.3) |
-| `income`, where a CFC regime adds up all CFCs and its rate threshold is below 15%, such as GILTI | The tax is allocated by a formula of its own, for Fiscal Years that begin on or before 31 December 2025 and end on or before 30 June 2027. Companies outside the group take their part (Commentary on Article 4.3.2(c), paras. 58.1 to 58.7). |
+| `blended` | Which method allocates the tax, and whether deferred tax counts, as in the [Guide](<Current Tax Guide.md>) |
 | `credit_terms` | Whether the credit counts as income or lowers the tax (Articles 3.2.4 and 4.1.2(d)) |
 
 # Checks on Receipt
@@ -161,8 +174,9 @@ How the return treats single items is reported with them: in [Dividends and Shar
 | Charges in the income tax accounts add up to the current tax expense in the trial balance | Ask for the missing tax |
 | The charge for the year agrees with `tax_due` of the return | Ask for the reconciliation |
 | A filed or assessed return that differs from the estimate has a charge for that `tax_year` | Ask when the difference will be recorded |
-| Charges on a `dividend` have a dividend from the same company | Ask for the dividend |
-| Every charge on a `controlled foreign company`, `permanent establishment` or `transparent entity` has rows in `attributed_income` | Ask for the CFC or foreign tax credit schedule |
-| `income` and `creditable` agree with the schedules of the return | Ask for the schedule |
+| Charges on a `distribution` have a dividend from the same company, unless it was a deemed distribution | Ask for the dividend |
+| Every charge on `income of another company` has rows in `attributed_income` | Ask for the schedules of the return |
+| All Entities in one country describe a regime in the same way | Ask them for the law |
+| `income` and `creditable` agree with the schedules of the return | Ask for the schedules |
 | Every permanent establishment in [Entities](Entities.md), and every company taxed in the hands of its owners, is in `attributed_income` of its owner | Ask how the owner's country taxes it, such as by exemption |
 | Charges less payments explain the change in the tax payable | Ask for the missing payment |

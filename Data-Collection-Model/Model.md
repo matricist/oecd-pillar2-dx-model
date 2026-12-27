@@ -22,7 +22,7 @@ Each subject starts from accounts of the trial balance. Its document holds both 
 | [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Use, place, leases |
 | [Payroll](Payroll.md) | Staff costs, in expenses and in assets | Number of staff, where they work |
 | [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account, for price adjustments | Contracts, taxation of the transaction |
-| [Current Tax](<Current Tax.md>) | Current tax expense | Returns, income of CFCs and branches taxed there, terms of credits |
+| [Current Tax](<Current Tax.md>) | Current tax expense | Returns, income of others taxed there, terms of credits |
 | [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Tax losses |
 
 Each document states for every table what it is **checked against**, since the two kinds of data are checked in different ways:
@@ -36,7 +36,7 @@ Each document states for every table what it is **checked against**, since the t
 
 The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) are reported once, everything else each year.
 
-Each document has the questions, the tables, the meaning of each column and the checks. Dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
+Each document has the questions, the tables, the meaning of each column and the checks. The tables stay general: they name no country and no single regime. Cases, examples and what the group decides from them are in guides, so far for [dividends and shares](<Dividends and Shares Guide.md>) and [current tax](<Current Tax Guide.md>).
 
 ## Common Columns
 

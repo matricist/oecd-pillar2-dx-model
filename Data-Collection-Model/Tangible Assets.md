@@ -17,7 +17,6 @@ Every Entity answers all three for the Fiscal Year. An unanswered question is no
 | Table | One row per | Checked against |
 | --- | --- | --- |
 | `asset_use` | Asset group | Evidence: fixed asset register, lease |
-| `asset_leased_out` | Asset group and lessee | Evidence: lease |
 | `tangible_asset` | Account and asset group | Accounts |
 | `revaluation` | Account and revalued asset group | Accounts |
 
@@ -30,17 +29,6 @@ CREATE TABLE asset_use (
   time_there    NUMERIC NOT NULL CHECK (time_there > 0 AND time_there <= 1),
   PRIMARY KEY (entity, asset_group),
   FOREIGN KEY (entity) REFERENCES meta
-);
-
-CREATE TABLE asset_leased_out (
-  entity          TEXT NOT NULL,
-  asset_group     TEXT NOT NULL,
-  lessee          TEXT NOT NULL,
-  short_term      BOOLEAN NOT NULL,
-  payments_open   NUMERIC NOT NULL,
-  payments_close  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, asset_group, lessee),
-  FOREIGN KEY (entity, asset_group) REFERENCES asset_use
 );
 
 CREATE TABLE tangible_asset (
@@ -76,8 +64,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | --- | --- | --- |
 | `asset_use` | `used_for` | Property held to earn rent or to gain in value is `investment`. An asset used partly by the Entity and partly leased out is split between two groups, for example by floor area. |
 | | `jurisdiction`, `time_there` | Where the assets are, and the part of the year they were there |
-| `asset_leased_out` | `short_term` | Leased several times in the year for 30 days or less on average |
-| | `payments_open`, `payments_close` | Payments still due under the lease at the start and end of the year, not discounted |
 | `tangible_asset` | `asset_group` | Assets with the same account and the same facts in `asset_use`. It keeps its name from year to year. |
 | | `carrying_open`, `carrying_close` | Carrying value at the start and end of the year |
 | | `revalued_open`, `revalued_close` | Part of it that exists only because of revaluation, 0 under the cost model |
@@ -93,7 +79,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `revalued_open`, `revalued_close` | Left out of the Substance-based Income Exclusion (Commentary on Article 5.3.5, para. 52) |
 | `jurisdiction`, `time_there` | Full value if an asset is in the Entity's jurisdiction for more than half of the year, otherwise the part of the time it was there (Commentary on Article 5.3.4, para. 38.1) |
 | `used_for` | Investment property, assets held for sale and shipping assets are left out (Article 5.3.4) |
-| `asset_leased_out` | How much of an asset under an operating lease the lessor may count (Commentary on Article 5.3.4, para. 43.5) |
+| `used_for` is `leased out` | How much of an asset under an operating lease the lessor may count (Commentary on Article 5.3.4, para. 43.5). The group asks for the lease only where this matters. |
 
 **From the group's accounting team.** The exclusion uses the values in the Consolidated Financial Statements: with purchase accounting, and without the profit on sales between group Entities (Commentary on Article 5.3.5, para. 49). What a subsidiary has recorded itself is in [Acquisitions](Acquisitions.md). The accounting team reports the entries held in the consolidation by Entity and `asset_group`, at the start and end of the year.
 
@@ -106,4 +92,3 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | The change of `revalued_close` agrees with `revaluation` | Ask for the valuation report |
 | Opening values equal last year's closing values | Ask what changed |
 | Every asset group in `asset_use` is in `tangible_asset`, unless nothing is recorded for it | Ask for the fixed asset register |
-| Every group with `leased out` has a row in `asset_leased_out` | Ask for the lease |

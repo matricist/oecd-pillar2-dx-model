@@ -17,7 +17,7 @@ How the tables checked against the accounts and those checked against evidence (
 | `intragroup_loan` | `lender`, `borrower`, `loan` | `loan_contract` | Ask for the contract |
 | `tax_credit` | `jurisdiction`, `credit` | `credit_terms` | Ask for the law |
 | `tax_charge` | `entity`, `tax`, `jurisdiction`, `tax_year` | `tax_return` | Ask for the return, unless the tax has none, such as tax withheld |
-| `tax_charge` on the income of a CFC, permanent establishment or transparent entity | `entity`, `tax`, `jurisdiction`, `tax_year`, `charged_on` | `attributed_income` | Ask for the schedules of the return |
+| `tax_charge` on `income of another company` | `entity`, `tax`, `jurisdiction`, `tax_year` | `attributed_income`, through its regime | Ask for the schedules of the return |
 | `deferred_tax` with cause `tax loss` | `entity` | `tax_loss` | Ask for the return |
 
 Every table checked against the accounts refers to a line of `trial_balance` by `entity` and `account`; `deferred_tax_movement` does so through its item.

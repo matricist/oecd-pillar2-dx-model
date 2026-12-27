@@ -50,7 +50,6 @@ Sheets marked **E** are also used for the Estimate.
 | Share rights | `share_rights` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Share movements | `share_movement` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Asset use **E** | `asset_use` | [Tangible Assets](<Tangible Assets.md>) |
-| Assets leased out | `asset_leased_out` | [Tangible Assets](<Tangible Assets.md>) |
 | Tangible assets **E** | `tangible_asset` | [Tangible Assets](<Tangible Assets.md>) |
 | Revaluations | `revaluation` | [Tangible Assets](<Tangible Assets.md>) |
 | Staff **E** | `staff_group` | [Payroll](Payroll.md) |
@@ -74,7 +73,8 @@ Sheets marked **E** are also used for the Estimate.
 | Sheet | Table | Document |
 | --- | --- | --- |
 | Tax return | `tax_return` | [Current Tax](<Current Tax.md>) |
-| Income of other companies | `attributed_income` | [Current Tax](<Current Tax.md>) |
+| Regimes on income of others | `inclusion_regime` | [Current Tax](<Current Tax.md>) |
+| Income of others | `attributed_income` | [Current Tax](<Current Tax.md>) |
 | Credit terms | `credit_terms` | [Current Tax](<Current Tax.md>) |
 | Tax losses | `tax_loss` | [Deferred Tax](<Deferred Tax.md>) |
 | Tax on dividends | `dividend_taxation` | [Dividends and Shares](<Dividends and Shares.md>) |
