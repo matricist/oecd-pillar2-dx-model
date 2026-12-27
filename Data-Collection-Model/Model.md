@@ -1,128 +1,88 @@
 # Subsidiary Data Collection Model
 
-How the data that each subsidiary reports becomes the input of the [Taxing Rights Model](../Taxing-Rights-Model/Workflow.md) and of the [GIR Model](../GIR-Model/Input/Model.md). Notation is that of [Notation](../Taxing-Rights-Model/Notation.md). Subsidiaries report facts from their accounts; the group makes every GloBE calculation.
+Which data the group collects from its subsidiaries for Pillar Two, and how. The calculations are in the [Taxing Rights Model](../Taxing-Rights-Model/Workflow.md) and the [GIR Model](../GIR-Model/Input/Model.md); this model ends where their inputs begin.
 
-Data is collected at two levels:
+Subsidiaries report facts from their accounts and records. They make no GloBE adjustment, election or calculation.
 
-| Level | Reported | Answers |
+| Level | Collected | Purpose |
 | --- | --- | --- |
-| [Estimate](#estimate) | Totals, payroll costs and tangible assets | Which jurisdictions are likely to pass the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
-| [Full](#full) | Trial balance, conversion entries and schedules | The Entity's separate financial statements under the group's accounting standard, and its GloBE inputs |
+| [Estimate](#estimate) | Totals from the accounts, payroll costs and tangible assets | Inputs of the [Transitional CbCR Safe Harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md>) |
+| [Full](#full) | Trial balance, conversion entries and schedules | Separate financial statements of each Entity under the group's accounting standard, and the inputs of the full calculation |
 
 # Policies
 
-What the group decides once, before the first request, and applies in the same way every year:
+What the group decides before the first request and applies in the same way every year:
 
 | Policy | Decision |
 | --- | --- |
-| Source | For each Entity, one source for all its Estimate data and for the Country-by-Country Report: its **reporting package**, the accounts it submits for the Consolidated Financial Statements, or its **separate financial statements** (Commentary, Transitional CbCR Safe Harbour, paras. 9 and 68). An Entity that mixes the two disqualifies its Tested Jurisdiction. |
-| Purchase accounting | Whether any subsidiary's accounts contain it, since such accounts qualify only under conditions (paras. 9.3 to 9.5) |
-| Definitions | What counts as revenue, as an uncertain tax position, as a Covered Tax for each local tax, and as payroll cost |
-| Exchange rates | Which rate translates which amount |
-| Responsibility | Who reports, who reviews, and by when |
+| Source | For each Entity, whether the data comes from its **reporting package**, the accounts it submits for the Consolidated Financial Statements, or from its **separate financial statements**. All safe harbour data of an Entity must come from the same one (Commentary, Transitional CbCR Safe Harbour, para. 68), and the Country-by-Country Report should use it too. |
+| Purchase accounting | Whether any subsidiary's accounts contain it. Such accounts are accepted for the safe harbour only under conditions (paras. 9.3 to 9.5), and the full calculation removes it. |
+| Definitions | What counts as revenue, as payroll cost, as an uncertain tax position, and which local taxes are Covered Taxes |
+| Currency | Subsidiaries report in the currency of their accounts; the group sets the exchange rates |
+| Responsibility | Who prepares, who reviews, who answers questions, and by when |
 
 # Estimate
 
-## Input
+Every Entity reports every item. An item that does not exist is reported as zero, not left empty.
 
-Per Entity, for the Fiscal Year, in the currency of its accounts:
+| Item | Detail | Where the subsidiary finds it |
+| --- | --- | --- |
+| Total revenue | One amount | Income statement |
+| Profit or loss before income tax | One amount | Income statement |
+| Income tax expense | Current and deferred apart | Income statement, tax note |
+| Dividends from group Entities | By paying Entity: amount included in revenue and in profit, and the income tax expense on it | Investment income account, dividend resolutions |
+| Taxes that are not Covered Taxes | By tax: name, amount included in income tax expense | Tax note, tax accounts |
+| Uncertain tax positions | By position: year, amount included in income tax expense | Tax provision working paper |
+| Payroll costs | Wages and salaries; benefits, such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control. Apart: the part capitalised into tangible assets | Payroll ledger, expense accounts |
+| Tangible assets, start and end of the year | Carrying value of land and buildings; machinery and other equipment; natural resources, with government licences to use them; right-of-use assets. Apart: property held for sale, lease or investment | Fixed asset register, lease schedule |
+| Employees | Number | Payroll records |
 
-| Symbol | Meaning |
-| --- | --- |
-| $\mathbf{rev}^{0},\mathbf{pbt}^{0}$ | Total revenue; profit or loss before income tax |
-| $\mathbf{tax}^{0}$ | Income tax expense, current and deferred |
-| $\mathbf{div}$ | Dividends from other Constituent Entities included in $\mathbf{rev}^{0}$ and $\mathbf{pbt}^{0}$ |
-| $\mathbf{div\text{-}tax}$ | Income tax expense on those dividends |
-| $\mathbf{tax\text{-}out}$ | Part of $\mathbf{tax}^{0}$ that is not a Covered Tax or relates to an uncertain tax position |
-| $\mathbf{Pay}$ | Payroll costs, one column each: wages and salaries; benefits such as health insurance and pension contributions; employer social security contributions and payroll taxes; independent contractors under the group's direction and control |
-| $\mathbf{pay\text{-}cap}$ | Part of $\mathbf{Pay}$ capitalised into tangible assets of $\mathbf{Tan}$ |
-| $\mathbf{Tan}_{0},\mathbf{Tan}_{1}$ | Carrying value of tangible assets at the start and at the end of the year, one column each: land and buildings; machinery and other equipment; natural resources, with government licences to use them; right-of-use assets. Without property held for sale, lease or investment |
-| $\mathbf{emp}$ | Number of employees |
-| $\mathbf{fx}$ | Rate into the presentation currency, set by the group |
-
-$\mathbf{Pay}$ and $\mathbf{Tan}$ cover employees and assets in the Entity's own jurisdiction (Articles 5.3.3 and 5.3.4); those elsewhere, and those of International Shipping, are reported apart. Every Entity reports them, also where its jurisdiction passes without them: the columns show how its substance is made up, and the Full level needs the same data.
-
-## Output
-
-$$
-\begin{aligned}
-\mathbf{rev}&:=\mathbf{fx}\odot(\mathbf{rev}^{0}-\mathbf{div})\\
-\mathbf{pbt}&:=\mathbf{fx}\odot(\mathbf{pbt}^{0}-\mathbf{div})\\
-\mathbf{tax}&:=\mathbf{fx}\odot(\mathbf{tax}^{0}-\mathbf{div\text{-}tax}-\mathbf{tax\text{-}out})\\
-\mathbf{sbie}&:=\mathbf{fx}\odot\left(\rho_{p}\,(\mathbf{Pay}\times\mathbf{1}-\mathbf{pay\text{-}cap})+\tfrac{1}{2}\rho_{t}\,(\mathbf{Tan}_{0}+\mathbf{Tan}_{1})\times\mathbf{1}\right)
-\end{aligned}
-$$
-
-A Country-by-Country Report leaves dividends from other Constituent Entities out of revenue and profit (OECD, Guidance on the Implementation of Country-by-Country Reporting, question 7.1), and the tax on them out of tax (question 7.2). An intra-group payment that the payer books as an expense is not in $\mathbf{div}$: it stays in (Commentary, Transitional CbCR Safe Harbour, para. 82).
-
-$\rho_{p}$ and $\rho_{t}$ are the rates of the Fiscal Year (Article 9.2): 9.4% and 7.4% for years beginning in 2026, 9.2% and 7.2% for 2027.
-
-## Result
-
-All three tests of the [safe harbour](<../Taxing-Rights-Model/Transitional CbCR Safe Harbours Test.md#calculation>) can be made. The Full level is needed for the Tested Jurisdictions that fail them all or are already out:
-
-$$
-\mathbf{full}:=\neg\mathbf{pass}\lor\mathbf{once\text{-}out}
-$$
-
-## Limits
-
-- An estimate from one [source](#policies) does not show the result of a Country-by-Country Report made from the other.
-- A Simplified ETR below the Transition Rate is not a GloBE ETR (para. 20). It says that a calculation is needed, not how much Top-up Tax is due.
+- **Dividends** are asked for because a Country-by-Country Report leaves them, and the tax on them, out (OECD, Guidance on the Implementation of Country-by-Country Reporting, questions 7.1 and 7.2). A payment that the paying Entity books as an expense is not reported here (Commentary, Transitional CbCR Safe Harbour, para. 82).
+- **Payroll costs and tangible assets** are asked for even where a jurisdiction passes the safe harbour without them, so that the group knows how the substance of each Entity is made up. Employees and assets in another jurisdiction are reported apart, with that jurisdiction (Articles 5.3.3 and 5.3.4).
 
 # Full
 
-## Input
+Required where a jurisdiction does not qualify for the safe harbour. The group may ask every Entity for it.
 
-Entity $i$ has $A_i$ accounts of its own; the group chart has $A$ accounts. Debits are positive, credits negative.
+## Accounts
 
-| Symbol | Type | Meaning |
+| Item | Detail | Where the subsidiary finds it |
 | --- | --- | --- |
-| $\mathbf{tb}_i$ | $\mathbb{R}^{A_i}$ | Trial balance before closing entries, under the Entity's own accounting standard |
-| $\mathbf{Map}_i$ | $\{0,1\}^{A_i\times A}$ | The group account of each account |
-| $\mathbf{conv}_i$ | $\mathbb{R}^{A}$ | Entries that convert the accounts to the standard of the UPE's Consolidated Financial Statements, with their deferred tax |
-| $\mathbf{fx}_i$ | $\mathbb{R}_{>0}^{A}$ | Rate of each group account into the presentation currency, set by the group |
-| $\mathbf{pl},\mathbf{ct},\mathbf{dt}$ | $\{0,1\}^{A}$ | Group accounts of profit or loss, of current tax expense and of deferred tax expense; $\mathbf{pl}$ includes the other two |
+| Trial balance | Every account with its code, name, opening balance, movement and closing balance, before closing entries and intra-group eliminations | General ledger |
+| Account mapping | The group account of each local account | Mapping of the reporting package, or made once with the group |
+| Conversion entries | Each difference between the local standard and that of the Consolidated Financial Statements: accounts, amount, deferred tax, reason | Reporting package, conversion working papers |
+| Purchase accounting | Entries pushed down into the accounts: acquisition, asset, amount, deferred tax | Acquisition file |
+| Financial statements | The separate financial statements, and the audit report where there is one | Finance team |
 
-Schedules give what a trial balance does not show:
+Trial balance and conversion entries together give separate financial statements under the group's standard. An Entity whose reporting package already uses that standard has no conversion entries to report. Where conversion is not reasonably practicable, the Entity gives the reason and lists the permanent differences, as Article 3.1.3 sets conditions for using its own standard.
 
-| Schedule | Content | For |
-| --- | --- | --- |
-| Entity | Name, TINs, jurisdiction, direct owners and their interests, changes during the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins), `change` |
-| Current tax | By tax: Covered Tax or not, year it relates to, uncertain positions, tax on income outside profit or loss | $\mathbf{Tax}^{+},\mathbf{Tax}^{-}$, `tax-transfer` |
-| Deferred tax | By temporary difference: opening and closing balance, tax rate, unrecognised amounts, expected reversal | $\mathbf{Def}^{+},\mathbf{Def}^{-},\mathbf{Def}^{hi},\mathbf{Def}^{lo}$ |
-| Shareholdings | By holding: interest, holding period, dividends, gains and losses | Excluded Dividends and Excluded Equity Gain or Loss in $\mathbf{Inc}^{+},\mathbf{Inc}^{-}$ |
-| Other income items | The remaining adjustments of Article 3.2, and transactions with group members at their price | $\mathbf{Inc}^{+},\mathbf{Inc}^{-}$, `cross-border` |
-| Substance | As at the [Estimate](#input) level, by jurisdiction where some are elsewhere | $\mathbf{payroll},\mathbf{tangible},\mathbf{emp},\mathbf{tan}$ |
-| Shipping | Only where there is International Shipping Income | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
+## Schedules
 
-Elections, legislation and balances carried forward are kept by the group, not reported by subsidiaries.
+| Schedule | One row per | Columns | Used in |
+| --- | --- | --- | --- |
+| Entity | Entity and owner | Name, tax identification numbers, jurisdiction, legal form, direct interest, date and content of changes in the year | [Entities](../GIR-Model/Input/Model.md#entities), [TINs](../GIR-Model/Input/Model.md#tins) |
+| Current tax | Tax and year it relates to | Amount, account, uncertain or not, income it was charged on | [Items](../GIR-Model/Input/Model.md#items), `tax-transfer` |
+| Deferred tax | Temporary difference | Opening and closing balance, movement in profit or loss, tax rate, unrecognised amount, expected year of reversal | [Items](../GIR-Model/Input/Model.md#items) |
+| Shareholdings | Holding | Interest, date acquired, accounting method, dividends, gains and losses | [Items](../GIR-Model/Input/Model.md#items) |
+| Transactions with the group | Counterparty and kind | Amount, account, how the price was set | [Items](../GIR-Model/Input/Model.md#items), `cross-border` |
+| Other income items | Item | The facts behind each adjustment of Article 3.2: stock-based compensation, fair value and revaluation gains, disposals of immovable property, fines, prior-year errors, accrued pension expense | [Items](../GIR-Model/Input/Model.md#items) |
+| Substance | As in the Estimate | The Estimate items, brought into line with the final accounts | [Amounts](../GIR-Model/Input/Model.md#amounts) |
+| Shipping | Activity | Revenue, costs, payroll, assets and tax, only where there is international shipping | [International Shipping](../GIR-Model/Input/Model.md#international-shipping) |
 
-## Output
+# Receiving
 
-**Separate financial statements under the group's standard**, before consolidation. Row $i$ of $\mathbf{TB}\in\mathbb{R}^{N\times A}$ is
+**Form.** One file per Entity and Fiscal Year, in one template for the whole group. Amounts are in full units of the currency of the accounts, with one sign convention. The file names its source, preparer, reviewer and date.
 
-$$
-\boxed{(\mathbf{TB})_{i,:}:=\left(\mathbf{tb}_i^{T}\times\mathbf{Map}_i+\mathbf{conv}_i^{T}\right)\odot\mathbf{fx}_i^{T}}
-$$
+**Checks on receipt.** A file that fails one goes back to the subsidiary with the question.
 
-**Accounting amounts**
-
-$$
-\mathbf{fanil}:=-\mathbf{TB}\times\mathbf{pl},\qquad\mathbf{income\text{-}tax}:=\mathbf{TB}\times\mathbf{ct},\qquad\mathbf{defer\text{-}expense}:=\mathbf{TB}\times\mathbf{dt}
-$$
-
-Profit before income tax is $\mathbf{fanil}+\mathbf{income\text{-}tax}+\mathbf{defer\text{-}expense}$. The schedules, translated in the same way, give the other atoms, and [Derived Amounts](../GIR-Model/Input/Model.md#derived-amounts) leads from there to GloBE Income and Adjusted Covered Taxes.
-
-- $\mathbf{fanil}$ is taken before intra-group eliminations and without purchase accounting (Commentary on Article 3.1.2, para. 3). Purchase accounting that a subsidiary has pushed down into its accounts is therefore reported apart, so that it can be removed.
-- Where conversion is not reasonably practicable, Article 3.1.3 allows the Entity's own standard: it must be an accepted standard and reliable, and permanent differences above EUR 1 million in total must be adjusted (Commentary on Article 3.1.3, paras. 13 to 16). Then $\mathbf{conv}_i$ holds only those adjustments.
-
-## Constraints
-
-| Constraint | Reason |
+| Check | Shows |
 | --- | --- |
-| $\mathbf{1}^{T}\times\mathbf{tb}_i=0$ and $\mathbf{1}^{T}\times\mathbf{conv}_i=0$ | Debits equal credits. |
-| $\mathbf{Map}_i\times\mathbf{1}_A=\mathbf{1}_{A_i}$ | Every account has one group account. |
-| The profit in $\mathbf{tb}_i$ is that of the Entity's separate financial statements | Nothing is left out. |
-| The current and deferred tax schedules add up to $\mathbf{income\text{-}tax}$ and $\mathbf{defer\text{-}expense}$ | The schedules explain the accounts. |
-| A dividend or charge between two Entities is reported by both, with the same amount before translation differences | Each side checks the other. |
+| Trial balance and conversion entries each balance | Accounts are complete |
+| Every local account has one group account | Mapping is complete |
+| Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
+| Schedules add up to their accounts | Schedules are complete |
+| Opening balances equal last year's closing balances | Nothing changed in between |
+| Dividends and transactions reported by both Entities agree | Each side confirms the other |
+| Large changes from last year have an explanation | Errors that the other checks miss |
+
+**Status.** Each item of each Entity is recorded as reported, estimated, or not available. An estimated item states its method; one that is not available states the reason, who follows it up, and the date it is expected.
