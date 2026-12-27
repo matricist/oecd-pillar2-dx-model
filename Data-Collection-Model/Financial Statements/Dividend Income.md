@@ -16,43 +16,20 @@ Every Entity answers both for the Fiscal Year. An unanswered question is not a n
 A dividend within the group is reported by both sides, and the group compares the two.
 
 # Tables
+
 ```sql
-CREATE TABLE dividend_answer (
-  entity          TEXT    NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
-  received        BOOLEAN NOT NULL,
-  distributed     BOOLEAN NOT NULL,
-  PRIMARY KEY (entity, fiscal_year)
-);
-
-CREATE TABLE dividend_received (
-  payer           TEXT    NOT NULL,
-  share_class     TEXT    NOT NULL,
-  dist_date       DATE    NOT NULL,
-  receiver        TEXT    NOT NULL,
-  kind            TEXT    NOT NULL CHECK (kind IN ('cash', 'in kind')),
-  fiscal_year     INTEGER NOT NULL,
-  currency        TEXT    NOT NULL,
-  gross           NUMERIC NOT NULL CHECK (gross > 0),
-  withheld        NUMERIC NOT NULL CHECK (withheld >= 0),
-  account         TEXT    NOT NULL,
-  PRIMARY KEY (payer, share_class, dist_date, receiver, kind),
-  FOREIGN KEY (receiver, fiscal_year) REFERENCES dividend_answer (entity, fiscal_year)
-);
-
-CREATE TABLE dividend_distributed (
-  payer           TEXT    NOT NULL,
-  share_class     TEXT    NOT NULL,
-  dist_date       DATE    NOT NULL,
-  receiver        TEXT    NOT NULL,
-  kind            TEXT    NOT NULL CHECK (kind IN ('cash', 'in kind')),
-  fiscal_year     INTEGER NOT NULL,
-  currency        TEXT    NOT NULL,
-  gross           NUMERIC NOT NULL CHECK (gross > 0),
-  withheld        NUMERIC NOT NULL CHECK (withheld >= 0),
-  account         TEXT    NOT NULL,
-  PRIMARY KEY (payer, share_class, dist_date, receiver, kind),
-  FOREIGN KEY (payer, fiscal_year) REFERENCES dividend_answer (entity, fiscal_year)
+CREATE TABLE dividend (
+  entity       TEXT NOT NULL,
+  fiscal_year  INTEGER NOT NULL,
+  account      TEXT NOT NULL,
+  payer        TEXT NOT NULL,
+  receiver     TEXT NOT NULL,
+  dist_date    DATE NOT NULL,
+  gross        NUMERIC NOT NULL CHECK (gross > 0),
+  withheld     NUMERIC NOT NULL CHECK (withheld >= 0),
+  PRIMARY KEY (entity, payer, receiver, dist_date),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  CHECK (entity IN (payer, receiver))
 );
 ```
 
@@ -62,8 +39,9 @@ Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
-| `dividend_received`, `dividend_distributed` | `dist_date` | Date of the distribution, the same for both sides |
-| | `gross` | Amount before tax withheld; for a dividend in kind, the value in the accounts |
+| `dividend` | `entity` | The company that reports the row: the receiver or the payer |
+| | `dist_date` | Date of the distribution, the same for both |
+| | `gross` | Amount before tax withheld |
 | | `withheld` | Tax withheld at source, 0 if none |
 
 # Checks on Receipt
@@ -74,5 +52,5 @@ Columns not listed here are [common columns](../Model.md#common-columns).
 | Dividends received add up to the dividend income accounts of the trial balance | Ask for the missing dividend |
 | Every company that paid a dividend is in [Shareholdings](<../Outside Financial Statements/Shareholdings.md>) for that date | Ask for the holding |
 | Each dividend between group Entities has a row from both sides | Ask the side that did not report it |
-| Both sides report the same gross amount, currency and tax withheld | Ask both for the resolution and the tax receipt |
+| Both sides report the same gross amount and tax withheld, at the exchange rate of the day | Ask both for the resolution and the tax receipt |
 | Both sides record the dividend in the same Fiscal Year | Not an error by itself: keep both years, and ask for the reason |

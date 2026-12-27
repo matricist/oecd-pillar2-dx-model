@@ -19,21 +19,24 @@ It is the same trial balance that is used for the Consolidated Financial Stateme
 
 ```sql
 CREATE TABLE trial_balance (
-  entity            TEXT    NOT NULL,
-  fiscal_year       INTEGER NOT NULL,
-  account           TEXT    NOT NULL,
-  account_name      TEXT    NOT NULL,
-  group_account     TEXT    NOT NULL,
-  type              TEXT    NOT NULL CHECK (type IN ('asset', 'liability', 'equity', 'other comprehensive income',
-                      'income', 'expense')),
-  opening           NUMERIC NOT NULL,
-  closing           NUMERIC NOT NULL,
+  entity          TEXT NOT NULL,
+  fiscal_year     INTEGER NOT NULL,
+  account         TEXT NOT NULL,
+  account_name    TEXT NOT NULL,
+  group_account   TEXT NOT NULL,
+  type            TEXT NOT NULL CHECK (type IN ('asset', 'liability', 'equity', 'other comprehensive income', 'income', 'expense')),
+  opening         NUMERIC NOT NULL,
+  closing         NUMERIC NOT NULL,
+  pushed_down     BOOLEAN,
+  price_adjusted  BOOLEAN,
   PRIMARY KEY (entity, fiscal_year, account),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
+  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover,
+  CHECK ((pushed_down IS NULL) = (type IN ('income', 'expense', 'other comprehensive income'))),
+  CHECK ((price_adjusted IS NULL) = (type NOT IN ('income', 'expense')))
 );
 ```
 
-The answers on [push-down](<Push-down Accounting.md>) and [price adjustments](<Intragroup Transactions.md>), which are asked for every account, are filled in on the same lines.
+Every table on the financial statements begins with `entity`, `fiscal_year` and `account`, and refers to a line of this one.
 
 # Data Dictionary
 
@@ -41,10 +44,10 @@ Debits are positive, credits negative. Columns not listed here are [common colum
 
 | Column | Meaning |
 | --- | --- |
-| `account_name` | Name of the account, with an English translation if it is in another language |
 | `group_account` | The one account of the group's chart that it belongs to |
-| `opening` | Balance at the start of the year; 0 for income and expenses |
-| `closing` | Balance at the end of the year |
+| `opening`, `closing` | Balance at the start and end of the year; `opening` is 0 for income and expenses |
+| `pushed_down` | For balance sheet accounts: whether the balance contains an amount of [push-down accounting](<Push-down Accounting.md>) |
+| `price_adjusted` | For income and expenses: whether a [transfer pricing adjustment](<Intragroup Transactions.md>) changed the amount, in the accounts or for tax only |
 
 # What the Group Decides
 
@@ -60,4 +63,3 @@ Debits are positive, credits negative. Columns not listed here are [common colum
 | Profit and tax agree with the financial statements under the group's standard | Ask for the reconciliation |
 | `opening` equals last year's `closing`, with last year's profit moved to equity | Ask what changed |
 | The trial balances of all Entities add up to the consolidated accounts before consolidation entries | Ask which entry was made on the total only, and trace it to its Entity |
-| An account used in another document has a line here | Ask for the account |

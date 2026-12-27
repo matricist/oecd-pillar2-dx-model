@@ -17,25 +17,15 @@ Goodwill recorded by push-down is included. The price that the Entity itself pai
 # Tables
 
 ```sql
-CREATE TABLE balance_account (
-  entity            TEXT    NOT NULL,
-  fiscal_year       INTEGER NOT NULL,
-  account           TEXT    NOT NULL,
-  pushed_down       BOOLEAN NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
-);
-
 CREATE TABLE push_down (
-  entity            TEXT    NOT NULL,
-  fiscal_year       INTEGER NOT NULL,
-  account           TEXT    NOT NULL,
-  acquisition       TEXT    NOT NULL,
-  pushed_open       NUMERIC NOT NULL,
-  pushed_close      NUMERIC NOT NULL,
-  profit_effect     NUMERIC NOT NULL,
+  entity         TEXT NOT NULL,
+  fiscal_year    INTEGER NOT NULL,
+  account        TEXT NOT NULL,
+  acquisition    TEXT NOT NULL,
+  closing        NUMERIC NOT NULL,
+  profit_effect  NUMERIC NOT NULL,
   PRIMARY KEY (entity, fiscal_year, account, acquisition),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES balance_account,
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
   FOREIGN KEY (entity, acquisition) REFERENCES acquisition
 );
 ```
@@ -46,10 +36,11 @@ Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
-| `balance_account` | `pushed_down` | The answer: one row for every balance sheet account, yes or no |
 | `push_down` | `acquisition` | Name of the acquired company or business |
-| | `pushed_open`, `pushed_close` | Part of the balance that exists only because of push-down, at the start and end of the year. Assets are positive, liabilities and equity negative. |
+| | `closing` | Part of the closing balance that exists only because of push-down |
 | | `profit_effect` | Effect of that part on the profit of the year, such as extra depreciation, impairment of goodwill or deferred tax: gain positive, loss negative. 0 for equity accounts |
+
+The answer to the question is the column `pushed_down` of the [Trial Balance](<Trial Balance.md>). As there, debits are positive and credits negative.
 
 # What the Group Decides
 
@@ -66,8 +57,7 @@ The same amount is removed for income and kept for the exclusion, so it is repor
 
 | Check | If it fails |
 | --- | --- |
-| Every balance sheet account of the trial balance has a row in `balance_account` | Ask for the missing accounts |
+| Every balance sheet account of the trial balance has an answer in `pushed_down` | Ask for the missing accounts |
 | Every yes has a row in `push_down`, and a no has none | Ask which is right |
-| `pushed_close` of all accounts of one acquisition, equity included, adds up to 0 | Ask for the entries of the acquisition |
-| `pushed_open` equals last year's `pushed_close` | Ask what changed |
+| `closing` of all accounts of one acquisition, equity included, adds up to 0 | Ask for the entries of the acquisition |
 | An Entity that the group acquired and that answers no everywhere | Confirm with the group's accounting team that the amounts are held in the consolidation |

@@ -10,7 +10,7 @@ How to fill in [Dividend Income](<Financial Statements/Dividend Income.md>), [Ga
 
 **Which holdings do I report?** Those in companies that paid you a dividend or on which you recorded a gain or loss, and those in other companies that the group asks about. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
 
-**Which purchases and sales do I report?** For those companies, all of the Fiscal Year. Purchases of earlier years are needed only for companies on the list that the group sends: those in which the whole group holds less than 10%.
+**Which purchases and sales do I report?** Every change of your share is a new row in `share_rights`. Single purchases and sales, also of earlier years, are needed in `share_movement` only for companies on the list that the group sends: those in which the whole group holds less than 10%.
 
 **No tax was withheld. What do I enter?** 0. If you do not know, leave the row open and say so; do not enter 0.
 
@@ -20,7 +20,7 @@ How to fill in [Dividend Income](<Financial Statements/Dividend Income.md>), [Ga
 
 **A dividend was declared this year and paid next year. Which year?** The year in which your accounts record it. The other side may use a different year.
 
-**A company bought back its own shares from me.** Report the shares as a sale in `share_movement` and the gain or loss in `share_result`. If your accounts record a dividend for part of the price, report that part as a dividend.
+**A company bought back its own shares from me.** Report the shares as a sale in `share_rights` and the gain or loss in `share_result`. If your accounts record a dividend for part of the price, report that part as a dividend.
 
 **I sold shares to another group Entity.** Report it like any sale. The buyer reports the purchase.
 
@@ -49,10 +49,10 @@ Both withholding tax and income tax on a net basis are allocated (Commentary on 
 | Tax | Amount |
 | --- | --- |
 | Withholding tax | `withheld`, as far as it is a tax expense in the receiver's accounts |
-| Income tax, where credits cannot be used for other income | `taxable` × `tax_rate` − `credit` |
-| Income tax, where they can | The four steps of the cross-crediting mechanism (Commentary on Article 4.3.2(a), paras. 52 to 52.33), for each `basket`. The allocation key of a payer is `taxable` × `tax_rate` − `foreign_tax`, and not below zero. |
+| Income tax, where credits cannot be used for other income | `taxable` × tax rate − `creditable`, and not below zero |
+| Income tax, where they can | The four steps of the cross-crediting mechanism (Commentary on Article 4.3.2(a), paras. 52 to 52.33), for each `basket`. The allocation key of a payer is `taxable` × tax rate − `creditable`, and not below zero. |
 
-The mechanism needs the keys of all payers in the basket, also those outside the group (para. 52.32). This is a second reason to collect every dividend.
+The tax rate is that of the [tax return](<Outside Financial Statements/Tax Returns.md>). The mechanism needs the keys of all payers in the basket, also those outside the group (para. 52.32). This is a second reason to collect every dividend.
 
 Where the tax then goes:
 

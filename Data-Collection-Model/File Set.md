@@ -30,9 +30,9 @@ A sheet holds one table, unless stated otherwise. The columns are those of the t
 
 | Sheet | Table | Document |
 | --- | --- | --- |
-| Company | `entity`, `entity_answer` | [Entities](Entities.md) |
+| Company | `entity` | [Entities](Entities.md) |
 | Residence | `entity_residence` | [Entities](Entities.md) |
-| Owners | `entity_owner` | [Entities](Entities.md) |
+| Owners | `share_rights`, with the Entity as issuer | [Shareholdings](<Outside Financial Statements/Shareholdings.md>) |
 | Changes | `entity_change` | [Entities](Entities.md) |
 | Acquisitions | `acquisition` | [Acquisitions](<Outside Financial Statements/Acquisitions.md>) |
 
@@ -42,21 +42,17 @@ Sheets marked **E** are also used for the Estimate.
 
 | Sheet | Table | Document |
 | --- | --- | --- |
-| Cover **E** | `annual_cover` | [Below](#cover) |
-| Questions **E** | `dividend_answer`, `share_result_answer`, `tangible_answer`, `payroll_answer`, `intragroup_answer`, `current_tax_answer`, `deferred_tax_answer`, `unrecorded_answer` | The document of each subject; [Links](Links.md) |
+| Cover and answers **E** | `annual_cover`, `answer` | [Below](#cover-and-answers) |
 | **From the financial statements** | | |
-| Trial balance **E** | `trial_balance`, with `balance_account` and `profit_account` on the same lines | [Trial Balance](<Financial Statements/Trial Balance.md>) |
+| Trial balance **E** | `trial_balance` | [Trial Balance](<Financial Statements/Trial Balance.md>) |
 | Push-down | `push_down` | [Push-down Accounting](<Financial Statements/Push-down Accounting.md>) |
-| Dividends received **E** | `dividend_received` | [Dividend Income](<Financial Statements/Dividend Income.md>) |
-| Dividends distributed **E** | `dividend_distributed` | [Dividend Income](<Financial Statements/Dividend Income.md>) |
+| Dividends **E** | `dividend` | [Dividend Income](<Financial Statements/Dividend Income.md>) |
 | Share gains and losses | `share_result` | [Gains and Losses on Shares](<Financial Statements/Gains and Losses on Shares.md>) |
 | Tangible assets **E** | `tangible_asset` | [Tangible Assets](<Financial Statements/Tangible Assets.md>) |
-| Asset movements | `tangible_movement` | [Tangible Assets](<Financial Statements/Tangible Assets.md>) |
+| Revaluations | `revaluation` | [Tangible Assets](<Financial Statements/Tangible Assets.md>) |
 | Payroll **E** | `payroll_cost` | [Payroll](<Financial Statements/Payroll.md>) |
-| Payroll recharges | `payroll_recharge` | [Payroll](<Financial Statements/Payroll.md>) |
 | Group trade | `intragroup_trade` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
-| Assets sold | `asset_sold` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
-| Assets bought | `asset_bought` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
+| Asset transfers | `asset_transfer` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
 | Group loans | `intragroup_loan` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
 | Price adjustments | `price_adjustment` | [Intragroup Transactions](<Financial Statements/Intragroup Transactions.md>) |
 | Tax charges **E** | `tax_charge` | [Current Tax](<Financial Statements/Current Tax.md>) |
@@ -93,33 +89,40 @@ It adds rows to `tax_return` and replaces those of the other sheets.
 
 Entries on tangible assets that exist only in the consolidation are not asked from subsidiaries. The group's accounting team takes them from there, as described in [Tangible Assets](<Financial Statements/Tangible Assets.md#what-the-group-decides>).
 
-# Cover
+# Cover and Answers
 
 ```sql
 CREATE TABLE annual_cover (
-  entity            TEXT    NOT NULL,
-  fiscal_year       INTEGER NOT NULL,
-  year_start        DATE    NOT NULL,
-  year_end          DATE    NOT NULL,
-  company_changed   BOOLEAN NOT NULL,
-  debt_released     BOOLEAN NOT NULL,
-  preparer          TEXT    NOT NULL,
-  reviewer          TEXT    NOT NULL,
-  submitted_on      DATE    NOT NULL,
+  entity       TEXT NOT NULL,
+  fiscal_year  INTEGER NOT NULL,
+  year_start   DATE NOT NULL,
+  year_end     DATE NOT NULL,
   PRIMARY KEY (entity, fiscal_year),
   FOREIGN KEY (entity) REFERENCES entity,
-  CHECK (year_end > year_start),
-  CHECK (preparer <> reviewer)
+  CHECK (year_end > year_start)
+);
+
+CREATE TABLE answer (
+  entity       TEXT NOT NULL,
+  fiscal_year  INTEGER NOT NULL,
+  question     TEXT NOT NULL,
+  answer       BOOLEAN NOT NULL,
+  note         TEXT,
+  PRIMARY KEY (entity, fiscal_year, question),
+  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
 );
 ```
 
 | Column | Meaning |
 | --- | --- |
 | `year_start`, `year_end` | First and last day of the year, or of the part of it in which the Entity belonged to the group |
-| `company_changed` | Whether anything in the Company File changed during the year. If yes, that file is submitted again with the changes. |
-| `debt_released` | Whether a debt of the Entity was released or forgiven. If yes, the group asks for the agreement. |
+| `question` | Document and number of the question, such as `Payroll 2`; for the question in [Links](Links.md), the name of the document |
+| `note` | Explanation, where a question asks for one |
 
-The entity and the year are entered on the cover only; the other sheets take them from there.
+The cover also names the preparer and the reviewer. The entity and the year are entered there only; the other sheets take them from it. Two questions are asked on the cover itself:
+
+1. Did anything in the **Company File** change during the year? If yes, that file is submitted again with the changes.
+2. Was a **debt** of the Entity released or forgiven? If yes, the group asks for the agreement.
 
 # Rules for All Files
 

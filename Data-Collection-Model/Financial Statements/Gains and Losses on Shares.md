@@ -18,28 +18,16 @@ Every Entity answers all four for the Fiscal Year. An unanswered question is not
 # Tables
 
 ```sql
-CREATE TABLE share_result_answer (
-  entity          TEXT    NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
-  fair_value      BOOLEAN NOT NULL,
-  equity_method   BOOLEAN NOT NULL,
-  impairment      BOOLEAN NOT NULL,
-  disposal        BOOLEAN NOT NULL,
-  PRIMARY KEY (entity, fiscal_year)
-);
-
 CREATE TABLE share_result (
-  holder          TEXT    NOT NULL,
-  issuer          TEXT    NOT NULL,
-  share_class     TEXT    NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
-  kind            TEXT    NOT NULL CHECK (kind IN ('equity method', 'fair value', 'impairment', 'disposal')),
-  result_date     DATE    NOT NULL,
-  account         TEXT    NOT NULL,
-  in_profit       BOOLEAN NOT NULL,
-  amount          NUMERIC NOT NULL,
-  PRIMARY KEY (holder, issuer, share_class, fiscal_year, kind, result_date, account),
-  FOREIGN KEY (holder, fiscal_year) REFERENCES share_result_answer (entity, fiscal_year)
+  entity       TEXT NOT NULL,
+  fiscal_year  INTEGER NOT NULL,
+  account      TEXT NOT NULL,
+  issuer       TEXT NOT NULL,
+  kind         TEXT NOT NULL CHECK (kind IN ('equity method', 'fair value', 'impairment', 'disposal')),
+  result_date  DATE NOT NULL,
+  amount       NUMERIC NOT NULL,
+  PRIMARY KEY (entity, fiscal_year, account, issuer, kind, result_date),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
 );
 ```
 
@@ -51,8 +39,9 @@ Columns not listed here are [common columns](../Model.md#common-columns).
 | --- | --- | --- |
 | `share_result` | `kind` | Share of profit under the equity method, change in fair value, impairment or its reversal, or gain or loss on a sale |
 | | `result_date` | Day of the sale; otherwise the last day of the year |
-| | `in_profit` | Yes if recorded in profit or loss, no if in other comprehensive income or equity |
-| | `amount` | Gain positive, loss negative, in the currency of the Entity's accounts |
+| | `amount` | Gain positive, loss negative |
+
+Whether an amount is in profit or loss or in other comprehensive income follows from its account.
 
 # Checks on Receipt
 
@@ -61,4 +50,3 @@ Columns not listed here are [common columns](../Model.md#common-columns).
 | All four questions are answered, and each yes has a row | Ask again |
 | The rows add up to the accounts they start from | Ask for the missing company |
 | Every issuer is in [Shareholdings](<../Outside Financial Statements/Shareholdings.md>) for the `result_date` | Ask for the holding |
-| Every row of kind `disposal` has a sale in `share_movement` on that day | Ask for the contract |

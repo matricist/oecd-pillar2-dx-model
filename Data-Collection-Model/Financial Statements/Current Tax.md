@@ -17,87 +17,75 @@ Every Entity answers all five for the Fiscal Year. An unanswered question is not
 5. Is any tax of this year **not expected to be paid** within three years after its end?
 
 # Tables
-```sql
-CREATE TABLE current_tax_answer (
-  entity          TEXT    NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
-  elsewhere       BOOLEAN NOT NULL,
-  uncertain       BOOLEAN NOT NULL,
-  earlier_year    BOOLEAN NOT NULL,
-  credit          BOOLEAN NOT NULL,
-  late            BOOLEAN NOT NULL,
-  PRIMARY KEY (entity, fiscal_year)
-);
 
+```sql
 CREATE TABLE tax_charge (
-  entity          TEXT    NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
-  tax             TEXT    NOT NULL,
-  jurisdiction    TEXT    NOT NULL,
-  tax_year        INTEGER NOT NULL,
-  charged_on      TEXT    NOT NULL CHECK (charged_on IN ('own income', 'dividend', 'deemed distribution',
-                    'permanent establishment', 'controlled foreign company', 'transparent entity',
-                    'sale of shares', 'other')),
-  income_of       TEXT    NOT NULL,
-  uncertain       BOOLEAN NOT NULL,
-  late            BOOLEAN NOT NULL,
-  place           TEXT    NOT NULL CHECK (place IN ('income tax', 'operating expense', 'equity')),
-  account         TEXT    NOT NULL,
-  amount          NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, tax, jurisdiction, tax_year, charged_on, income_of, uncertain, late, account),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES current_tax_answer
+  entity        TEXT NOT NULL,
+  fiscal_year   INTEGER NOT NULL,
+  account       TEXT NOT NULL,
+  tax           TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  tax_year      INTEGER NOT NULL,
+  charged_on    TEXT NOT NULL CHECK (charged_on IN ('own income', 'dividend', 'deemed distribution', 'permanent establishment',
+                     'controlled foreign company', 'transparent entity', 'sale of shares', 'other')),
+  income_of     TEXT NOT NULL,
+  status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
+  amount        NUMERIC NOT NULL,
+  PRIMARY KEY (entity, fiscal_year, account, tax, jurisdiction, tax_year, charged_on, income_of, status),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
 );
 
 CREATE TABLE tax_payment (
-  entity          TEXT    NOT NULL,
-  tax             TEXT    NOT NULL,
-  jurisdiction    TEXT    NOT NULL,
-  tax_year        INTEGER NOT NULL,
-  pay_date        DATE    NOT NULL,
-  uncertain       BOOLEAN NOT NULL,
-  amount          NUMERIC NOT NULL CHECK (amount <> 0),
-  PRIMARY KEY (entity, tax, jurisdiction, tax_year, pay_date, uncertain)
+  entity        TEXT NOT NULL,
+  fiscal_year   INTEGER NOT NULL,
+  account       TEXT NOT NULL,
+  tax           TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  tax_year      INTEGER NOT NULL,
+  status        TEXT NOT NULL CHECK (status IN ('normal', 'uncertain', 'late')),
+  amount        NUMERIC NOT NULL,
+  PRIMARY KEY (entity, fiscal_year, account, tax, jurisdiction, tax_year, status),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
 );
 
 CREATE TABLE tax_credit (
-  entity          TEXT    NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
-  credit          TEXT    NOT NULL,
-  jurisdiction    TEXT    NOT NULL,
-  recorded_as     TEXT    NOT NULL CHECK (recorded_as IN ('lower income tax', 'income', 'lower cost')),
-  account         TEXT    NOT NULL,
-  amount          NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, credit, jurisdiction, recorded_as, account),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES current_tax_answer,
-  FOREIGN KEY (entity, fiscal_year, credit, jurisdiction) REFERENCES credit_terms
+  entity        TEXT NOT NULL,
+  fiscal_year   INTEGER NOT NULL,
+  account       TEXT NOT NULL,
+  jurisdiction  TEXT NOT NULL,
+  credit        TEXT NOT NULL,
+  amount        NUMERIC NOT NULL,
+  PRIMARY KEY (entity, fiscal_year, account, jurisdiction, credit),
+  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  FOREIGN KEY (jurisdiction, credit) REFERENCES credit_terms
 );
 ```
 
 # Data Dictionary
 
-Amounts are in the currency of the Entity's accounts. Columns not listed here are [common columns](../Model.md#common-columns).
+Columns not listed here are [common columns](../Model.md#common-columns).
 
 | Table | Column | Meaning |
 | --- | --- | --- |
 | All | `tax` | Name of the tax in its own law. National, state and local income taxes, withholding taxes and minimum taxes each have their own name. |
-| | `jurisdiction` | Country that charges the tax |
+| | `jurisdiction` | Country that charges the tax or grants the credit |
 | | `tax_year` | Year to which the tax relates, which may differ from the year in which it is recorded |
-| `tax_charge` | `charged_on` | The income that was taxed |
-| | `income_of` | The company that earned or distributed that income; the Entity itself for its own income |
-| | `uncertain` | Recorded for a tax position that the authority may not accept |
-| | `late` | Not expected to be paid within three years after the end of `fiscal_year` |
+| | `status` | `uncertain` for a tax position that the authority may not accept; `late` for tax not expected to be paid within three years after the end of the year; otherwise `normal` |
+| `tax_charge` | `charged_on`, `income_of` | The income that was taxed, and the company that earned or distributed it |
 | | `amount` | Expense positive, income negative |
 | `tax_payment` | `amount` | Payment positive, refund negative |
 | `tax_credit` | `amount` | Benefit recorded in the year, positive |
+
+Whether a tax is recorded as income tax, as an operating expense or in equity follows from its account.
 
 # What the Group Decides
 
 | Data | Decision |
 | --- | --- |
 | `tax` | Whether it is a Covered Tax (Article 4.2). Top-up taxes are not. |
-| `place` | Covered Taxes in operating expenses are added (Article 4.1.2(a)); those in equity count if the income does (Article 4.1.1(c)) |
-| `uncertain`, `tax_payment` | Left out when recorded, added when paid (Articles 4.1.3(d) and 4.1.2(c)) |
-| `late`, `tax_payment` | Left out if payment is not expected within three years (Article 4.1.3(e)); the earlier year is recalculated if more than EUR 1 million stays unpaid (Article 4.6.4) |
+| `account` | Covered Taxes in operating expenses are added (Article 4.1.2(a)); those in equity count if the income does (Article 4.1.1(c)) |
+| `uncertain` tax, and its payment | Left out when recorded, added when paid (Articles 4.1.3(d) and 4.1.2(c)) |
+| `late` tax, and its payment | Left out if payment is not expected within three years (Article 4.1.3(e)); the earlier year is recalculated if more than EUR 1 million stays unpaid (Article 4.6.4) |
 | `charged_on`, `income_of` | Tax on excluded income is removed (Article 4.1.3(a)); tax on the income of another Entity is allocated to it (Article 4.3.2) |
 | `tax_year` | Whether a change in an earlier year's tax belongs to this year or leads to a recalculation (Article 4.6.1) |
 
@@ -106,7 +94,7 @@ Amounts are in the currency of the Entity's accounts. Columns not listed here ar
 | Check | If it fails |
 | --- | --- |
 | All five questions are answered, and each yes has a row | Ask again |
-| Charges with place `income tax` add up to the current tax expense in the trial balance | Ask for the missing tax |
+| Charges in the income tax accounts add up to the current tax expense in the trial balance | Ask for the missing tax |
 | The charge for the year agrees with `tax_due` of the return | Ask for the reconciliation |
 | A filed or assessed return that differs from the estimate has a charge for that `tax_year` | Ask when the difference will be recorded |
 | Charges on a `dividend` have a dividend from the same company | Ask for the dividend |
