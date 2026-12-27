@@ -11,7 +11,7 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 
 # Subjects
 
-Every subject is asked for from the general to the specific. A no closes everything below it.
+Every subject is structured from the general to the specific. Each level is a part of the one above and applies only where that exists.
 
 | Level | Asks | Example |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The trial balance asks nothing. It only tests the answers: dividend income after
 | --- | --- | --- | --- |
 | [Entities](Entities.md) | Is income taxed elsewhere or in other hands? Does the activity have rules of its own? | Branch, owners; shipping, investors | |
 | [Acquisitions](Acquisitions.md) | Were you acquired? | Values in your own accounts | Every balance sheet account |
-| [Dividends and Shares](<Dividends and Shares.md>) | Do you have an interest in any company? Did you distribute a dividend? | Shares, dividends received, sales, changes in value | Investments, dividend income, gains and losses on shares, dividends declared |
+| [Dividends and Shares](<Dividends and Shares.md>) | Did an interest in a company bring you income, a gain or a loss? Did you distribute a dividend? | Dividends received, sales, changes in value | Dividend income, gains and losses on shares, dividends declared |
 | [Tangible Assets](<Tangible Assets.md>) | Do you own or use any? | Recorded or not, use, country, revaluation | Property, plant and equipment, right-of-use assets |
 | [Payroll](Payroll.md) | Does anyone work for you? | Employees, contractors, staff of others, country, staff costs in assets | Staff costs, in expenses and in assets |
 | [Intragroup Transactions](<Intragroup Transactions.md>) | Do you have any dealings with a group Entity? | Supplies, assets, loans, price changes | Accounts with group Entities; every profit or loss account |
@@ -125,7 +125,7 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | The trial balance adds up to 0 | Accounts are complete |
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
-| Every question that was opened has an answer, and every no agrees with the accounts | Nothing was overlooked or denied by mistake |
+| Every question that applies has an answer, and every no agrees with the accounts | Nothing was overlooked or denied by mistake |
 | Schedules add up to their accounts | Schedules are complete |
 | Rows agree with the evidence named for their table | The amounts are those of the source |
 | Amounts in the accounts and the facts behind them agree, as in [Links](Links.md) | Each amount has a reason, and each fact was recorded or is explained |

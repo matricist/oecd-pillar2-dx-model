@@ -4,15 +4,15 @@ The data that subsidiaries report about current taxes: what was recorded, and wh
 
 # Questions
 
-The questions go from the general to the specific. Every Entity answers those of the first level each year, whether or not anything is recorded. A question below is asked only after a yes to the one above it.
+The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
 
-| | Question | After a yes |
+| | Question | Where it exists |
 | --- | --- | --- |
-| 1 | Are you subject to a **tax on income**, in your country or another? | `tax_return`, `tax_charge`, `tax_payment`, 1.1 to 1.3 |
-| 1.1 | Are you taxed on the **income of another company or of a branch** before it is distributed, such as under a controlled foreign company (CFC) regime, even if credits leave no tax to pay? | `inclusion_regime`, `attributed_income`, 1.1.1 |
+| 1 | Are you subject to a **tax on income**, in your country or another? | `tax_return`, `tax_charge`, `tax_payment` |
+| 1.1 | Are you taxed on the **income of another company or of a branch** before it is distributed, such as under a controlled foreign company (CFC) regime, even if credits leave no tax to pay? | `inclusion_regime`, `attributed_income` |
 | 1.1.1 | Is the regime **blended**, that is, does it add up the income, losses and creditable taxes of all these companies? Each regime has an answer. | `blended` |
 | 1.2 | Are you entitled to a **tax credit**, or to a grant given through the tax system? | `credit_terms`, `tax_credit` |
-| 1.3 | Is any of your tax **not final**? | 1.3.1 to 1.3.3 |
+| 1.3 | Is any of your tax **not final**? | |
 | 1.3.1 | Is there an **uncertain tax position**, or was one settled? | `tax_charge` and `tax_payment` with status `uncertain` |
 | 1.3.2 | Was tax of an **earlier year** assessed, corrected or refunded, or is an audit open? | `tax_return` and `tax_charge` for that `tax_year` |
 | 1.3.3 | Is there tax that you do **not expect to pay** within three years after the end of the year? | `tax_charge` and `tax_payment` with status `late` |
@@ -173,8 +173,8 @@ How the return treats single items is reported with them: in [Dividends and Shar
 
 | Check | If it fails |
 | --- | --- |
-| Every question of the first level is answered, and every one below a yes; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
-| A yes that opens only further questions is followed by a yes to one of them | Ask what it refers to |
+| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| What exists has at least one part, where the question itself has no table | Ask what it refers to |
 | Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Charges in the income tax accounts add up to the current tax expense in the trial balance | Ask for the missing tax |
 | The charge for the year agrees with `tax_due` of the return | Ask for the reconciliation |

@@ -126,7 +126,7 @@ Two questions are asked on the meta sheet itself:
 
 # Rules for All Files
 
-- **Answers come first.** The Entity fills in the sheet of answers before any other. A no closes the questions below it and leaves their sheets empty; they are not deleted.
+- **Answers come first.** The other sheets follow from them: where something does not exist, its parts are not answered, and its tables have no rows.
 - Columns with a fixed set of values offer them as a list. References to another sheet, such as a group of staff or an account, are also chosen from a list.
 - Keys keep their names from year to year. The group sends the new Annual Package with last year's names and closing balances filled in.
 - **First year.** The Annual Package also contains what is asked for once: transfers of assets before the Transition Year ([Intragroup Transactions](<Intragroup Transactions.md#what-the-group-decides>)) and the transaction dates of deferred tax items ([Deferred Tax](<Deferred Tax.md#what-the-group-decides>)).

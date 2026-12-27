@@ -2,24 +2,23 @@
 
 The data that subsidiaries report about dividends, about gains and losses on shares and other equity interests, and about the holdings behind them, as part of the [Subsidiary Data Collection Model](Model.md). What to report in which case is in the [Guide](<Dividends and Shares Guide.md>).
 
-**Holdings** are those of the Entity in any company. The owners of the Entity itself are reported in the same table, once with the [Company File](<File Set.md>).
+**Holdings** are reported only for companies that brought a dividend, a gain or a loss in the year. Where the share of the reporting Entity is below 10%, the group also asks its other Entities for theirs in the same company, since the rights of the whole group are added up. The owners of the Entity itself are reported in the same table, once with the [Company File](<File Set.md>).
 
 # Questions
 
-The questions go from the general to the specific. Every Entity answers those of the first level each year, whether or not anything is recorded. A question below is asked only after a yes to the one above it.
+The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
 
-| | Question | After a yes |
+| | Question | Where it exists |
 | --- | --- | --- |
-| 1 | Do you have an **interest in any company**, in or outside the group? | 1.1 to 1.4 |
-| 1.1 | Do you hold **shares** or other equity in it, or an option or voting agreement on them? | `share_rights`; `share_movement` where the group asks for it |
-| 1.2 | Did a company **distribute a dividend to you**? | `dividend`, `dividend_taxation` |
-| 1.3 | Did you **sell** or otherwise give up an interest? | `share_result` |
-| 1.4 | Did its **value** change in your accounts: by fair value, under the equity method, or by impairment? | `share_result` |
+| 1 | Did an **interest in a company**, in or outside the group, bring you income, a gain or a loss? | `share_rights` for that company; `share_movement` where the group asks for it |
+| 1.1 | Did a company **distribute a dividend to you**? | `dividend`, `dividend_taxation` |
+| 1.2 | Did you **sell** or otherwise give up an interest? | `share_result` |
+| 1.3 | Did its **value** change in your accounts: by fair value, under the equity method, or by impairment? | `share_result` |
 | 2 | Did you **distribute a dividend** to a group Entity? | `dividend` |
 
 A dividend within the group is reported by both sides, and the group compares the two.
 
-**Accounts that test the answers:** investments in shares; dividend income; dividends declared in equity; changes in fair value, share of profit under the equity method, impairment, and gains and losses on sale, in profit or loss and in other comprehensive income.
+**Accounts that test the answers:** dividend income; dividends declared in equity; changes in fair value, share of profit under the equity method, impairment, and gains and losses on sale, in profit or loss and in other comprehensive income.
 
 # Tables
 
@@ -119,8 +118,8 @@ What the group decides from these data is in the [Guide](<Dividends and Shares G
 
 | Check | If it fails |
 | --- | --- |
-| Every question of the first level is answered, and every one below a yes; each yes has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
-| A yes that opens only further questions is followed by a yes to one of them | Ask what it refers to |
+| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| What exists has at least one part, where the question itself has no table | Ask what it refers to |
 | Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Dividends received add up to the dividend income accounts of the trial balance | Ask for the missing dividend |
 | Every company that paid a dividend is in `share_rights` for that date | Ask for the holding |
@@ -131,5 +130,5 @@ What the group decides from these data is in the [Guide](<Dividends and Shares G
 | Changes in fair value agree with the valuation, gains and losses on sale with the contract | Ask for the document |
 | Every issuer is in `share_rights` for the `result_date` | Ask for the holding |
 | The rights of all group Entities in an issuer add up to no more than 1 | Ask the holders |
-| The owners that a group Entity names agree with the holdings that they report | Ask both |
+| The owners that a group Entity names agree with the holdings that they report, where both are reported | Ask both |
 | Every dividend received has a row in `dividend_taxation` | Ask for the working papers of the return |

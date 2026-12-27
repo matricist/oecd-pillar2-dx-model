@@ -8,7 +8,7 @@ How to fill in [Dividends and Shares](<Dividends and Shares.md>), and what the g
 
 **Which dividends that I distribute do I report?** Those to group Entities. Dividends to outside owners are not needed here.
 
-**Which holdings do I report?** All of them, also those without income or without a value in your accounts. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
+**Which holdings do I report?** Those in companies that paid you a dividend or on which you recorded a gain or loss, with any option or voting agreement on their shares, and those in other companies that the group asks about. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
 
 **Which purchases and sales do I report?** Every change of your share is a new row in `share_rights`. Single purchases and sales, also of earlier years, are needed in `share_movement` only for companies on the list that the group sends: those in which the whole group holds less than 10%.
 

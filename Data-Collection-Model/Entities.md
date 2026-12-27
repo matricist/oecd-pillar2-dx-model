@@ -6,14 +6,14 @@ This is reported **once**, in the [Company File](<File Set.md>), before anything
 
 # Questions
 
-The questions go from the general to the specific. Every Entity answers those of the first level, whether or not anything is recorded. A question below is asked only after a yes to the one above it.
+The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level, whether or not anything is recorded.
 
-| | Question | After a yes |
+| | Question | Where it exists |
 | --- | --- | --- |
-| 1 | Is any of your income **taxed elsewhere**, or in someone else's hands? | 1.1, 1.2 |
+| 1 | Is any of your income **taxed elsewhere**, or in someone else's hands? | |
 | 1.1 | Are you taxed on business carried on in **another country**, or do you have a branch there, with or without accounts of its own? | A row in `entity` for each branch |
 | 1.2 | Is any of your income taxed in the hands of your **owners** instead of yours? | Which owners, in a `note` |
-| 2 | Is your activity one that has **rules of its own**? | 2.1, 2.2 |
+| 2 | Is your activity one that has **rules of its own**? | |
 | 2.1 | Do you operate ships in **international traffic**, or lease them out for it? | The shipping schedule in the [Model](Model.md#schedules) |
 | 2.2 | Do you hold investments for **insurance policyholders**, or assets for **investors outside the group**? | `activity`, and for whom in a `note` |
 
@@ -93,7 +93,7 @@ The owners of an Entity are in `share_rights` of [Dividends and Shares](<Dividen
 | Check | If it fails |
 | --- | --- |
 | Every company in the consolidation, and every group company in any other file, has a row in `entity` | Ask for the company |
-| Both questions of the first level are answered, and every one below a yes | Ask again |
+| Both questions of the first level are answered, and every part of what exists | Ask again |
 | On every day, the rights of all owners add up to 1 | Ask for the missing owner |
 | A yes to question 1.1 has a permanent establishment with that `main_entity` | Ask for the facts |
 | A yes to the yearly question on changes has a row in `entity_change` | Ask what changed and when |
