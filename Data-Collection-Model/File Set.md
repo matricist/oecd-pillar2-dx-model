@@ -18,7 +18,7 @@ Subsidiaries already submit a reporting package for the Consolidated Financial S
 | **Annual Package** | Each year at closing | Finance team, with payroll and tax | Trial balance and all subjects |
 | **Tax Return File** | When a return is filed, and at each later assessment | Tax team | The tax sheets of the Annual Package, as filed or assessed |
 
-The [Estimate](Model.md#estimate) needs no file of its own. It uses the first sheets of the Annual Package, marked in the table below, which are ready before the rest.
+The [Estimate](Model.md#estimate) needs no file of its own. It uses the sheets of the Annual Package marked in the table below, which are submitted before the rest.
 
 The accounts and the facts behind them are in one package, since their rows refer to each other: a cost can only name a group of staff that the same package contains.
 
