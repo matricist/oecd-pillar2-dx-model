@@ -34,11 +34,12 @@ Each document has the tables, the meaning of each column and the checks. Dividen
 | Column | Meaning |
 | --- | --- |
 | `entity`, `holder`, `payer`, `receiver`, `issuer`, `counterparty`, `seller`, `buyer`, `supplier`, `customer`, `lender`, `borrower`, `lessee` | The company: the group's identifier for a group Entity, otherwise its registered name and country |
-| `fiscal_year` | The year in whose accounts the reporting Entity records the row |
 | `account` | Code of the account in the Entity's trial balance |
 | `share_class` | Shares that carry the same rights and can replace each other. Common and preferred shares are two classes. |
 
 A column is in the model only if a rule uses it, a row cannot be identified without it, or it ties the row to an account. What follows from another column or from the account is not asked for. Amounts are in the currency of the Entity's accounts.
+
+The Fiscal Year is no column of these tables. A package covers one Entity and one year, and states the year once, in [`meta`](<File Set.md#meta-and-answers>). Years that differ from it, such as `tax_year` or `price_year`, are columns of their own.
 
 # Policies
 

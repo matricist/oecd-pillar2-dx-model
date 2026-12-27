@@ -20,7 +20,6 @@ It is the same trial balance that is used for the Consolidated Financial Stateme
 ```sql
 CREATE TABLE trial_balance (
   entity          TEXT NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
   account         TEXT NOT NULL,
   account_name    TEXT NOT NULL,
   group_account   TEXT NOT NULL,
@@ -29,14 +28,14 @@ CREATE TABLE trial_balance (
   closing         NUMERIC NOT NULL,
   pushed_down     BOOLEAN,
   price_adjusted  BOOLEAN,
-  PRIMARY KEY (entity, fiscal_year, account),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover,
+  PRIMARY KEY (entity, account),
+  FOREIGN KEY (entity) REFERENCES meta,
   CHECK ((pushed_down IS NULL) = (type IN ('income', 'expense', 'other comprehensive income'))),
   CHECK ((price_adjusted IS NULL) = (type NOT IN ('income', 'expense')))
 );
 ```
 
-Every table on the financial statements begins with `entity`, `fiscal_year` and `account`, and refers to a line of this one.
+Every table on the financial statements begins with `entity` and `account`, and refers to a line of this one.
 
 # Data Dictionary
 

@@ -11,25 +11,23 @@ The facts about tangible assets that no balance sheet shows, as part of the [Sub
 ```sql
 CREATE TABLE asset_use (
   entity        TEXT NOT NULL,
-  fiscal_year   INTEGER NOT NULL,
   asset_group   TEXT NOT NULL,
   used_for      TEXT NOT NULL CHECK (used_for IN ('own use', 'leased out', 'investment', 'held for sale', 'international shipping')),
   jurisdiction  TEXT NOT NULL,
   time_there    NUMERIC NOT NULL CHECK (time_there > 0 AND time_there <= 1),
-  PRIMARY KEY (entity, fiscal_year, asset_group),
-  FOREIGN KEY (entity, fiscal_year) REFERENCES annual_cover
+  PRIMARY KEY (entity, asset_group),
+  FOREIGN KEY (entity) REFERENCES meta
 );
 
 CREATE TABLE asset_leased_out (
   entity          TEXT NOT NULL,
-  fiscal_year     INTEGER NOT NULL,
   asset_group     TEXT NOT NULL,
   lessee          TEXT NOT NULL,
   short_term      BOOLEAN NOT NULL,
   payments_open   NUMERIC NOT NULL,
   payments_close  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, asset_group, lessee),
-  FOREIGN KEY (entity, fiscal_year, asset_group) REFERENCES asset_use
+  PRIMARY KEY (entity, asset_group, lessee),
+  FOREIGN KEY (entity, asset_group) REFERENCES asset_use
 );
 ```
 

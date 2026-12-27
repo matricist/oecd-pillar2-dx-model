@@ -13,9 +13,8 @@ CREATE TABLE trade_terms (
   supplier      TEXT NOT NULL,
   customer      TEXT NOT NULL,
   kind          TEXT NOT NULL CHECK (kind IN ('goods', 'services', 'staff', 'licence', 'lease', 'guarantee', 'other')),
-  fiscal_year   INTEGER NOT NULL,
   price_method  TEXT NOT NULL,
-  PRIMARY KEY (supplier, customer, kind, fiscal_year)
+  PRIMARY KEY (supplier, customer, kind)
 );
 
 CREATE TABLE transfer_contract (

@@ -20,14 +20,13 @@ Every Entity answers all four for the Fiscal Year. An unanswered question is not
 ```sql
 CREATE TABLE share_result (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   account      TEXT NOT NULL,
   issuer       TEXT NOT NULL,
   kind         TEXT NOT NULL CHECK (kind IN ('equity method', 'fair value', 'impairment', 'disposal')),
   result_date  DATE NOT NULL,
   amount       NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, issuer, kind, result_date),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
+  PRIMARY KEY (entity, account, issuer, kind, result_date),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
 );
 ```
 

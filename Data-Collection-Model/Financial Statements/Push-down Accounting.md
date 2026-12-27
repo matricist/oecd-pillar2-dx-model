@@ -19,13 +19,12 @@ Goodwill recorded by push-down is included. The price that the Entity itself pai
 ```sql
 CREATE TABLE push_down (
   entity         TEXT NOT NULL,
-  fiscal_year    INTEGER NOT NULL,
   account        TEXT NOT NULL,
   acquisition    TEXT NOT NULL,
   closing        NUMERIC NOT NULL,
   profit_effect  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, acquisition),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  PRIMARY KEY (entity, account, acquisition),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
   FOREIGN KEY (entity, acquisition) REFERENCES acquisition
 );
 ```

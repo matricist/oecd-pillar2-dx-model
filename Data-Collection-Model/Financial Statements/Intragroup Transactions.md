@@ -24,21 +24,19 @@ Both parties report each transaction, and the group compares the two sides. Enti
 ```sql
 CREATE TABLE intragroup_trade (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   account      TEXT NOT NULL,
   supplier     TEXT NOT NULL,
   customer     TEXT NOT NULL,
   kind         TEXT NOT NULL,
   amount       NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, account, supplier, customer, kind),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
-  FOREIGN KEY (supplier, customer, kind, fiscal_year) REFERENCES trade_terms,
+  PRIMARY KEY (entity, account, supplier, customer, kind),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
+  FOREIGN KEY (supplier, customer, kind) REFERENCES trade_terms,
   CHECK (entity IN (supplier, customer))
 );
 
 CREATE TABLE asset_transfer (
   entity         TEXT NOT NULL,
-  fiscal_year    INTEGER NOT NULL,
   account        TEXT NOT NULL,
   seller         TEXT NOT NULL,
   buyer          TEXT NOT NULL,
@@ -47,34 +45,32 @@ CREATE TABLE asset_transfer (
   carrying       NUMERIC NOT NULL,
   gain           NUMERIC NOT NULL,
   PRIMARY KEY (entity, seller, buyer, asset, transfer_date),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
   FOREIGN KEY (seller, buyer, asset, transfer_date) REFERENCES transfer_contract,
   CHECK (entity = seller OR (entity = buyer AND gain = 0))
 );
 
 CREATE TABLE intragroup_loan (
   entity       TEXT NOT NULL,
-  fiscal_year  INTEGER NOT NULL,
   account      TEXT NOT NULL,
   lender       TEXT NOT NULL,
   borrower     TEXT NOT NULL,
   loan         TEXT NOT NULL,
   interest     NUMERIC NOT NULL,
-  PRIMARY KEY (entity, fiscal_year, lender, borrower, loan),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance,
+  PRIMARY KEY (entity, lender, borrower, loan),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance,
   FOREIGN KEY (lender, borrower, loan) REFERENCES loan_contract,
   CHECK (entity IN (lender, borrower))
 );
 
 CREATE TABLE price_adjustment (
   entity        TEXT NOT NULL,
-  fiscal_year   INTEGER NOT NULL,
   account       TEXT NOT NULL,
   counterparty  TEXT NOT NULL,
   price_year    INTEGER NOT NULL,
   amount        NUMERIC NOT NULL CHECK (amount <> 0),
-  PRIMARY KEY (entity, fiscal_year, account, counterparty, price_year),
-  FOREIGN KEY (entity, fiscal_year, account) REFERENCES trial_balance
+  PRIMARY KEY (entity, account, counterparty, price_year),
+  FOREIGN KEY (entity, account) REFERENCES trial_balance
 );
 ```
 
