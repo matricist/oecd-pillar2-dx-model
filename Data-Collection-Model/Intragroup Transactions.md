@@ -22,16 +22,16 @@ Both parties report each transaction, and the group compares the two sides. Enti
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `trade_terms` | Supplier, customer and kind | Evidence: contract, transfer pricing policy |
-| `intragroup_trade` | Account, supplier, customer and kind | Accounts |
-| `transfer_contract` | Asset transferred | Evidence: contract |
-| `asset_transfer` | Asset transferred, from each side | Accounts |
-| `loan_contract` | Loan | Evidence: contract |
-| `intragroup_loan` | Loan, from each side | Accounts |
-| `price_adjustment` | Account, counterparty and year | Accounts |
-| `tax_price_adjustment` | Account, counterparty and year | Evidence: tax return, assessment, agreement with a tax authority |
-| `loan_taxation` | Loan, from each side | Evidence: tax return |
-| `asset_taxation` | Asset bought | Evidence: tax return |
+| `trade_terms` | Supplier, customer and kind | Contract, transfer pricing policy |
+| `intragroup_trade` | Account, supplier, customer and kind | Accounts; invoices |
+| `transfer_contract` | Asset transferred | Contract |
+| `asset_transfer` | Asset transferred, from each side | Accounts; contract |
+| `loan_contract` | Loan | Contract |
+| `intragroup_loan` | Loan, from each side | Accounts; contract, interest calculation |
+| `price_adjustment` | Account, counterparty and year | Accounts; transfer pricing calculation |
+| `tax_price_adjustment` | Account, counterparty and year | Tax return, assessment, agreement with a tax authority |
+| `loan_taxation` | Loan, from each side | Tax return |
+| `asset_taxation` | Asset bought | Tax return |
 
 ```sql
 CREATE TABLE trade_terms (
@@ -193,6 +193,7 @@ Subsidiaries do not judge whether they are low-taxed or whether a price is at ar
 | --- | --- |
 | The first four questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
 | Every yes in `price_adjusted` has a row in `price_adjustment` or `tax_price_adjustment` | Ask for the adjustment |
+| `price_adjustment` agrees with the transfer pricing calculation | Ask for the calculation |
 | The other party reports the same adjustment with the opposite sign | Not an error by itself: ask whether only one side was adjusted |
 | Income of one Entity equals the expense of the other, by kind | Ask both for the invoices and the period |
 | Every asset and every loan has a row from both sides | Ask the side that did not report it |

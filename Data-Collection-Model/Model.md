@@ -25,12 +25,12 @@ Each subject starts from accounts of the trial balance. Its document holds both 
 | [Current Tax](<Current Tax.md>) | Current tax expense | Returns, income of others taxed there, terms of credits |
 | [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Tax losses |
 
-Each document states for every table what it is **checked against**, since the two kinds of data are checked in different ways:
+Each document states for every table what it is **checked against**, first the accounts, where it has amounts from them, then the evidence behind it:
 
 | Checked against | Meaning |
 | --- | --- |
-| Accounts | The rows add up to accounts of the trial balance, so nothing recorded is missed |
-| Evidence | There is no total to compare with. The rows are checked against a contract, a register or a return, and often come from another department than finance. |
+| Accounts | The rows add up to accounts of the trial balance, so nothing recorded is missed; adjustments are a part of the account they name |
+| Evidence, such as payroll records, a contract or a return | The rows agree with the source behind them. Where only evidence is named, there is no total to compare with. It often comes from another department than finance. |
 
 [Links](Links.md) shows how the two meet.
 
@@ -116,6 +116,7 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
 | Schedules add up to their accounts | Schedules are complete |
+| Rows agree with the evidence named for their table | The amounts are those of the source |
 | Amounts in the accounts and the facts behind them agree, as in [Links](Links.md) | Each amount has a reason, and each fact was recorded or is explained |
 | Opening balances equal last year's closing balances | Nothing changed in between |
 | Dividends and transactions reported by both Entities agree | Each side confirms the other |

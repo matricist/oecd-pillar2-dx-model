@@ -18,9 +18,9 @@ Every Entity answers all five for the Fiscal Year. An unanswered question is not
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `deferred_tax` | Temporary difference, tax loss or tax credit | Accounts |
-| `deferred_tax_movement` | Item, reason and place | Accounts |
-| `tax_loss` | Country and year of the loss | Evidence: tax return |
+| `deferred_tax` | Temporary difference, tax loss or tax credit | Accounts; deferred tax calculation |
+| `deferred_tax_movement` | Item, reason and place | Accounts; deferred tax calculation |
+| `tax_loss` | Country and year of the loss | Tax return |
 
 ```sql
 CREATE TABLE deferred_tax (
@@ -97,6 +97,7 @@ The group follows liabilities for the five years by item, by account or by group
 | --- | --- |
 | All five questions are answered, and each yes has a row | Ask again |
 | `recorded_open` plus the movements gives `recorded_close` | Ask for the missing movement |
+| `recorded_close` of all items adds up to the deferred tax accounts of the trial balance, and each item agrees with the deferred tax calculation | Ask for the calculation |
 | Opening balances equal last year's closing balances | Ask what changed |
 | Movements with place `income tax` add up to the deferred tax expense in the trial balance, with the opposite sign | Ask for the missing item |
 | Losses in `tax_loss` agree with the items with cause `tax loss`, recorded or not | Ask for the tax return |

@@ -16,9 +16,9 @@ Every Entity answers all three for the Fiscal Year. An unanswered question is no
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `asset_use` | Asset group | Evidence: fixed asset register, lease |
-| `tangible_asset` | Account and asset group | Accounts |
-| `revaluation` | Account and revalued asset group | Accounts |
+| `asset_use` | Asset group | Fixed asset register, lease |
+| `tangible_asset` | Account and asset group | Accounts; fixed asset register |
+| `revaluation` | Account and revalued asset group | Accounts; valuation report |
 
 ```sql
 CREATE TABLE asset_use (
@@ -89,6 +89,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | --- | --- |
 | All three questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
 | `carrying_close` of all groups adds up to the accounts of the trial balance | Ask for the missing assets |
-| The change of `revalued_close` agrees with `revaluation` | Ask for the valuation report |
+| `carrying_close` of each group agrees with the fixed asset register, and with the lease schedule for right-of-use assets | Ask for the reconciliation |
+| The change of `revalued_close` agrees with `revaluation`, and `revaluation` with the valuation report and the accounts | Ask for the entries |
 | Opening values equal last year's closing values | Ask what changed |
 | Every asset group in `asset_use` is in `tangible_asset`, unless nothing is recorded for it | Ask for the fixed asset register |

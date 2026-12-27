@@ -24,11 +24,11 @@ A dividend within the group is reported by both sides, and the group compares th
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `dividend` | Dividend, from each side | Accounts |
-| `share_result` | Account, company and kind of result | Accounts |
-| `share_rights` | Holding, and each change of it | Evidence: share register, shareholder agreement |
-| `share_movement` | Purchase or sale | Evidence: purchase or sale contract |
-| `dividend_taxation` | Dividend received | Evidence: tax return |
+| `dividend` | Dividend, from each side | Accounts; resolution, tax receipt |
+| `share_result` | Account, company and kind of result | Accounts; valuation, sale contract |
+| `share_rights` | Holding, and each change of it | Share register, shareholder agreement |
+| `share_movement` | Purchase or sale | Purchase or sale contract |
+| `dividend_taxation` | Dividend received | Tax return |
 
 ```sql
 CREATE TABLE dividend (
@@ -122,9 +122,10 @@ What the group decides from these data is in the [Guide](<Dividends and Shares G
 | Dividends received add up to the dividend income accounts of the trial balance | Ask for the missing dividend |
 | Every company that paid a dividend is in `share_rights` for that date | Ask for the holding |
 | Each dividend between group Entities has a row from both sides | Ask the side that did not report it |
-| Both sides report the same gross amount and tax withheld, at the exchange rate of the day | Ask both for the resolution and the tax receipt |
+| Both sides report the same gross amount and tax withheld, at the exchange rate of the day, as in the resolution and the tax receipt | Ask both for the documents |
 | Both sides record the dividend in the same Fiscal Year | Not an error by itself: keep both years, and ask for the reason |
 | `share_result` adds up to the accounts it starts from | Ask for the missing company |
+| Changes in fair value agree with the valuation, gains and losses on sale with the contract | Ask for the document |
 | Every issuer is in `share_rights` for the `result_date` | Ask for the holding |
 | The rights of all group Entities in an issuer add up to no more than 1 | Ask the holders |
 | The owners that a group Entity names agree with the holdings that they report | Ask both |

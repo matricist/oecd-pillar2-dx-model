@@ -20,13 +20,13 @@ Every Entity answers all seven for the Fiscal Year. An unanswered question is no
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `tax_charge` | Account, tax, country, year and income taxed | Accounts |
-| `tax_payment` | Account, tax, country and year | Accounts |
-| `credit_terms` | Credit | Evidence: law |
-| `tax_credit` | Account and credit | Accounts |
-| `tax_return` | Tax, country, year and status | Evidence: return, assessment |
-| `inclusion_regime` | Regime that taxes an owner on the income of others | Evidence: law |
-| `attributed_income` | Regime, other company and basket | Evidence: return, with its schedules |
+| `tax_charge` | Account, tax, country, year and income taxed | Accounts; tax calculation, return |
+| `tax_payment` | Account, tax, country and year | Accounts; proof of payment |
+| `credit_terms` | Credit | Law |
+| `tax_credit` | Account and credit | Accounts; return, grant notice |
+| `tax_return` | Tax, country, year and status | Return, assessment |
+| `inclusion_regime` | Regime that taxes an owner on the income of others | Law |
+| `attributed_income` | Regime, other company and basket | Return, with its schedules |
 
 ```sql
 CREATE TABLE tax_charge (
@@ -180,3 +180,5 @@ How the return treats single items is reported with them: in [Dividends and Shar
 | `income` and `creditable` agree with the schedules of the return | Ask for the schedules |
 | Every permanent establishment in [Entities](Entities.md), and every company taxed in the hands of its owners, is in `attributed_income` of its owner | Ask how the owner's country taxes it, such as by exemption |
 | Charges less payments explain the change in the tax payable | Ask for the missing payment |
+| `tax_payment` agrees with the proof of payment or refund | Ask for the receipt |
+| `tax_credit` agrees with the return or the grant notice | Ask for the reconciliation |

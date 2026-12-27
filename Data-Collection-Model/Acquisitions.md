@@ -15,8 +15,8 @@ The first question is asked for **each** balance sheet account in each Fiscal Ye
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `acquisition` | Acquired company or business | Evidence: purchase contract |
-| `push_down` | Account and acquisition | Accounts |
+| `acquisition` | Acquired company or business | Purchase contract |
+| `push_down` | Account and acquisition | Accounts; purchase price allocation |
 
 ```sql
 CREATE TABLE acquisition (
@@ -73,6 +73,7 @@ The same amount is removed for income and kept for the exclusion, so it is repor
 | Every balance sheet account of the trial balance has an answer in `pushed_down` | Ask for the missing accounts |
 | Every yes has a row in `push_down`, and a no has none | Ask which is right |
 | `closing` of all accounts of one acquisition, equity included, adds up to 0 | Ask for the entries of the acquisition |
+| `closing` agrees with the purchase price allocation, less what was depreciated or impaired since | Ask for the calculation |
 | An Entity that the group acquired and that answers no everywhere | Confirm with the group's accounting team that the amounts are held in the consolidation |
 | An acquisition without a row in `push_down` | Confirm with the group's accounting team where its fair values are held |
 | The date agrees with the group's list of acquisitions | Ask both |

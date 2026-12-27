@@ -20,8 +20,8 @@ Every Entity answers all five for the Fiscal Year. An unanswered question is not
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `staff_group` | Group of staff | Evidence: payroll records |
-| `payroll_cost` | Account and group of staff | Accounts |
+| `staff_group` | Group of staff | Payroll records |
+| `payroll_cost` | Account and group of staff | Accounts; payroll records |
 
 ```sql
 CREATE TABLE staff_group (
@@ -75,6 +75,7 @@ Staff costs charged between group Entities are reported in [Intragroup Transacti
 | --- | --- |
 | All five questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
 | `payroll_cost` adds up to the staff cost accounts of the trial balance | Ask for the missing account |
+| `payroll_cost` agrees with the payroll records of the year | Ask for the reconciliation, such as bonuses accrued but not paid |
 | Employees have a cost for wages and for social security contributions or payroll taxes | Ask whether the country has none, or in which account they are |
 | Every group of staff has a cost in `payroll_cost`, unless nothing is recorded for it | Ask who bears the cost |
 | Cost for each `fte` is in line with last year and with Entities in the same country | Ask for the reason |

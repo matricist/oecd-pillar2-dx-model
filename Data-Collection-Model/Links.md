@@ -1,6 +1,6 @@
 # Links
 
-How the tables checked against the accounts and those checked against evidence ([Subjects](Model.md#subjects)) meet, as part of the [Subsidiary Data Collection Model](Model.md). An amount in the accounts does not say why it is there, and a fact beyond them does not say whether it was recorded. Each side is therefore checked against the other.
+How the tables checked against the accounts and those checked only against evidence ([Subjects](Model.md#subjects)) meet, as part of the [Subsidiary Data Collection Model](Model.md). An amount in the accounts does not say why it is there, and a fact beyond them does not say whether it was recorded. Each side is therefore checked against the other.
 
 # From the Accounts to the Facts
 
