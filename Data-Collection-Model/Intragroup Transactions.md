@@ -2,36 +2,38 @@
 
 The data that subsidiaries report about their transactions with other group Entities: what was recorded, agreed and taxed, as part of the [Subsidiary Data Collection Model](Model.md). Dividends and sales of shares are in [Dividends and Shares](<Dividends and Shares.md>).
 
-**Starts from:** the accounts for income, expenses, receivables, payables and loans with group Entities, and, for price adjustments, every profit or loss account.
-
 # Questions
 
-Every Entity answers the first four for the Fiscal Year, and the fifth for **each** profit or loss account. An unanswered question is not a no.
+The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
 
-1. Did you **trade** with a group Entity: goods, services, staff, licences, leases, guarantees or other charges?
-2. Did you **transfer an asset** to a group Entity, or acquire one from it, other than inventory?
-3. Did you **lend** to a group Entity, or borrow from one?
-4. Did you give or receive services, licences, guarantees or leases without a charge, or have another agreement with a group Entity for which **nothing is recorded** in your accounts?
-5. Was the amount in this account changed by a **transfer pricing adjustment**, or was it changed for tax only?
-   - in the accounts, such as a year-end adjustment to reach a target margin;
-   - for tax only, in your return, in an audit or in an agreement with a tax authority.
+| | Question | Where it exists |
+| --- | --- | --- |
+| 1 | Do you have any **dealings with a group Entity**, with or without a charge? | |
+| 1.1 | Do you **supply** it, or does it supply you: goods, services, staff, licences, leases, guarantees or anything else? | `trade_terms`, `intragroup_trade` |
+| 1.2 | Did an **asset** other than inventory pass between you? | `transfer_contract`, `asset_transfer`; for the buyer `asset_taxation` |
+| 1.3 | Is there a **loan** between you, with or without interest? | `loan_contract`, `intragroup_loan`, `loan_taxation` |
+| 1.4 | Was a **price** between you changed afterwards? | |
+| 1.4.1 | Was it changed **in your accounts**, such as to reach a target margin? | `price_adjusted` for each profit or loss account in the [Trial Balance](<Trial Balance.md>), `price_adjustment` |
+| 1.4.2 | Was it changed **for tax only**: in a return, an audit or an agreement with a tax authority? | `price_adjusted` for each profit or loss account in the [Trial Balance](<Trial Balance.md>), `tax_price_adjustment` |
 
 Both parties report each transaction, and the group compares the two sides. Entities in the same jurisdiction are included. Both also submit each contract, and it is stored once, when both agree.
+
+**Accounts that test the answers:** income, expenses, receivables, payables and loans with group Entities; for price adjustments, every profit or loss account.
 
 # Tables
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `trade_terms` | Supplier, customer and kind | Evidence: contract, transfer pricing policy |
-| `intragroup_trade` | Account, supplier, customer and kind | Accounts |
-| `transfer_contract` | Asset transferred | Evidence: contract |
-| `asset_transfer` | Asset transferred, from each side | Accounts |
-| `loan_contract` | Loan | Evidence: contract |
-| `intragroup_loan` | Loan, from each side | Accounts |
-| `price_adjustment` | Account, counterparty and year | Accounts |
-| `tax_price_adjustment` | Account, counterparty and year | Evidence: tax return, assessment, agreement with a tax authority |
-| `loan_taxation` | Loan, from each side | Evidence: tax return |
-| `asset_taxation` | Asset bought | Evidence: tax return |
+| `trade_terms` | Supplier, customer and kind | Contract, transfer pricing policy |
+| `intragroup_trade` | Account, supplier, customer and kind | Accounts; invoices |
+| `transfer_contract` | Asset transferred | Contract |
+| `asset_transfer` | Asset transferred, from each side | Accounts; contract |
+| `loan_contract` | Loan | Contract |
+| `intragroup_loan` | Loan, from each side | Accounts; contract, interest calculation |
+| `price_adjustment` | Account, counterparty and year | Accounts; transfer pricing calculation |
+| `tax_price_adjustment` | Account, counterparty and year | Tax return, assessment, agreement with a tax authority |
+| `loan_taxation` | Loan, from each side | Tax return |
+| `asset_taxation` | Asset bought | Tax return |
 
 ```sql
 CREATE TABLE trade_terms (
@@ -86,7 +88,6 @@ CREATE TABLE loan_contract (
   loan           TEXT NOT NULL,
   end_date       DATE NOT NULL,
   interest_rate  NUMERIC NOT NULL,
-  lent_on_as     TEXT NOT NULL,
   PRIMARY KEY (lender, borrower, loan)
 );
 
@@ -162,7 +163,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | | `gain` | Gain recorded by the seller, loss negative; 0 for the buyer |
 | `loan_contract` | `loan` | Number of the contract, the same for both parties |
 | | `interest_rate` | Rate at the end of the year, 0 for a loan without interest |
-| | `lent_on_as` | The loan through which the borrower lent the money on, `none` if it did not |
 | `intragroup_loan` | `interest` | Interest of the year, positive for both parties; 0 for a loan without interest |
 | `price_adjustment` | `price_year` | Year whose price was changed |
 | | `amount` | Change in the profit of the Fiscal Year: increase positive |
@@ -172,8 +172,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `loan_taxation` | `interest_taxed` | For the lender, the part included in taxable income that no exclusion, exemption, deduction, credit or other benefit linked to it offsets; for the borrower, the part deducted |
 | `asset_taxation` | `tax_basis` | Value of the asset for the buyer's income tax |
 
-The answer to question 5 is the column `price_adjusted` of the [Trial Balance](<Trial Balance.md>).
-
 # What the Group Decides
 
 | Data | Decision |
@@ -182,7 +180,7 @@ The answer to question 5 is the column `price_adjusted` of the [Trial Balance](<
 | `asset_transfer` | Arm's length price and the buyer's carrying value for GloBE purposes (Commentary on Article 3.2.3, paras. 104.1 to 104.3); for a loss within one jurisdiction, whether to recompute it (para. 107) |
 | `price_adjustment` | Where the tax return uses the price in the accounts, no adjustment is expected unless a tax authority requires one (para. 97). A price that differs for tax is in `tax_price_adjustment`. |
 | `price_method` | Whether the price is at arm's length (Article 3.2.3) |
-| `loan_contract`, `loan_taxation` | Whether interest paid by a Low-Tax Entity is left out of its expenses (Article 3.2.7) |
+| `loan_contract`, `loan_taxation` | Whether interest paid by a Low-Tax Entity is left out of its expenses (Article 3.2.7). Loans that pass money on from one Entity to the next are found by comparing the loans of all Entities. |
 | `tax_price_adjustment` | Whether the GloBE Income of the Entity and of the counterparty changes. Unless both authorities agreed, this depends on the tax rates of the jurisdictions (Commentary on Article 3.2.3, paras. 98 to 103). For an earlier year Article 4.6.1 applies (para. 99). |
 
 Subsidiaries do not judge whether they are low-taxed or whether a price is at arm's length.
@@ -193,8 +191,11 @@ Subsidiaries do not judge whether they are low-taxed or whether a price is at ar
 
 | Check | If it fails |
 | --- | --- |
-| The first four questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| What exists has at least one part, where the question itself has no table | Ask what it refers to |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | Every yes in `price_adjusted` has a row in `price_adjustment` or `tax_price_adjustment` | Ask for the adjustment |
+| `price_adjustment` agrees with the transfer pricing calculation | Ask for the calculation |
 | The other party reports the same adjustment with the opposite sign | Not an error by itself: ask whether only one side was adjusted |
 | Income of one Entity equals the expense of the other, by kind | Ask both for the invoices and the period |
 | Every asset and every loan has a row from both sides | Ask the side that did not report it |

@@ -11,32 +11,42 @@ Subsidiaries report facts from their accounts and records. They make no GloBE ad
 
 # Subjects
 
-Each subject starts from accounts of the trial balance. Its document holds both the amounts recorded there and the facts that the accounts cannot show, such as where people work or what a contract says.
+Every subject is structured from the general to the specific. Each level is a part of the one above and applies only where that exists.
 
-| Subject | Starts from | Facts beyond the accounts |
+| Level | Asks | Example |
 | --- | --- | --- |
-| [Entities](Entities.md) | | Who each company is, and who owns it |
-| [Trial Balance](<Trial Balance.md>) | Every account | |
-| [Acquisitions](Acquisitions.md) | Every balance sheet account, for push-down accounting | When control passed, which records exist |
-| [Dividends and Shares](<Dividends and Shares.md>) | Dividend income; fair value changes, equity method, impairment, sales | Holdings, tax on the dividend |
-| [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Use, place, leases |
-| [Payroll](Payroll.md) | Staff costs, in expenses and in assets | Number of staff, where they work |
-| [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account, for price adjustments | Contracts, taxation of the transaction |
-| [Current Tax](<Current Tax.md>) | Current tax expense | Returns, terms of credits |
-| [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Tax losses |
+| 1 | Does anything of this subject exist? | Do you have any dealings with a group Entity? |
+| 2, and 3 where needed | Which kind? | Is there a loan between you? |
+| Facts | Which one, with whom, on which terms? | `loan_contract` |
+| Amounts | What was recorded and taxed? | `intragroup_loan`, `loan_taxation` |
 
-Each document states for every table what it is **checked against**, since the two kinds of data are checked in different ways:
+The trial balance asks nothing. It only tests the answers: dividend income after a no to dividends means that the answer is wrong.
+
+| Subject | First level | Second level | Accounts that test the answer |
+| --- | --- | --- | --- |
+| [Entities](Entities.md) | Is income taxed elsewhere or in other hands? Does the activity have rules of its own? | Branch, owners; shipping, investors | |
+| [Acquisitions](Acquisitions.md) | Were you acquired? | Values in your own accounts | Every balance sheet account |
+| [Dividends and Shares](<Dividends and Shares.md>) | Did an interest in a company bring you income, a gain or a loss? Did you distribute a dividend? | Dividends received, sales, changes in value | Dividend income, gains and losses on shares, dividends declared |
+| [Tangible Assets](<Tangible Assets.md>) | Do you own or use any? | Recorded or not, use, country, revaluation | Property, plant and equipment, right-of-use assets |
+| [Payroll](Payroll.md) | Does anyone work for you? | Employees, contractors, staff of others, country, staff costs in assets | Staff costs, in expenses and in assets |
+| [Intragroup Transactions](<Intragroup Transactions.md>) | Do you have any dealings with a group Entity? | Supplies, assets, loans, price changes | Accounts with group Entities; every profit or loss account |
+| [Current Tax](<Current Tax.md>) | Are you subject to a tax on income? | Income of others, credits, tax that is not final | Current tax expense, tax payable |
+| [Deferred Tax](<Deferred Tax.md>) | Will tax of later years differ because of the past? | Losses, differing values, other income, uncertainty | Deferred tax expense, assets and liabilities |
+
+The [Trial Balance](<Trial Balance.md>) itself is submitted by every Entity. [Shareholdings](Shareholdings.md) are collected apart, in a file of their own.
+
+Each document states for every table what it is **checked against**, first the accounts, where it has amounts from them, then the evidence behind it:
 
 | Checked against | Meaning |
 | --- | --- |
-| Accounts | The rows add up to accounts of the trial balance, so nothing recorded is missed |
-| Evidence | There is no total to compare with. The rows are checked against a contract, a register or a return, and often come from another department than finance. |
+| Accounts | The rows add up to accounts of the trial balance, so nothing recorded is missed; adjustments are a part of the account they name |
+| Evidence, such as payroll records, a contract or a return | The rows agree with the source behind them. Where only evidence is named, there is no total to compare with. It often comes from another department than finance. |
 
 [Links](Links.md) shows how the two meet.
 
-The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) are reported once, everything else each year.
+The tables are sheets of the reporting package that subsidiaries already submit, so that nothing is asked for twice. [File Set](<File Set.md>) shows the files and when they are submitted. [Entities](Entities.md) and [Shareholdings](Shareholdings.md) are reported once and then only when they change, everything else each year.
 
-Each document has the questions, the tables, the meaning of each column and the checks. Dividends and shares have a [Guide](<Dividends and Shares Guide.md>) on what to report in which case and what the group decides from it. The others are drafts without a guide.
+Each document has the questions, the tables, the meaning of each column and the checks. The tables stay general: they name no country and no single regime. Cases, examples and what the group decides from them are in guides, so far for [dividends and shares](<Dividends and Shares Guide.md>) and [current tax](<Current Tax Guide.md>).
 
 ## Common Columns
 
@@ -65,7 +75,7 @@ What the group decides before the first request and applies in the same way ever
 
 # Estimate
 
-Every Entity reports every item. An item that does not exist is reported as zero, not left empty.
+The same questions come first here. An item that does not exist is reported as zero, not left empty.
 
 | Item | Detail | Where the subsidiary finds it |
 | --- | --- | --- |
@@ -115,7 +125,9 @@ Required where a jurisdiction does not qualify for the safe harbour. The group m
 | The trial balance adds up to 0 | Accounts are complete |
 | Every local account has one group account | Mapping is complete |
 | Profit and tax in the trial balance agree with the financial statements | The file and the statements have the same source |
+| Every question that applies has an answer, and every no agrees with the accounts | Nothing was overlooked or denied by mistake |
 | Schedules add up to their accounts | Schedules are complete |
+| Rows agree with the evidence named for their table | The amounts are those of the source |
 | Amounts in the accounts and the facts behind them agree, as in [Links](Links.md) | Each amount has a reason, and each fact was recorded or is explained |
 | Opening balances equal last year's closing balances | Nothing changed in between |
 | Dividends and transactions reported by both Entities agree | Each side confirms the other |

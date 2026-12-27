@@ -2,24 +2,27 @@
 
 The data that subsidiaries report about tangible assets, what they are used for and where they are, as part of the [Subsidiary Data Collection Model](Model.md).
 
-**Starts from:** the balance sheet accounts for property, plant and equipment, right-of-use assets, natural resources, government licences to use land or resources, investment property, and assets held for sale.
-
 # Questions
 
-Every Entity answers all three for the Fiscal Year. An unanswered question is not a no.
+The questions go from the general to the specific: 1.1 is a part of 1 and applies only where 1 exists. Every Entity answers those of the first level each year, whether or not anything is recorded.
 
-1. Did you hold any **tangible asset**, owned or leased?
-2. Do you carry any of them at a **revalued** amount?
-3. Did you use tangible assets for which **nothing is recorded** in your balance sheet, such as assets used free of charge or leased for a short time?
+| | Question | Where it exists |
+| --- | --- | --- |
+| 1 | Do you own or use any **tangible assets**, natural resources, or government licences to use land or resources? | `asset_use` |
+| 1.1 | Are they **recorded** in your balance sheet, owned or leased? Assets used free of charge or leased for a short time may not be. | `tangible_asset` |
+| 1.2 | Do you hold any of them for something **other than your own use**: leased out, as an investment, for sale, or in international shipping? | An asset group of its own for each use |
+| 1.3 | Are any of them in **another country**, all year or part of it? | An asset group of its own for each country |
+| 1.4 | Are any of them carried at a **revalued** amount? | `revaluation` |
+
+**Accounts that test the answers:** property, plant and equipment, right-of-use assets, natural resources, government licences to use land or resources, investment property, assets held for sale; the revaluation reserve; lease expense.
 
 # Tables
 
 | Table | One row per | Checked against |
 | --- | --- | --- |
-| `asset_use` | Asset group | Evidence: fixed asset register, lease |
-| `asset_leased_out` | Asset group and lessee | Evidence: lease |
-| `tangible_asset` | Account and asset group | Accounts |
-| `revaluation` | Account and revalued asset group | Accounts |
+| `asset_use` | Asset group | Fixed asset register, lease |
+| `tangible_asset` | Account and asset group | Accounts; fixed asset register |
+| `revaluation` | Account and revalued asset group | Accounts; valuation report |
 
 ```sql
 CREATE TABLE asset_use (
@@ -30,17 +33,6 @@ CREATE TABLE asset_use (
   time_there    NUMERIC NOT NULL CHECK (time_there > 0 AND time_there <= 1),
   PRIMARY KEY (entity, asset_group),
   FOREIGN KEY (entity) REFERENCES meta
-);
-
-CREATE TABLE asset_leased_out (
-  entity          TEXT NOT NULL,
-  asset_group     TEXT NOT NULL,
-  lessee          TEXT NOT NULL,
-  short_term      BOOLEAN NOT NULL,
-  payments_open   NUMERIC NOT NULL,
-  payments_close  NUMERIC NOT NULL,
-  PRIMARY KEY (entity, asset_group, lessee),
-  FOREIGN KEY (entity, asset_group) REFERENCES asset_use
 );
 
 CREATE TABLE tangible_asset (
@@ -76,8 +68,6 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | --- | --- | --- |
 | `asset_use` | `used_for` | Property held to earn rent or to gain in value is `investment`. An asset used partly by the Entity and partly leased out is split between two groups, for example by floor area. |
 | | `jurisdiction`, `time_there` | Where the assets are, and the part of the year they were there |
-| `asset_leased_out` | `short_term` | Leased several times in the year for 30 days or less on average |
-| | `payments_open`, `payments_close` | Payments still due under the lease at the start and end of the year, not discounted |
 | `tangible_asset` | `asset_group` | Assets with the same account and the same facts in `asset_use`. It keeps its name from year to year. |
 | | `carrying_open`, `carrying_close` | Carrying value at the start and end of the year |
 | | `revalued_open`, `revalued_close` | Part of it that exists only because of revaluation, 0 under the cost model |
@@ -93,7 +83,7 @@ Columns not listed here are [common columns](Model.md#common-columns).
 | `revalued_open`, `revalued_close` | Left out of the Substance-based Income Exclusion (Commentary on Article 5.3.5, para. 52) |
 | `jurisdiction`, `time_there` | Full value if an asset is in the Entity's jurisdiction for more than half of the year, otherwise the part of the time it was there (Commentary on Article 5.3.4, para. 38.1) |
 | `used_for` | Investment property, assets held for sale and shipping assets are left out (Article 5.3.4) |
-| `asset_leased_out` | How much of an asset under an operating lease the lessor may count (Commentary on Article 5.3.4, para. 43.5) |
+| `used_for` is `leased out` | How much of an asset under an operating lease the lessor may count (Commentary on Article 5.3.4, para. 43.5). The group asks for the lease only where this matters. |
 
 **From the group's accounting team.** The exclusion uses the values in the Consolidated Financial Statements: with purchase accounting, and without the profit on sales between group Entities (Commentary on Article 5.3.5, para. 49). What a subsidiary has recorded itself is in [Acquisitions](Acquisitions.md). The accounting team reports the entries held in the consolidation by Entity and `asset_group`, at the start and end of the year.
 
@@ -101,9 +91,11 @@ Columns not listed here are [common columns](Model.md#common-columns).
 
 | Check | If it fails |
 | --- | --- |
-| All three questions are answered; each yes has a row, or a note where nothing is recorded | Ask again |
+| Every question of the first level is answered, and every part of what exists; what exists has its rows, and a `note` where nothing is recorded in the accounts | Ask again |
+| What exists has at least one part, where the question itself has no table | Ask what it refers to |
+| Where the answer is no, the accounts named above have no such balance | Ask what the balance is |
 | `carrying_close` of all groups adds up to the accounts of the trial balance | Ask for the missing assets |
-| The change of `revalued_close` agrees with `revaluation` | Ask for the valuation report |
+| `carrying_close` of each group agrees with the fixed asset register, and with the lease schedule for right-of-use assets | Ask for the reconciliation |
+| The change of `revalued_close` agrees with `revaluation`, and `revaluation` with the valuation report and the accounts | Ask for the entries |
 | Opening values equal last year's closing values | Ask what changed |
 | Every asset group in `asset_use` is in `tangible_asset`, unless nothing is recorded for it | Ask for the fixed asset register |
-| Every group with `leased out` has a row in `asset_leased_out` | Ask for the lease |

@@ -1,6 +1,6 @@
 # Trial Balance
 
-The accounts of each Entity, as part of the [Subsidiary Data Collection Model](Model.md). Every subject starts from an account of this one.
+The accounts of each Entity, as part of the [Subsidiary Data Collection Model](Model.md). It is submitted by every Entity without a question. The amounts of every other subject refer to its accounts, and the answers to the questions are tested against them.
 
 # What Is Assumed
 
@@ -45,8 +45,8 @@ Debits are positive, credits negative. Columns not listed here are [common colum
 | --- | --- |
 | `group_account` | The one account of the group's chart that it belongs to |
 | `opening`, `closing` | Balance at the start and end of the year; `opening` is 0 for income and expenses |
-| `pushed_down` | For balance sheet accounts: whether the balance contains an amount of [push-down accounting](Acquisitions.md) |
-| `price_adjusted` | For income and expenses: whether a [transfer pricing adjustment](<Intragroup Transactions.md>) changed the amount, in the accounts or for tax only |
+| `pushed_down` | For balance sheet accounts, no for all if the Entity has no such acquisition: whether the balance contains an amount of [push-down accounting](Acquisitions.md) |
+| `price_adjusted` | For income and expenses, no for all if no price was adjusted: whether a [transfer pricing adjustment](<Intragroup Transactions.md>) changed the amount, in the accounts or for tax only |
 
 # What the Group Decides
 

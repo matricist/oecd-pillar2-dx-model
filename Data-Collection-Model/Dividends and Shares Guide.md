@@ -8,9 +8,7 @@ How to fill in [Dividends and Shares](<Dividends and Shares.md>), and what the g
 
 **Which dividends that I distribute do I report?** Those to group Entities. Dividends to outside owners are not needed here.
 
-**Which holdings do I report?** Those in companies that paid you a dividend or on which you recorded a gain or loss, and those in other companies that the group asks about. An instrument that the accounts treat as debt is not reported, and what it pays is interest. If an instrument has an equity and a debt part, report the equity part only.
-
-**Which purchases and sales do I report?** Every change of your share is a new row in `share_rights`. Single purchases and sales, also of earlier years, are needed in `share_movement` only for companies on the list that the group sends: those in which the whole group holds less than 10%.
+**Do I report the holdings here too?** No. The group asks for them apart, in the [Shareholding File](Shareholdings.md). A change of your share is reported there.
 
 **No tax was withheld. What do I enter?** 0. If you do not know, leave the row open and say so; do not enter 0.
 
@@ -20,9 +18,9 @@ How to fill in [Dividends and Shares](<Dividends and Shares.md>), and what the g
 
 **A dividend was declared this year and paid next year. Which year?** The year in which your accounts record it. The other side may use a different year.
 
-**A company bought back its own shares from me.** Report the shares as a sale in `share_rights` and the gain or loss in `share_result`. If your accounts record a dividend for part of the price, report that part as a dividend.
+**A company bought back its own shares from me.** Report the gain or loss in `share_result`, as a sale. If your accounts record a dividend for part of the price, report that part as a dividend.
 
-**I sold shares to another group Entity.** Report it like any sale. The buyer reports the purchase.
+**I sold shares to another group Entity.** Report the gain or loss like that of any sale.
 
 # For the Group
 
@@ -35,6 +33,8 @@ How to fill in [Dividends and Shares](<Dividends and Shares.md>), and what the g
 | Tax allocated to the distributing Entity (Article 4.3.2(e)) | Constituent Entities, Joint Ventures and JV Subsidiaries held directly |
 
 ## Classifying a holding
+
+The group makes the test from the [Shareholding File](Shareholdings.md), not from the answers of a single Entity.
 
 1. **Add up** the rights of all group Entities in the issuer. The holding is a Portfolio Shareholding if the group's share of profits, capital, reserves or voting rights is below 10% (Commentary on Article 3.2.1(b), paras. 39 and 40). The test is made on the date of the dividend or sale.
 2. For a **dividend** on a Portfolio Shareholding, test the year of holding for each receiver and share class. The shares bought last count as sold first, and a transfer within the group starts a new period (paras. 43 and 44).
@@ -66,4 +66,4 @@ The tax goes to the company that paid the dividend, not to the one that first ea
 
 **Joint Ventures.** Article 4.3.2(e) speaks only of Constituent Entities. This model also allocates the tax to a Joint Venture or a JV Subsidiary, since Chapters 3 to 7 apply to them as if they were Constituent Entities (Article 6.4.1(a)) and the Commentary counts them among the Entities that tax may be allocated to (para. 52.28). An associate that is not a Joint Venture under Article 10.1 is another company.
 
-**Deemed distributions.** Collection starts from dividends recorded as income, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in [Current Tax](<Current Tax.md>), where `charged_on` is `deemed distribution`.
+**Deemed distributions.** The question is whether a dividend was distributed, so a deemed distribution has no row here. Tax on it is allocated too (Commentary on Article 4.3.2(e), para. 60.1); where there is any, it shows in [Current Tax](<Current Tax.md>), as a charge on a `distribution` without a dividend.

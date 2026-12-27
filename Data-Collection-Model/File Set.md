@@ -15,10 +15,11 @@ Subsidiaries already submit a reporting package for the Consolidated Financial S
 | File | When | Filled in by | Content |
 | --- | --- | --- | --- |
 | **Company File** | Once, before anything else; afterwards only changes | Finance or legal team | Who the company is and how it was acquired |
+| **Shareholding File** | Once, when the group asks for it; afterwards only changes | Finance or legal team | Holdings in companies outside the group |
 | **Annual Package** | Each year at closing | Finance team, with payroll and tax | Trial balance and all subjects |
 | **Tax Return File** | When a return is filed, and at each later assessment | Tax team | The tax sheets of the Annual Package, as filed or assessed |
 
-The [Estimate](Model.md#estimate) needs no file of its own. It uses the first sheets of the Annual Package, marked in the table below, which are ready before the rest.
+The [Estimate](Model.md#estimate) needs no file of its own. It uses the sheets of the Annual Package marked in the table below, which are submitted before the rest.
 
 The accounts and the facts behind them are in one package, since their rows refer to each other: a cost can only name a group of staff that the same package contains.
 
@@ -32,9 +33,18 @@ A sheet holds one table, unless stated otherwise. The columns are those of the t
 | --- | --- | --- |
 | Company | `entity` | [Entities](Entities.md) |
 | Residence | `entity_residence` | [Entities](Entities.md) |
-| Owners | `share_rights`, with the Entity as issuer | [Dividends and Shares](<Dividends and Shares.md>) |
+| Owners | `share_rights`, with the Entity as issuer | [Shareholdings](Shareholdings.md) |
 | Changes | `entity_change` | [Entities](Entities.md) |
 | Acquisitions | `acquisition` | [Acquisitions](Acquisitions.md) |
+
+## Shareholding File
+
+The group makes the 10% test from it, for all its Entities together.
+
+| Sheet | Table | Document |
+| --- | --- | --- |
+| Share rights | `share_rights`, with the Entity as holder | [Shareholdings](Shareholdings.md) |
+| Share movements | `share_movement` | [Shareholdings](Shareholdings.md) |
 
 ## Annual Package
 
@@ -43,14 +53,10 @@ Sheets marked **E** are also used for the Estimate.
 | Sheet | Table | Document |
 | --- | --- | --- |
 | Meta and answers **E** | `meta`, `answer` | [Below](#meta-and-answers) |
-| Trial balance **E** | `trial_balance` | [Trial Balance](<Trial Balance.md>) |
 | Push-down | `push_down` | [Acquisitions](Acquisitions.md) |
 | Dividends **E** | `dividend` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Share gains and losses | `share_result` | [Dividends and Shares](<Dividends and Shares.md>) |
-| Share rights | `share_rights` | [Dividends and Shares](<Dividends and Shares.md>) |
-| Share movements | `share_movement` | [Dividends and Shares](<Dividends and Shares.md>) |
 | Asset use **E** | `asset_use` | [Tangible Assets](<Tangible Assets.md>) |
-| Assets leased out | `asset_leased_out` | [Tangible Assets](<Tangible Assets.md>) |
 | Tangible assets **E** | `tangible_asset` | [Tangible Assets](<Tangible Assets.md>) |
 | Revaluations | `revaluation` | [Tangible Assets](<Tangible Assets.md>) |
 | Staff **E** | `staff_group` | [Payroll](Payroll.md) |
@@ -68,12 +74,15 @@ Sheets marked **E** are also used for the Estimate.
 | Deferred tax **E** | `deferred_tax` | [Deferred Tax](<Deferred Tax.md>) |
 | Deferred tax movements | `deferred_tax_movement` | [Deferred Tax](<Deferred Tax.md>) |
 | Tax sheets | As in the Tax Return File, with the figures used for closing | [Below](#tax-return-file) |
+| Trial balance **E** | `trial_balance` | [Trial Balance](<Trial Balance.md>) |
 
 ## Tax Return File
 
 | Sheet | Table | Document |
 | --- | --- | --- |
 | Tax return | `tax_return` | [Current Tax](<Current Tax.md>) |
+| Regimes on income of others | `inclusion_regime` | [Current Tax](<Current Tax.md>) |
+| Income of others | `attributed_income` | [Current Tax](<Current Tax.md>) |
 | Credit terms | `credit_terms` | [Current Tax](<Current Tax.md>) |
 | Tax losses | `tax_loss` | [Deferred Tax](<Deferred Tax.md>) |
 | Tax on dividends | `dividend_taxation` | [Dividends and Shares](<Dividends and Shares.md>) |
@@ -113,8 +122,8 @@ CREATE TABLE answer (
 | Column | Meaning |
 | --- | --- |
 | `year_start`, `year_end` | First and last day of the year, or of the part of it in which the Entity belonged to the group |
-| `question` | Document and number of the question, such as `Payroll 2` |
-| `note` | Explanation, where a question asks for one |
+| `question` | Document and number of the question, such as `Payroll 1.2`. An answer for each account or regime is in its own table instead, such as `pushed_down`. |
+| `note` | What it is, where the answer is yes but nothing is recorded in the accounts |
 
 The meta sheet has one row: which Entity and which year the package is about. No other sheet states the year. The sheet also names the preparer and the reviewer. When packages of several years are stored together, each keeps its own row of `meta`, and the rows of its other sheets are identified by package.
 
@@ -125,7 +134,7 @@ Two questions are asked on the meta sheet itself:
 
 # Rules for All Files
 
-- A sheet whose question was answered with no stays empty. It is not deleted.
+- **Answers come first.** The other sheets follow from them: where something does not exist, its parts are not answered, and its tables have no rows.
 - Columns with a fixed set of values offer them as a list. References to another sheet, such as a group of staff or an account, are also chosen from a list.
 - Keys keep their names from year to year. The group sends the new Annual Package with last year's names and closing balances filled in.
 - **First year.** The Annual Package also contains what is asked for once: transfers of assets before the Transition Year ([Intragroup Transactions](<Intragroup Transactions.md#what-the-group-decides>)) and the transaction dates of deferred tax items ([Deferred Tax](<Deferred Tax.md#what-the-group-decides>)).
