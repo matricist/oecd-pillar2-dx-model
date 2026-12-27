@@ -74,6 +74,7 @@ Sheets marked **E** are also used for the Estimate.
 | Sheet | Table | Document |
 | --- | --- | --- |
 | Tax return | `tax_return` | [Current Tax](<Current Tax.md>) |
+| Income of other companies | `attributed_income` | [Current Tax](<Current Tax.md>) |
 | Credit terms | `credit_terms` | [Current Tax](<Current Tax.md>) |
 | Tax losses | `tax_loss` | [Deferred Tax](<Deferred Tax.md>) |
 | Tax on dividends | `dividend_taxation` | [Dividends and Shares](<Dividends and Shares.md>) |

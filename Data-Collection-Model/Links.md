@@ -17,13 +17,14 @@ How the tables checked against the accounts and those checked against evidence (
 | `intragroup_loan` | `lender`, `borrower`, `loan` | `loan_contract` | Ask for the contract |
 | `tax_credit` | `jurisdiction`, `credit` | `credit_terms` | Ask for the law |
 | `tax_charge` | `entity`, `tax`, `jurisdiction`, `tax_year` | `tax_return` | Ask for the return, unless the tax has none, such as tax withheld |
+| `tax_charge` on the income of a CFC, permanent establishment or transparent entity | `entity`, `tax`, `jurisdiction`, `tax_year`, `charged_on` | `attributed_income` | Ask for the schedules of the return |
 | `deferred_tax` with cause `tax loss` | `entity` | `tax_loss` | Ask for the return |
 
 Every table checked against the accounts refers to a line of `trial_balance` by `entity` and `account`; `deferred_tax_movement` does so through its item.
 
 The tax treatment of a recorded item refers back to it: `dividend_taxation` to `dividend`, `loan_taxation` to `intragroup_loan`, `asset_taxation` to `asset_transfer`, and `tax_price_adjustment` to `trial_balance`.
 
-Where the key is the same on both sides, the tables enforce the link: a row in the accounts is not accepted without its fact. Links on a date, and those to `tax_return` and `tax_loss`, are checked on receipt.
+Where the key is the same on both sides, the tables enforce the link: a row in the accounts is not accepted without its fact. Links on a date, and those to `tax_return`, `attributed_income` and `tax_loss`, are checked on receipt.
 
 # From the Facts to the Accounts
 

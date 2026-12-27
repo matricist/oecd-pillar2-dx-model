@@ -22,7 +22,7 @@ Each subject starts from accounts of the trial balance. Its document holds both 
 | [Tangible Assets](<Tangible Assets.md>) | Property, plant and equipment, right-of-use assets | Use, place, leases |
 | [Payroll](Payroll.md) | Staff costs, in expenses and in assets | Number of staff, where they work |
 | [Intragroup Transactions](<Intragroup Transactions.md>) | Accounts with group Entities; every profit or loss account, for price adjustments | Contracts, taxation of the transaction |
-| [Current Tax](<Current Tax.md>) | Current tax expense | Returns, terms of credits |
+| [Current Tax](<Current Tax.md>) | Current tax expense | Returns, income of CFCs and branches taxed there, terms of credits |
 | [Deferred Tax](<Deferred Tax.md>) | Deferred tax expense, assets and liabilities | Tax losses |
 
 Each document states for every table what it is **checked against**, since the two kinds of data are checked in different ways:
